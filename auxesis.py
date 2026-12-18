@@ -184,7 +184,7 @@ def main():
         outcome=compare(cases,*pair.split(' - '))
         if any(outcome[k]!=expected[k] for k in ('wins','losses','ties')) or outcome['mcnemar_p']!=expected['p']:
             raise ValueError('paired contrast mismatch: '+pair)
-    print('Verified 900 archived grades and 18 paired contrasts. Rows: evidence; columns: writer.')
+    print('Verified 900 archived grades and 18 single-role switches. Rows: evidence; columns: writer.')
     print('             Haiku  Sonnet     Sol')
     for i,name in ARMS.items():
         print(f'{name:<10}'+''.join(f"{m[i][w]['rate']:8.0%}" for w in ARMS))
