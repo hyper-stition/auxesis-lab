@@ -55,7 +55,7 @@ These four controls run on the same paired worlds. The one-instrument decoders c
 | Stale A only | 82.10% | 82.19% | 78.10% |
 | Stale B only | 82.55% | 82.11% | 18.12% |
 
-When signalled at withdrawal, the late refitter matches the adaptive self-calibrating policy in the final phase (+0.16 pp; paired 95% CI [−0.05, +0.38] pp). The experiment gives no evidence of a benefit from accumulating probe history before withdrawal. A fixed probe schedule also matches adaptive probing here. The stale decoder precommitted to instrument A scores 78.10%, showing that chance-level accuracy depends on how the two instruments are combined.
+After withdrawal, the late refitter scored 81.54% versus 81.38% for the adaptive self-calibrating policy (Auxetic). The estimated difference was +0.16 percentage points (paired 95% CI [−0.05, +0.38]). The interval allows a small advantage in either direction. The policy with a fixed probe schedule scored 81.56%. The stale decoder precommitted to instrument A scores 78.10%, showing that chance-level accuracy depends on how the two instruments are combined.
 
 ## What this shows and what it does not
 
