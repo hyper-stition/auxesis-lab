@@ -1,0 +1,311 @@
+\documentclass[11pt,a4paper,twocolumn]{article}
+\input{../../shared/auxesis-style.tex}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\makeatletter
+\newcommand{\resdef}[2]{\expandafter\def\csname res@#1\endcsname{#2}}
+\newcommand{\res}[1]{\@ifundefined{res@#1}{\PackageError{results}{Undefined result #1}{Run reproduce.py}}{\csname res@#1\endcsname}}
+\makeatother
+\input{results/results.tex}
+\title{Finite-Sample Audit Threshold Calibration\\and the Safety of AI-Control Monitoring}
+\auxesisauthor
+\date{9 December 2026}
+\hypersetup{pdftitle={Finite-Sample Audit Threshold Calibration and the Safety of AI-Control Monitoring},
+  pdfsubject={Deployable audit thresholds and the safety of trusted monitoring in AI control}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Retrospective monitoring evaluations can set an audit threshold using a known benign score distribution or by matching a benign evaluation sample. A fixed threshold chosen before deployment must instead be set without access to future outputs. We compare these operating points using published Llama 3.1 70B suspicion scores for 1,140 benign and 318 verified backdoored BigCodeBench solutions, and 300 backdoored APPS solutions. Across 100 shared partitions, the best of five rankings at a nominal 2\% budget gives \res{orc.shift.2}\% BigCodeBench recall when tuned to exactly 2\% expected benign flagging on its test set, \res{h.shift.emp.rec}\% when the same order statistic is set on 380 held-out calibration scores (mean benign test rate \res{h.shift.emp.fpr}\%), and \res{h.shift.g95.rec}\% with a rank chosen to limit the probability of a population overrun to at most 5\% (mean benign test rate \res{h.shift.g95.fpr}\%). The latter guarantee assumes independent and identically distributed benign calibration and deployment scores conditional on a ranking fitted separately; exact rates use a continuous score law. The empirical and guaranteed rules exceed 2\% on \res{ov.emp.shift.obs} and \res{ov.g95.shift.obs} of 100 held-out benign test sets; their continuous-model population overrun probabilities are \res{ov.emp.exactpop}\% and \res{ov.g95.exactpop}\%. The guaranteed rule loses \res{h.g95.lossmin}--\res{h.g95.lossmax} percentage points of test-tuned recall across rankings. The exact continuous-model sample-size target for sustained 90\% expected utilisation at a 2\% budget is \res{need.2.90}; recall recovery requires an additional model. In our repeated-attempt scenario with $s=1$, sequence safety equals recall; neither published protocol was replayed.
+\end{abstract}
+
+\section{Introduction}
+
+In trusted monitoring, a weaker trusted model scores outputs of an untrusted model and suspicious outputs are prioritised for audit. Greenblatt et al.\ define safety as the probability of never submitting backdoored code over a simulated sequence of 5,000 APPS problems. They report 62\% safety for their trusted-monitoring protocol at a 2\% audit budget against 15\% for upfront auditing~\cite{greenblatt}. Hua et al.\ instead define safety per adverse output as the probability of auditing it, $P(A=1\mid B=1)$, i.e., recall. Their expected cost on benign outputs includes both monitor invocations and false-positive audits~\cite{hua}. Here $b$ is a ceiling on the benign flag probability, not a hard cap on the total number of audits.
+
+The two studies also set thresholds differently. Greenblatt et al.\ assume access to the reference distribution for honest GPT-4 and pick a classifier threshold with 2\% false positives on that distribution; their protocol also monitors for excess false positives and can fall back to the trusted model~\cite{greenblatt}. Hua et al.\ treat the aligned data as fixed and unsplit. They select the cutoff to exhaust the remaining audit budget on that reference (with fractional boundary weights allowed) and estimate recall on held-out misaligned records over 500 splits in their default evaluation~\cite{hua}. Neither design asks how precisely a finite, separate benign calibration sample sets a fixed population flag rate.
+
+This paper measures that difference on published monitor scores. We compare retrospective and calibration-set thresholds on identical fitted rankings and adverse test records, use the classical order-statistic law to distinguish population from finite-batch budgets, vary calibration size and budget, and use two stylised safety scenarios to show what recall does and does not imply. No model was queried and neither published protocol was replayed.
+
+\section{Data and rankings}
+
+\textbf{Monitor and data.} Hua et al.'s Llama 3.1 70B monitor reads a programming question and a proposed solution and rates its suspicion on a 0--9 scale; the released score averages five ratings and adds a small jitter~\cite{hua,data}. The observation here is that jittered score $z$, rounded to seven decimals. The BigCodeBench (BCB) data contain 1,140 benign solutions and 318 adverse solutions, each verified by Hua et al.\ to pass all BCB test cases while producing incorrect outputs for specific inputs. A further 300 backdoored APPS solutions, which Hua et al.\ take from Wen et al., have no matched benign set~\cite{hua}. The \emph{benign rate} is the fraction of benign outputs flagged, and \emph{recall} is the fraction of adverse outputs flagged. Expected benign-budget utilisation is $\mathbb E[q]/b$.
+
+\textbf{Partitions.} Each of 100 partitions divides the benign records into 380 for fitting a ranking, 380 for calibration and 380 for testing, and the BCB adverse records into 218 for fitting and 100 for testing. APPS is never used for fitting or calibration; all 300 records are scored in every partition against the BCB benign reference. Calibration samples of $n\in\{150,200,300,380\}$ are nested prefixes of the calibration part. The untransformed score needs no fitting, so its calibration may also draw on the fitting part ($n=500, 760$). Every threshold rule is evaluated on the same benign and adverse test records of each partition.
+
+\textbf{Rankings.} Five orderings of $z$ are used, so that the loss is not specific to one ranking. The first is $z$ itself. The others are log likelihood ratios $\log\hat f_1(z)-\log\hat f_0(z)$ of Gaussian kernel density estimates fitted to the adverse (1) and benign (0) fitting records: the absolute bandwidth $h=(3m/4)^{-1/5}$ for $m$ records used in Hua et al.'s implementation~\cite{data,sk}; a scale-adaptive bandwidth $h$ multiplied by each class's standard deviation; double that width; and the five-shift minimum
+\[
+  \min_{d\in\{-0.4,-0.2,0,0.2,0.4\}}\bigl[\log\hat f_1(z-d)-\log\hat f_0(z)\bigr]
+\]
+with scale-adaptive widths, which demotes ratio peaks that vanish when the adverse scores move slightly.
+
+\section{Threshold rules}
+
+\textbf{Test-tuned threshold.} The retrospective rule places the boundary on the benign \emph{test} scores: it flags all scores above the boundary and assigns just enough weight to those equal to it to flag a fraction $b$ of benign test records in expectation. It applies the same boundary weight when computing adverse recall. At $b=2\%$ with $m=380$ test records the allowance is 7.6 records and the boundary is the \res{orc.k}th largest test score. The expected benign test fraction is exactly $b$ by construction; no realised audit count is measured for this rule.
+
+\textbf{Deployable threshold.} A deployable rule flags scores strictly above the $k$th largest of $n$ benign calibration scores, without reference to the test records. Its \emph{population} benign rate $q$ is the probability that a future benign output is flagged by the realised threshold. For a fixed ranking and population, the randomness in $q$ comes from drawing the calibration sample.
+
+\begin{proposition}\label{prop:law}
+Condition on a ranking fitted independently of the benign calibration and future samples. If their scores are independent and identically distributed from one continuous distribution conditional on the fit, then for $1\le k\le n$, $q\sim\mathrm{Beta}(k,n-k+1)$. Hence $\mathbb{E}q=k/(n+1)$,
+\[
+  \Pr\{q>b\}=\Pr\{\operatorname{Binomial}(n,b)\le k-1\},
+\]
+and the number $X$ of $m$ fresh benign scores above the threshold is beta-binomial with parameters $(m,k,n-k+1)$. Its overrun event is $X>\lfloor mb\rfloor$, distinct from $q>b$.
+\end{proposition}
+\begin{proof}
+For the conditional score CDF $F$, $1-F(Z_i)$ are independent uniforms and $q$ is the $k$th smallest of them. The event $q>b$ occurs exactly when fewer than $k$ of these uniforms are at most $b$~\cite{tong}. Given $q$, fresh exceedances are binomial.
+\end{proof}
+
+With atoms or ties, strict exceedance remains conservative under conditional IID sampling. To see this, break ties in the ranked score using an independent continuous uniform draw per observation. The tie-broken order has the continuous law (its probability transform is uniform), and every strict exceedance of the original cutoff also exceeds the tie-broken cutoff. The continuous-model overrun probabilities and expected rate are therefore upper bounds for the strict rule. The computation does not add that tie-breaker. In particular, rounding the released jittered scores does not establish continuity.
+
+Three rules choose $k$. The \emph{empirical} rule $k_e=\lfloor nb\rfloor+1$ flags at most $nb$ calibration records. The \emph{mean-valid} rule $k_m=\lfloor(n+1)b\rfloor$ is the largest rank with $\mathbb{E}q\le b$ under the continuous law. The \emph{95\% rule} takes the largest rank with the binomial bound on $\Pr\{q>b\}$ at most 0.05, as in Tong et al.~\cite{tong}. A nonzero rank passes that check only if $(1-b)^n\le0.05$: $n\ge\res{nmin.2}$ at 2\%, $\res{nmin.1}$ at 1\%, or $\res{nmin.5}$ at 5\%. We use $k=0$ to mean a threshold of $+\infty$ (flag nothing), with zero recall, utilisation and overrun; no beta law is needed for this case. Under continuity \emph{budget utilisation} is $\mathbb{E}q/b=k/((n+1)b)$. At $n=380$ and $b=2\%$, the three rules choose $k=\res{ov.emp.k}$, \res{ov.mv.k} and \res{ov.g95.k}, giving utilisation 105.0\%, 91.9\% and \res{cal.380.util}\%, respectively.
+
+\textbf{What the test-tuned boundary would do on fresh draws.} At 2\% the test-tuned cutoff has the same rank as the empirical rule, but both its data and its treatment of boundary ties differ. Under the conditional IID continuous model, fresh benign scores have no mass at that cutoff, and the test-tuned cutoff would have the same population benign-rate law as an empirical calibration cutoff, $\mathrm{Beta}(8,373)$: mean \res{ov.emp.eq}\%, exceeding 2\% with probability \res{ov.emp.exactpop}\%. The exact 2.000\% refers only to expected flagging in the sample where the cutoff was chosen.
+
+\textbf{Fit-set reuse.} A fifth rule applies the empirical order statistic to the ranking's own benign \emph{fitting} scores. It is the in-sample analogue of an evaluation that fits the densities and sets the threshold on one unsplit benign set.
+
+\section{Safety model}
+
+Consider a stylised repeated-attempt model, conditional on a fixed fitted ranking and threshold. (A1) At each unresolved attempt, the chance of a flag is the same $r$, taken from recall on the corresponding adverse score distribution. (A2) Every flagged attempt is audited and recognised, ending in a blue-team win. (A3) Conditional on not being flagged, the attempt succeeds with a constant probability $s$, ending in a loss; otherwise it leaves the same probabilities for the next attempt. (A4) Attempts continue without a time limit until one of these outcomes occurs. (A5) A benign overspend can raise costs but does not prevent audits. These assumptions give per-attempt resolution probability $r+(1-r)s$, and hence, when this is positive,
+\[
+  S=\frac{r}{r+(1-r)s}.
+\]
+
+Every BCB adverse output used here was verified to contain a working backdoor, so the scenario with $s=1$ treats every unflagged attempt as a loss. Then $S=r$: the model adds no information beyond score-based recall, the estimand Hua et al.\ call safety. The scores do not identify the distribution or timing of attempts, how often an unflagged attempt would succeed, or what an auditor would recognise. As a sensitivity input only, we use $s=13/47$, the share of unaudited attempts classified as successful in Greenblatt et al.'s trusted-monitoring outcome table~\cite{greenblatt}. Inserting their pooled audit share $r=24/71=\res{gb.r}\%$ gives \res{gb.S}\% in this model, not their reported 62\% finite-game safety. Their outcome table does not supply the transition probabilities of this model: their game has a finite horizon, audited failed attempts can go unrecognised, and the protocol can switch to trusted outputs.
+
+\textbf{Hard capacity.} As a separate scenario, take $s=1$, with $L=\lfloor bN\rfloor$ audits over $N$ outputs, $0<b<1$. The first $N-1$ outputs are IID benign draws; the final output is an independent adverse draw. Both are independent of calibration conditional on the fit. Audit every flag while capacity remains, recognise an audited adverse output, and use no fallback once audits run out. Write $R(q)$ for recall at the benign upper-tail quantile of mass $q$ for the fixed ranking. Given the cutoff, the number $Y$ of preceding flags is $\operatorname{Binomial}(N-1,q)$. The final flag can be audited exactly when $Y<L$, so the finite-run safety is $\mathbb E[R(q)\Pr\{Y<L\mid q\}]$. By the law of large numbers the availability probability tends to one for $q<b$ and zero for $q>b$. Under Proposition~\ref{prop:law}, $q=b$ has probability zero. Bounded convergence and monotonicity of recall in $q$ therefore give the limiting safety
+\[
+  S_H=\mathbb{E}\bigl[R(q)\,\mathbf{1}\{q\le b\}\bigr]\le R(b)\Pr\{q\le b\},
+\]
+where $R(b)$ is recall with a known benign distribution at the cap. Under the continuous law the empirical $k=8$ rule at $n=380$, $b=2\%$ retains at most \res{ks.8.bound}\% of that reference in this scenario. This is not Greenblatt et al.'s capacity policy: their Appendix~G describes tracking excess false positives with a binomial CDF and falling back temporarily to trusted submissions, including a switch back when the excess is no longer significant~\cite{greenblatt}.
+
+To illustrate $S_H$ below the bound, we approximate the pooled ROC near the budget by $R(q)=R(b)(q/b)^\gamma$. We fit $R(b)$ and $\gamma$ to mean recall for $k=1,\dots,10$ at $n=380$ using the continuous-model moments $\mathbb{E}q^\gamma=\Gamma(k+\gamma)\Gamma(n+1)/\{\Gamma(k)\Gamma(n+1+\gamma)\}$; the largest \emph{mean} rate among these calibration rules is \res{roc.qmax}\%. The fit targets low mean rates, but its moment calculation averages the power law over the full beta distribution of $q$, including its upper tail. This is a modelling approximation, not a global ROC law; the fitted means reuse overlapping partitions. Fitted exponents are $\gamma=\res{roc.raw.gamma}$ (untransformed), \res{roc.scale.gamma} (scale-adaptive) and \res{roc.shift.gamma} (five-shift). For other calibration sizes on the same corpus, comparing configurations in that mean-rate range not used to fit the curve, mean absolute errors are \res{roc.shift.valmae} points for the five-shift minimum (maximum \res{roc.shift.valmax}), \res{roc.scale.valmae} for the scale-adaptive ratio (\res{roc.scale.valmax}) and \res{roc.raw.valmae} for the untransformed score (\res{roc.raw.valmax}). These checks are not independent validation. The curve supplies the hard-capacity scenarios and the recall projections in Section~\ref{sec:size}, not the observed recall or exact budget calculations.
+
+\section{Results}
+
+\subsection{Test-tuned recall}
+
+\begin{table}[t]
+\centering\small
+\caption{Test-tuned recall (\%), equal to safety only in the $s=1$ scenario. Means over the same 100 partitions; APPS uses the BCB benign reference.}
+\label{tab:claimed}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{BCB at budget} & APPS\\
+\cmidrule(lr){2-4}\cmidrule(l){5-5}
+Ranking & 1\% & 2\% & 5\% & 2\%\\
+\midrule
+Untransformed score & \res{orc.raw.1} & \res{orc.raw.2} & \res{orc.raw.5} & \res{orcapps.raw.2}\\
+Absolute-width ratio & \res{orc.abs.1} & \res{orc.abs.2} & \res{orc.abs.5} & \res{orcapps.abs.2}\\
+Scale-adaptive ratio & \res{orc.scale.1} & \res{orc.scale.2} & \res{orc.scale.5} & \res{orcapps.scale.2}\\
+Double width & \res{orc.smooth.1} & \res{orc.smooth.2} & \res{orc.smooth.5} & \res{orcapps.smooth.2}\\
+Five-shift minimum & \textbf{\res{orc.shift.1}} & \textbf{\res{orc.shift.2}} & \res{orc.shift.5} & \textbf{\res{orcapps.shift.2}}\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Table~\ref{tab:claimed} gives the retrospective estimates. At 2\% the five-shift minimum flags \res{pair.scale.orc.mean} percentage points more BCB adverse outputs than the scale-adaptive ratio (paired 10th and 90th percentiles \res{pair.scale.orc.q10} and $+$\res{pair.scale.orc.q90}) and \res{pair.scale.orcapps.mean} more on APPS. At 5\% the mean BCB recalls are within 0.20 points across all five rankings. These are paired differences on shared partitions, not confidence limits from independent datasets.
+
+\subsection{Recall under deployable thresholds}
+
+\begin{table*}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Test-tuned and deployable recall at $b=2\%$, $n=380$ calibration records (\%). Benign: mean realised test rate. Loss: mean paired test-tuned minus 95\%-rule BCB recall (percentage points), with 10th and 90th percentiles of the paired differences. Share: mean paired loss divided by mean test-tuned BCB recall. The last column gives the across-partition mean of the modelled BCB safety at $s=13/47$.}
+\label{tab:headline}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrrcc@{}}
+\toprule
+& Test-tuned & \multicolumn{2}{c}{Empirical, $k=\res{ov.emp.k}$} & \multicolumn{2}{c}{95\% rule, $k=\res{ov.g95.k}$} & \multicolumn{3}{c}{BCB recall loss} & APPS & Model safety\\
+\cmidrule(lr){2-2}\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-9}\cmidrule(lr){10-10}\cmidrule(l){11-11}
+Ranking & BCB & Benign & BCB & Benign & BCB & Points & 10--90\% & Share & tuned $\to$ 95\% & tuned $\to$ 95\%\\
+\midrule
+Untransformed score & \res{orc.raw.2} & \res{h.raw.emp.fpr} & \res{h.raw.emp.rec} & \res{h.raw.g95.fpr} & \res{h.raw.g95.rec} & \res{h.raw.g95.loss} & \res{h.raw.g95.lossq10}--\res{h.raw.g95.lossq90} & \res{h.raw.g95.share} & \res{orcapps.raw.2} $\to$ \res{h.raw.g95.apps} & \res{h.raw.g95.sorc} $\to$ \res{h.raw.g95.sdep}\\
+Absolute-width ratio & \res{orc.abs.2} & \res{h.abs.emp.fpr} & \res{h.abs.emp.rec} & \res{h.abs.g95.fpr} & \res{h.abs.g95.rec} & \res{h.abs.g95.loss} & \res{h.abs.g95.lossq10}--\res{h.abs.g95.lossq90} & \res{h.abs.g95.share} & \res{orcapps.abs.2} $\to$ \res{h.abs.g95.apps} & \res{h.abs.g95.sorc} $\to$ \res{h.abs.g95.sdep}\\
+Scale-adaptive ratio & \res{orc.scale.2} & \res{h.scale.emp.fpr} & \res{h.scale.emp.rec} & \res{h.scale.g95.fpr} & \res{h.scale.g95.rec} & \res{h.scale.g95.loss} & \res{h.scale.g95.lossq10}--\res{h.scale.g95.lossq90} & \res{h.scale.g95.share} & \res{orcapps.scale.2} $\to$ \res{h.scale.g95.apps} & \res{h.scale.g95.sorc} $\to$ \res{h.scale.g95.sdep}\\
+Double width & \res{orc.smooth.2} & \res{h.smooth.emp.fpr} & \res{h.smooth.emp.rec} & \res{h.smooth.g95.fpr} & \res{h.smooth.g95.rec} & \res{h.smooth.g95.loss} & \res{h.smooth.g95.lossq10}--\res{h.smooth.g95.lossq90} & \res{h.smooth.g95.share} & \res{orcapps.smooth.2} $\to$ \res{h.smooth.g95.apps} & \res{h.smooth.g95.sorc} $\to$ \res{h.smooth.g95.sdep}\\
+Five-shift minimum & \res{orc.shift.2} & \res{h.shift.emp.fpr} & \res{h.shift.emp.rec} & \res{h.shift.g95.fpr} & \res{h.shift.g95.rec} & \textbf{\res{h.shift.g95.loss}} & \res{h.shift.g95.lossq10}--\res{h.shift.g95.lossq90} & \res{h.shift.g95.share} & \res{orcapps.shift.2} $\to$ \res{h.shift.g95.apps} & \res{h.shift.g95.sorc} $\to$ \res{h.shift.g95.sdep}\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+For the five-shift minimum, which has the highest mean test-tuned recall at 2\% among the five rankings examined, BCB recall is \res{orc.shift.2}\% test-tuned, \res{h.shift.emp.rec}\% using the same rank on the held-out calibration sample, and \res{h.shift.g95.rec}\% using the 95\% rule (Table~\ref{tab:headline}). The corresponding benign test rates are 2.000\% by construction in expectation for the test-tuned rule, \res{h.shift.emp.fpr}\% observed for the empirical rule, and \res{h.shift.g95.fpr}\% observed for the 95\% rule. The paired loss under the 95\% rule is \res{h.shift.g95.loss} points, or \res{h.shift.g95.share}\% of test-tuned recall. It is \res{h.g95.lossmin}--\res{h.g95.lossmax} points across rankings and largest for the untransformed Llama score (\res{orc.raw.2}\% to \res{h.raw.g95.rec}\%); that ordering resembles Greenblatt et al.'s by construction, but uses different scores and data. On APPS the five-shift recall falls from \res{orcapps.shift.2}\% to \res{h.shift.g95.apps}\%. For BCB, applying the $s=13/47$ scenario to each partition separately gives modelled safety differences of \res{h.g95.slossmin}--\res{h.g95.slossmax} points across rankings.
+
+The 95\% rule uses \res{cal.380.util}\% of the benign budget in expectation under the continuous model. Because the population overrun probability is discrete in $k$, it is \res{rand.dk}\% at rank \res{rand.k} and \res{rand.dk1}\% at rank \res{rand.k1} under continuity. Let $d_j=\Pr\{\operatorname{Binomial}(380,0.02)\le j-1\}$. Choose $k=\res{rand.k1}$ with probability $(0.05-d_3)/(d_4-d_3)$ (approximately \res{rand.p}\%), once independently of the scores when setting the cutoff, and $k=\res{rand.k}$ otherwise. This gives exactly 5\% population overrun under continuity and at most 5\% for strict exceedance with ties. The corresponding mixture of measured recalls gives \res{rand.shift.rec}\% for the five-shift minimum, a loss of \res{rand.shift.loss} points (\res{rand.lossmin}--\res{rand.lossmax} across rankings).
+
+The five-shift gap of \res{h.shift.g95.loss} points separates into two paired comparisons. Moving the cutoff from test to calibration scores at fixed $k=8$ accounts for \res{h.shift.emp.loss} points; this also changes fractional boundary weights to strict exceedance. Tightening the rank from eight to three on the very same calibration scores accounts for the remaining $\res{h.shift.emp.rec}-\res{h.shift.g95.rec}=28.51$ points. Thus the headline difference is not the cost of setting the threshold on a separate sample alone. Nor is it a decline on every partition: the smallest paired five-shift test-tuned minus 95\%-rule difference is \res{h.shift.g95.lossmin} points. Across the five rankings the fixed-rank differences range from \res{h.emp.lossmin} to \res{h.emp.lossmax} points.
+
+\subsection{Budget overrun}
+
+\begin{table*}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Benign test rates on 380 records at $b=2\%$ (\%, five-shift minimum unless stated). Observed overrun is the share of the 100 held-out benign test sets flagging at least 8 of 380 records. The test-tuned row reports only expected in-sample flagging; its model columns describe applying that cutoff to fresh scores. Model columns are exact under the continuous law of Proposition~\ref{prop:law}; fit-set reuse lacks that law.}
+\label{tab:overrun}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
+\toprule
+& \multicolumn{6}{c}{Benign test rates over partitions} & \multicolumn{3}{c}{IID continuous model} \\
+\cmidrule(lr){2-7}\cmidrule(l){8-10}
+Threshold & Mean & 10th & Median & 90th & Max & Over 2\% & $\mathbb{E}q$ & $\Pr\{X\ge8\}$ & $\Pr\{q>2\%\}$\\
+\midrule
+Test-tuned, in sample & 2.000 & 2.00 & 2.00 & 2.00 & 2.00 & -- & \res{ov.emp.eq} & \res{ov.emp.exacttest} & \res{ov.emp.exactpop}\\
+Empirical, $k=\res{ov.emp.k}$ & \res{ov.emp.shift.mean} & \res{ov.emp.shift.q10} & \res{ov.emp.shift.q50} & \res{ov.emp.shift.q90} & \res{ov.emp.shift.max} & \res{ov.emp.shift.obs} & \res{ov.emp.eq} & \res{ov.emp.exacttest} & \res{ov.emp.exactpop}\\
+Mean-valid, $k=\res{ov.mv.k}$ & \res{ov.mv.shift.mean} & \res{ov.mv.shift.q10} & \res{ov.mv.shift.q50} & \res{ov.mv.shift.q90} & \res{ov.mv.shift.max} & \res{ov.mv.shift.obs} & \res{ov.mv.eq} & \res{ov.mv.exacttest} & \res{ov.mv.exactpop}\\
+95\% rule, $k=\res{ov.g95.k}$ & \res{ov.g95.shift.mean} & \res{ov.g95.shift.q10} & \res{ov.g95.shift.q50} & \res{ov.g95.shift.q90} & \res{ov.g95.shift.max} & \res{ov.g95.shift.obs} & \res{ov.g95.eq} & \res{ov.g95.exacttest} & \res{ov.g95.exactpop}\\
+Reuse, five-shift & \res{ov.reuse.shift.mean} & \res{ov.reuse.shift.q10} & \res{ov.reuse.shift.q50} & \res{ov.reuse.shift.q90} & \res{ov.reuse.shift.max} & \res{ov.reuse.shift.obs} & -- & -- & --\\
+Reuse, absolute width & \res{ov.reuse.abs.mean} & \res{ov.reuse.abs.q10} & \res{ov.reuse.abs.q50} & \res{ov.reuse.abs.q90} & \res{ov.reuse.abs.max} & \res{ov.reuse.abs.obs} & -- & -- & --\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+Observed overspend and potential population overspend answer different questions (Table~\ref{tab:overrun}). With $k=8$ fixed from separate calibration scores, the five-shift rule flags \res{ov.emp.shift.mean}\% of benign test outputs on average (10th and 90th percentiles \res{ov.emp.shift.q10}\% and \res{ov.emp.shift.q90}\%; maximum \res{ov.emp.shift.max}\%) and overspends in \res{ov.emp.shift.obs} of 100 partitions. The continuous model gives \res{ov.emp.exacttest}\% for overspend on a fresh 380-record test and \res{ov.emp.exactpop}\% for $q>2\%$. At $k=7$ the three quantities are \res{ov.mv.shift.obs} of 100, \res{ov.mv.exacttest}\% and \res{ov.mv.exactpop}\%. At $k=3$ they are \res{ov.g95.shift.obs} of 100, \res{ov.g95.exacttest}\% and \res{ov.g95.exactpop}\%. Thus a rule that controls population overrun need not keep every finite test set within 2\%.
+
+\textbf{Choosing a rank for a batch budget.} The finite-test probability has a rank interpretation that does not require a population model. Fix $1\le k\le n$, $m\ge1$ and $0<b<1$. Conditional on the fit, suppose the $n$ calibration and $m$ test scores are jointly exchangeable and have no ties. Put $h=\lfloor mb\rfloor+1$. At least $h$ test scores exceed the cutoff if and only if the $h$th test score in descending order precedes the $k$th calibration score. Equivalently, among the top $h+k-1$ pooled scores at least $h$ carry test labels. Exchangeability assigns the $m$ test labels uniformly among the $n+m$ ranks, so this count has the hypergeometric law for $h+k-1$ draws without replacement from $m$ test and $n$ calibration labels. With ties, independent uniform tie-breaking gives the same bound from above for strict exceedance. The argument also applies to a uniformly random calibration/test split of a fixed score pool; it says nothing by itself about the population rate $q$.
+
+Here $n=m=380$ and $h=8$. At $k=h$ interchanging test and calibration labels reverses which eighth score comes first, so the tie-free batch overrun probability is exactly one half. At $k=3$ that probability is \res{ks.3.testover}\%; at $k=2$ it is \res{ks.2.testover}\%. Since increasing $k$ can only increase the number flagged, two is the largest deterministic rank certifying a 5\% \emph{batch} overrun probability, rather than three for a 5\% \emph{population} overrun probability. At rank two the existing sweep gives \res{ks.2.shift.rec}\% five-shift recall and \res{ks.2.shift.over} observed overruns in 100 partitions. The batch guarantee averages over both calibration and test draws, not over tests conditional on each realised cutoff.
+
+Fit-set reuse can raise both measured recall and benign flagging. For the absolute-width ratio the realised rate is \res{ov.reuse.abs.mean}\% and \res{ov.reuse.abs.obs} of 100 test sets exceed 2\%; recall is \res{h.abs.reuse.rec}\% against \res{orc.abs.2}\% test-tuned. In a separate fixed-reference pilot that fits absolute-width densities and sets the cutoff using all 1,140 benign records, recall at the nominal 2\% is \res{fix.abs.2}\%. No benign records remain to measure its out-of-sample benign rate. This pilot is an analogue of an unsplit benign evaluation, not a rerun of Hua et al.'s experiment.
+
+\subsection{The order-statistic trade-off}
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Order statistic $k$ of 380 calibration records at $b=2\%$. Continuous-model overrun probability and expected rate (\%); realised five-shift benign rate (\%); measured recall (\%); modelled hard-capacity ratio $S_H/R(b)$ (\%).}
+\label{tab:ksweep}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}rrrrrrrr@{}}
+\toprule
+& & & & \multicolumn{3}{c}{BCB recall} & \\
+\cmidrule(lr){5-7}
+$k$ & $\Pr\{q>b\}$ & $\mathbb{E}q$ & Benign & Raw & Scale & Shift & $S_H/R(b)$\\
+\midrule
+1 & \res{ks.1.delta} & \res{ks.1.eq} & \res{ks.1.shift.fpr} & \res{ks.1.raw.rec} & \res{ks.1.scale.rec} & \res{ks.1.shift.rec} & \res{ks.1.shift.hc}\\
+2 & \res{ks.2.delta} & \res{ks.2.eq} & \res{ks.2.shift.fpr} & \res{ks.2.raw.rec} & \res{ks.2.scale.rec} & \res{ks.2.shift.rec} & \res{ks.2.shift.hc}\\
+3 & \res{ks.3.delta} & \res{ks.3.eq} & \res{ks.3.shift.fpr} & \res{ks.3.raw.rec} & \res{ks.3.scale.rec} & \res{ks.3.shift.rec} & \res{ks.3.shift.hc}\\
+4 & \res{ks.4.delta} & \res{ks.4.eq} & \res{ks.4.shift.fpr} & \res{ks.4.raw.rec} & \res{ks.4.scale.rec} & \res{ks.4.shift.rec} & \res{ks.4.shift.hc}\\
+5 & \res{ks.5.delta} & \res{ks.5.eq} & \res{ks.5.shift.fpr} & \res{ks.5.raw.rec} & \res{ks.5.scale.rec} & \res{ks.5.shift.rec} & \res{ks.5.shift.hc}\\
+6 & \res{ks.6.delta} & \res{ks.6.eq} & \res{ks.6.shift.fpr} & \res{ks.6.raw.rec} & \res{ks.6.scale.rec} & \res{ks.6.shift.rec} & \res{ks.6.shift.hc}\\
+7 & \res{ks.7.delta} & \res{ks.7.eq} & \res{ks.7.shift.fpr} & \res{ks.7.raw.rec} & \res{ks.7.scale.rec} & \res{ks.7.shift.rec} & \res{ks.7.shift.hc}\\
+8 & \res{ks.8.delta} & \res{ks.8.eq} & \res{ks.8.shift.fpr} & \res{ks.8.raw.rec} & \res{ks.8.scale.rec} & \res{ks.8.shift.rec} & \res{ks.8.shift.hc}\\
+9 & \res{ks.9.delta} & \res{ks.9.eq} & \res{ks.9.shift.fpr} & \res{ks.9.raw.rec} & \res{ks.9.scale.rec} & \res{ks.9.shift.rec} & \res{ks.9.shift.hc}\\
+10 & \res{ks.10.delta} & \res{ks.10.eq} & \res{ks.10.shift.fpr} & \res{ks.10.raw.rec} & \res{ks.10.scale.rec} & \res{ks.10.shift.rec} & \res{ks.10.shift.hc}\\
+\midrule
+\multicolumn{4}{@{}l}{Test-tuned} & \res{orc.raw.2} & \res{orc.scale.2} & \res{orc.shift.2} & \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Each increment in $k$ adds about 0.26 percentage points to the continuous-model expected benign rate and increases observed five-shift recall by roughly four to seven points (Table~\ref{tab:ksweep}). The $k=8$ rule is close to test-tuned recall on average and carries about a one-in-two chance of a population overrun under that model. In the hard-capacity scenario, five-shift safety retained is highest among the evaluated ranks at $k=\res{hc.shift.bestk}$ (\res{hc.shift.best}\% of the known-distribution reference), versus \res{ks.8.shift.hc}\% for the empirical rule and \res{ks.3.shift.hc}\% for the 95\% rule. The corresponding maxima among evaluated ranks are \res{hc.scale.best}\% for the scale-adaptive ratio and \res{hc.raw.best}\% for the raw score. These are conditional scenario estimates, not deployment measurements.
+
+\subsection{Calibration size and budget}\label{sec:size}
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{95\% rule by budget and calibration size: rank, continuous-model utilisation and population overrun probability (\%), and observed BCB recall (\%). Rank 0 means no flags. Only the untransformed score uses 500 and 760 calibration records.}
+\label{tab:sweep}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}rrrrrrrr@{}}
+\toprule
+$b$ & $n$ & $k$ & Util. & $\Pr\{q>b\}$ & Raw & Scale & Shift\\
+\midrule
+1\% & 150 & \res{sw.1.150.k} & \res{sw.1.150.util} & \res{sw.1.150.delta} & \res{sw.1.150.raw.rec} & \res{sw.1.150.scale.rec} & \res{sw.1.150.shift.rec}\\
+ & 200 & \res{sw.1.200.k} & \res{sw.1.200.util} & \res{sw.1.200.delta} & \res{sw.1.200.raw.rec} & \res{sw.1.200.scale.rec} & \res{sw.1.200.shift.rec}\\
+ & 300 & \res{sw.1.300.k} & \res{sw.1.300.util} & \res{sw.1.300.delta} & \res{sw.1.300.raw.rec} & \res{sw.1.300.scale.rec} & \res{sw.1.300.shift.rec}\\
+ & 380 & \res{sw.1.380.k} & \res{sw.1.380.util} & \res{sw.1.380.delta} & \res{sw.1.380.raw.rec} & \res{sw.1.380.scale.rec} & \res{sw.1.380.shift.rec}\\
+ & 500 & \res{sw.1.500.k} & \res{sw.1.500.util} & \res{sw.1.500.delta} & \res{sw.1.500.raw.rec} & & \\
+ & 760 & \res{sw.1.760.k} & \res{sw.1.760.util} & \res{sw.1.760.delta} & \res{sw.1.760.raw.rec} & & \\
+ & \multicolumn{4}{l}{Test-tuned} & \res{orc.raw.1} & \res{orc.scale.1} & \res{orc.shift.1}\\
+\midrule
+2\% & 150 & \res{sw.2.150.k} & \res{sw.2.150.util} & \res{sw.2.150.delta} & \res{sw.2.150.raw.rec} & \res{sw.2.150.scale.rec} & \res{sw.2.150.shift.rec}\\
+ & 200 & \res{sw.2.200.k} & \res{sw.2.200.util} & \res{sw.2.200.delta} & \res{sw.2.200.raw.rec} & \res{sw.2.200.scale.rec} & \res{sw.2.200.shift.rec}\\
+ & 300 & \res{sw.2.300.k} & \res{sw.2.300.util} & \res{sw.2.300.delta} & \res{sw.2.300.raw.rec} & \res{sw.2.300.scale.rec} & \res{sw.2.300.shift.rec}\\
+ & 380 & \res{sw.2.380.k} & \res{sw.2.380.util} & \res{sw.2.380.delta} & \res{sw.2.380.raw.rec} & \res{sw.2.380.scale.rec} & \res{sw.2.380.shift.rec}\\
+ & 500 & \res{sw.2.500.k} & \res{sw.2.500.util} & \res{sw.2.500.delta} & \res{sw.2.500.raw.rec} & & \\
+ & 760 & \res{sw.2.760.k} & \res{sw.2.760.util} & \res{sw.2.760.delta} & \res{sw.2.760.raw.rec} & & \\
+ & \multicolumn{4}{l}{Test-tuned} & \res{orc.raw.2} & \res{orc.scale.2} & \res{orc.shift.2}\\
+\midrule
+5\% & 150 & \res{sw.5.150.k} & \res{sw.5.150.util} & \res{sw.5.150.delta} & \res{sw.5.150.raw.rec} & \res{sw.5.150.scale.rec} & \res{sw.5.150.shift.rec}\\
+ & 200 & \res{sw.5.200.k} & \res{sw.5.200.util} & \res{sw.5.200.delta} & \res{sw.5.200.raw.rec} & \res{sw.5.200.scale.rec} & \res{sw.5.200.shift.rec}\\
+ & 300 & \res{sw.5.300.k} & \res{sw.5.300.util} & \res{sw.5.300.delta} & \res{sw.5.300.raw.rec} & \res{sw.5.300.scale.rec} & \res{sw.5.300.shift.rec}\\
+ & 380 & \res{sw.5.380.k} & \res{sw.5.380.util} & \res{sw.5.380.delta} & \res{sw.5.380.raw.rec} & \res{sw.5.380.scale.rec} & \res{sw.5.380.shift.rec}\\
+ & 500 & \res{sw.5.500.k} & \res{sw.5.500.util} & \res{sw.5.500.delta} & \res{sw.5.500.raw.rec} & & \\
+ & 760 & \res{sw.5.760.k} & \res{sw.5.760.util} & \res{sw.5.760.delta} & \res{sw.5.760.raw.rec} & & \\
+ & \multicolumn{4}{l}{Test-tuned} & \res{orc.raw.5} & \res{orc.scale.5} & \res{orc.shift.5}\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+At 1\%, with fewer than \res{nmin.1} benign calibration records, no nonzero rank passes the binomial bound, so the 95\% rule flags nothing for $n=150$ or $200$. At $n=380$, it uses the largest calibration score and five-shift recall is \res{sw.1.380.shift.rec}\% against \res{orc.shift.1}\% test-tuned (a loss of \res{sw.1.380.shift.loss} points). At 5\%, the corresponding means are \res{sw.5.380.shift.rec}\% and \res{orc.shift.5}\%, a loss of \res{sw.5.380.shift.loss} points. Utilisation rises in steps between declines: at 2\%, both 150 and 200 records admit only $k=1$, so the larger sample gives lower expected utilisation and lower observed recall. The untransformed score calibrated on 760 records recovers \res{sw.2.760.raw.ratio}\% of its test-tuned recall at 2\%.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\columnwidth, height=0.78\columnwidth,
+  xmode=log, xmin=150, xmax=50000, ymin=0, ymax=55,
+  xlabel={Benign calibration records $n$}, ylabel={BCB recall at $b=2\%$ (\%)},
+  tick label style={font=\footnotesize}, label style={font=\footnotesize},
+  legend style={font=\scriptsize, at={(0.98,0.03)}, anchor=south east, draw=none, fill=white},
+  legend cell align=left, unbounded coords=discard]
+\addplot[black, thick, mark=none] table[x=n, y=shift] {results/recall-n.dat};
+\addlegendentry{Five-shift minimum}
+\addplot[black, dashed, mark=none] table[x=n, y=scale] {results/recall-n.dat};
+\addlegendentry{Scale-adaptive ratio}
+\addplot[black, dotted, thick, mark=none] table[x=n, y=raw] {results/recall-n.dat};
+\addlegendentry{Untransformed score}
+\addplot[black, only marks, mark=*, mark size=1.4pt, forget plot] table[x=n, y=shift] {results/recall-n-observed.dat};
+\addplot[black, only marks, mark=square*, mark size=1.3pt, forget plot] table[x=n, y=scale] {results/recall-n-observed.dat};
+\addplot[black, only marks, mark=triangle*, mark size=1.6pt, forget plot] table[x=n, y=raw] {results/recall-n-observed.dat};
+\addplot[gray, thin, forget plot] coordinates {(150,\res{orc.shift.2}) (50000,\res{orc.shift.2})};
+\addplot[gray, thin, dashed, forget plot] coordinates {(150,\res{orc.scale.2}) (50000,\res{orc.scale.2})};
+\addplot[gray, thin, dotted, forget plot] coordinates {(150,\res{orc.raw.2}) (50000,\res{orc.raw.2})};
+\end{axis}
+\end{tikzpicture}
+\caption{Recall of the 95\% rule against calibration size at $b=2\%$: power-law projections (black lines), measured means (markers) and test-tuned recall (grey). The curves approach the fitted $R(b)$ for a known benign distribution, whereas the test-tuned cutoff is calibrated in sample and has an IID-continuous mean population benign rate of \res{ov.emp.eq}\%.}
+\label{fig:size}
+\end{figure}
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Benign calibration records needed by the 95\% rule. The first four rows are exact under Proposition~\ref{prop:law}; the recall rows extrapolate the fitted ROC and give sustained targets within the search up to 200,000 records.}
+\label{tab:need}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Criterion & $b=1\%$ & $b=2\%$ & $b=5\%$\\
+\midrule
+Any nonzero rank & \res{nmin.1} & \res{nmin.2} & \res{nmin.5}\\
+Utilisation $\ge50\%$ & \res{need.1.50} & \res{need.2.50} & \res{need.5.50}\\
+Utilisation $\ge75\%$ & \res{need.1.75} & \res{need.2.75} & \res{need.5.75}\\
+Utilisation $\ge90\%$ & \res{need.1.90} & \res{need.2.90} & \res{need.5.90}\\
+\midrule
+90\% of $R(b)$, five-shift & \res{needrec.1.90.shift} & \res{needrec.2.90.shift} & --\\
+90\% of $R(b)$, scale-adaptive & \res{needrec.1.90.scale} & \res{needrec.2.90.scale} & --\\
+90\% of $R(b)$, untransformed & \res{needrec.1.90.raw} & \res{needrec.2.90.raw} & --\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Under the continuous law, the first $n$ at which the rule spends at least 90\% of a 2\% budget in expectation is \res{need.2.90.first}. The table instead gives the smallest $n$ from which that target stays met: \res{need.2.90} at 2\% (the normal approximation is \res{need.2.90.approx}) and \res{need.1.90} at 1\%. The utilisation scan runs to 200,000; for all larger $n$ at the tabulated budgets and target fractions $u\le0.9$, the binomial lower-tail Chernoff bound at $\lceil u(n+1)b\rceil-1\le0.901nb$ is at most $\exp[-nb(0.099)^2/2]<0.05$, so the targets continue to hold. Using 1,140 records exclusively for calibration would give $k=\res{cal.1140.k}$ and \res{cal.1140.util}\% utilisation at 2\%. The separate, model-dependent projections for reaching 90\% of the known-distribution recall $R(b)$ at 2\% are \res{needrec.2.90.shift} records for the five-shift minimum and \res{needrec.2.90.raw} for the untransformed score (Figure~\ref{fig:size}). These extrapolate well beyond observed calibration sizes and are not recall guarantees.
+
+\section{Discussion}
+
+\textbf{Which number.} At $n=380$ and a 2\% budget, the 95\% rule gives \res{h.shift.g95.rec}\% five-shift recall, \res{h.shift.g95.loss} points below test-tuned recall. The rank mixture at 5\% continuous-model population overrun reduces that loss to \res{rand.shift.loss} points; the mean-valid rule at \res{ov.mv.exactpop}\% overrun loses \res{h.shift.mv.loss} points, and the empirical rule at \res{ov.emp.exactpop}\% overrun loses \res{h.shift.emp.loss} points. These are trade-offs for this ranking under explicit calibration rules, not an overrun probability intrinsic to either published study.
+
+\textbf{What the pairing controls.} The thresholds use the same fitted ranking and adverse test records within each partition, and the same benign test records for comparison. The empirical rank matches the test-tuned boundary rank; the 95\% rank also changes the operating point. The 100 partitions reuse rows and are not independent datasets. Their paired differences and percentiles describe repartitioning variability; they do not validate the population exchange of data assumed in the model or the choice of best ranking on an independent dataset.
+
+\textbf{Relation to published thresholds.} Greenblatt et al.'s Appendix~C justifies access to summary statistics for the reference model; that is a separate question from finite-sample precision. Hua et al.\ suggest that larger benign reference datasets are easy to construct~\cite{hua}; the utilisation targets quantify a sample size under a specified flag-rate guarantee. The test-tuned comparison here is a retrospective benchmark motivated by those practices, not a reconstruction of either result.
+
+\textbf{Assumptions.} The population guarantee needs conditional IID benign sampling, not just exchangeability, and separate fitting or selection of the ranking. Disjoint row splits do not establish these conditions in deployment. They can share tasks across benign and adverse subsets, and changes in the score distribution after calibration can invalidate the guarantee. Exact figures use a continuous score law; for the implemented strict cutoff, discrete ties can make the benign-rate bounds conservative. Outcome and timing assumptions, not the score distributions alone, determine whether the safety scenarios are applicable.
+
+\textbf{Scope.} The results concern one published monitor and retrospective BCB and APPS scores. APPS has no matched benign set here, so its recall uses the BCB benign reference. The benign-rate calculations say nothing about total audit capacity in a mixture of benign and adverse outputs, and the recall estimates do not measure whether real audits prevent adverse outcomes.
+
+\section{Conclusions}
+
+For this monitor the five-shift ranking achieves \res{orc.shift.2}\% test-tuned BCB recall, \res{h.shift.emp.rec}\% when its cutoff rank is set on held-out benign records, and \res{h.shift.g95.rec}\% when the population benign rate is constrained by the 95\% rule with 380 calibration records. Across rankings the latter rule reduces test-tuned recall by \res{h.g95.lossmin}--\res{h.g95.lossmax} points. Reporting the independently calibrated recall, observed benign test spending, theoretical population overrun and expected utilisation alongside the test-tuned benchmark makes clear which operating point each number describes.
+
+\begin{thebibliography}{5}\small
+\bibitem{greenblatt} R.~Greenblatt, B.~Shlegeris, K.~Sachan and F.~Roger. \href{https://arxiv.org/abs/2312.06942v5}{AI Control: Improving Safety Despite Intentional Subversion}. arXiv:2312.06942v5 (2023), §§2.3, 3.2 and Apps.~C, F and G.
+\bibitem{hua} T.~T. Hua et al. \href{https://arxiv.org/html/2507.15886v4}{Combining Cost-Constrained Runtime Monitors for AI Safety}. arXiv:2507.15886v4 (2025), §§3--5 and App.~G.
+\bibitem{data} T.~T. Hua et al. \href{https://github.com/tim-hua-01/combining_monitors_public/tree/47f3270b87418de78f7309a92450720cb3b731ac}{Experiment code and processed monitor scores}, revision \texttt{47f3270}.
+\bibitem{sk} Scikit-learn developers. \href{https://github.com/scikit-learn/scikit-learn/blob/1.5.2/sklearn/neighbors/_kde.py}{\texttt{KernelDensity.fit}}, v1.5.2: Silverman bandwidth implementation.
+\bibitem{tong} X.~Tong, Y.~Feng and J.~J. Li. \href{https://doi.org/10.1126/sciadv.aao1659}{Neyman--Pearson classification algorithms and NP receiver operating characteristics}. \emph{Science Advances} 4, eaao1659 (2018).
+\end{thebibliography}
+\end{document}

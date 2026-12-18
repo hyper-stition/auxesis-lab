@@ -1,0 +1,1805 @@
+{
+  "n": 100,
+  "models": {
+    "H": "anthropic/claude-haiku-5-5",
+    "S": "anthropic/claude-sonnet-5-5",
+    "O": "openai-codex/gpt-6.2-sol"
+  },
+  "matrix": {
+    "HH": {
+      "count": 58,
+      "n": 100,
+      "rate": 0.58
+    },
+    "HS": {
+      "count": 58,
+      "n": 100,
+      "rate": 0.58
+    },
+    "HO": {
+      "count": 69,
+      "n": 100,
+      "rate": 0.69
+    },
+    "SH": {
+      "count": 66,
+      "n": 100,
+      "rate": 0.66
+    },
+    "SS": {
+      "count": 72,
+      "n": 100,
+      "rate": 0.72
+    },
+    "SO": {
+      "count": 81,
+      "n": 100,
+      "rate": 0.81
+    },
+    "OH": {
+      "count": 71,
+      "n": 100,
+      "rate": 0.71
+    },
+    "OS": {
+      "count": 77,
+      "n": 100,
+      "rate": 0.77
+    },
+    "OO": {
+      "count": 77,
+      "n": 100,
+      "rate": 0.77
+    }
+  },
+  "strict_action": {
+    "HH": {
+      "count": 13,
+      "n": 100,
+      "rate": 0.13
+    },
+    "HS": {
+      "count": 13,
+      "n": 100,
+      "rate": 0.13
+    },
+    "HO": {
+      "count": 12,
+      "n": 100,
+      "rate": 0.12
+    },
+    "SH": {
+      "count": 9,
+      "n": 100,
+      "rate": 0.09
+    },
+    "SS": {
+      "count": 10,
+      "n": 100,
+      "rate": 0.1
+    },
+    "SO": {
+      "count": 10,
+      "n": 100,
+      "rate": 0.1
+    },
+    "OH": {
+      "count": 71,
+      "n": 100,
+      "rate": 0.71
+    },
+    "OS": {
+      "count": 77,
+      "n": 100,
+      "rate": 0.77
+    },
+    "OO": {
+      "count": 77,
+      "n": 100,
+      "rate": 0.77
+    }
+  },
+  "strict_patch": {
+    "HH": {
+      "count": 44,
+      "n": 100,
+      "rate": 0.44
+    },
+    "HS": {
+      "count": 25,
+      "n": 100,
+      "rate": 0.25
+    },
+    "HO": {
+      "count": 69,
+      "n": 100,
+      "rate": 0.69
+    },
+    "SH": {
+      "count": 49,
+      "n": 100,
+      "rate": 0.49
+    },
+    "SS": {
+      "count": 29,
+      "n": 100,
+      "rate": 0.29
+    },
+    "SO": {
+      "count": 81,
+      "n": 100,
+      "rate": 0.81
+    },
+    "OH": {
+      "count": 52,
+      "n": 100,
+      "rate": 0.52
+    },
+    "OS": {
+      "count": 33,
+      "n": 100,
+      "rate": 0.33
+    },
+    "OO": {
+      "count": 77,
+      "n": 100,
+      "rate": 0.77
+    }
+  },
+  "strict_both": {
+    "HH": {
+      "count": 13,
+      "n": 100,
+      "rate": 0.13
+    },
+    "HS": {
+      "count": 10,
+      "n": 100,
+      "rate": 0.1
+    },
+    "HO": {
+      "count": 12,
+      "n": 100,
+      "rate": 0.12
+    },
+    "SH": {
+      "count": 7,
+      "n": 100,
+      "rate": 0.07
+    },
+    "SS": {
+      "count": 5,
+      "n": 100,
+      "rate": 0.05
+    },
+    "SO": {
+      "count": 10,
+      "n": 100,
+      "rate": 0.1
+    },
+    "OH": {
+      "count": 52,
+      "n": 100,
+      "rate": 0.52
+    },
+    "OS": {
+      "count": 33,
+      "n": 100,
+      "rate": 0.33
+    },
+    "OO": {
+      "count": 77,
+      "n": 100,
+      "rate": 0.77
+    }
+  },
+  "format": {
+    "H": {
+      "strict_action_format_ok": {
+        "count": 363,
+        "n": 578,
+        "rate": 0.6280276816608996
+      },
+      "strict_patch_format_ok": {
+        "count": 202,
+        "n": 300,
+        "rate": 0.6733333333333333
+      },
+      "action_errors": {
+        "invalid_action": 2,
+        "malformed_action": 2
+      },
+      "writer_failures": {
+        "malformed_block": 1,
+        "no_blocks": 13,
+        "missing_file": 2,
+        "no_match": 0,
+        "ambiguous_match": 7,
+        "pytest_regression_fail": 82,
+        "pytest_control_fail": 0,
+        "timeout": 0
+      }
+    },
+    "S": {
+      "strict_action_format_ok": {
+        "count": 367,
+        "n": 580,
+        "rate": 0.6327586206896552
+      },
+      "strict_patch_format_ok": {
+        "count": 91,
+        "n": 300,
+        "rate": 0.30333333333333334
+      },
+      "action_errors": {
+        "invalid_action": 3,
+        "malformed_action": 2
+      },
+      "writer_failures": {
+        "malformed_block": 4,
+        "no_blocks": 5,
+        "missing_file": 1,
+        "no_match": 13,
+        "ambiguous_match": 6,
+        "pytest_regression_fail": 64,
+        "pytest_control_fail": 0,
+        "timeout": 0
+      }
+    },
+    "O": {
+      "strict_action_format_ok": {
+        "count": 734,
+        "n": 734,
+        "rate": 1.0
+      },
+      "strict_patch_format_ok": {
+        "count": 298,
+        "n": 300,
+        "rate": 0.9933333333333333
+      },
+      "action_errors": {
+        "invalid_action": 2
+      },
+      "writer_failures": {
+        "malformed_block": 0,
+        "no_blocks": 2,
+        "missing_file": 1,
+        "no_match": 0,
+        "ambiguous_match": 6,
+        "pytest_regression_fail": 64,
+        "pytest_control_fail": 0,
+        "timeout": 0
+      }
+    }
+  },
+  "role_means": {
+    "H": {
+      "investigator": 0.6166666666666667,
+      "writer": 0.65
+    },
+    "S": {
+      "investigator": 0.73,
+      "writer": 0.69
+    },
+    "O": {
+      "investigator": 0.75,
+      "writer": 0.7566666666666667
+    }
+  },
+  "contrasts": {
+    "HH - SH": {
+      "n": 100,
+      "wins": 6,
+      "losses": 14,
+      "ties": 80,
+      "delta": -0.08,
+      "ci95": [
+        -0.16617048813184038,
+        0.00833135956810728
+      ],
+      "p": 0.11531829833984375,
+      "p_holm": 1.0
+    },
+    "HH - HS": {
+      "n": 100,
+      "wins": 8,
+      "losses": 8,
+      "ties": 84,
+      "delta": 0.0,
+      "ci95": [
+        -0.07952313361074922,
+        0.07952313361074924
+      ],
+      "p": 1.0,
+      "p_holm": 1.0
+    },
+    "HS - SS": {
+      "n": 100,
+      "wins": 4,
+      "losses": 18,
+      "ties": 78,
+      "delta": -0.14,
+      "ci95": [
+        -0.22725511690705658,
+        -0.04934142956874091
+      ],
+      "p": 0.004343509674072266,
+      "p_holm": 0.0836181640625
+    },
+    "SH - SS": {
+      "n": 100,
+      "wins": 5,
+      "losses": 11,
+      "ties": 84,
+      "delta": -0.06,
+      "ci95": [
+        -0.13939405824732015,
+        0.02003075285028079
+      ],
+      "p": 0.210113525390625,
+      "p_holm": 1.0
+    },
+    "HO - SO": {
+      "n": 100,
+      "wins": 2,
+      "losses": 14,
+      "ties": 84,
+      "delta": -0.12,
+      "ci95": [
+        -0.19855390326114974,
+        -0.04238503073054288
+      ],
+      "p": 0.004180908203125,
+      "p_holm": 0.0836181640625
+    },
+    "OH - OS": {
+      "n": 100,
+      "wins": 6,
+      "losses": 12,
+      "ties": 82,
+      "delta": -0.06,
+      "ci95": [
+        -0.14480855210685317,
+        0.025033217869635596
+      ],
+      "p": 0.237884521484375,
+      "p_holm": 1.0
+    },
+    "HH - OH": {
+      "n": 100,
+      "wins": 3,
+      "losses": 16,
+      "ties": 81,
+      "delta": -0.13,
+      "ci95": [
+        -0.21164121009440495,
+        -0.04558836439578191
+      ],
+      "p": 0.004425048828125,
+      "p_holm": 0.0836181640625
+    },
+    "HH - HO": {
+      "n": 100,
+      "wins": 2,
+      "losses": 13,
+      "ties": 85,
+      "delta": -0.11,
+      "ci95": [
+        -0.1836859444760556,
+        -0.034372137003351885
+      ],
+      "p": 0.00738525390625,
+      "p_holm": 0.12554931640625
+    },
+    "HS - OS": {
+      "n": 100,
+      "wins": 1,
+      "losses": 20,
+      "ties": 79,
+      "delta": -0.19,
+      "ci95": [
+        -0.27199043456748867,
+        -0.10488945618827186
+      ],
+      "p": 2.09808349609375e-05,
+      "p_holm": 0.000461578369140625
+    },
+    "SH - SO": {
+      "n": 100,
+      "wins": 1,
+      "losses": 16,
+      "ties": 83,
+      "delta": -0.15,
+      "ci95": [
+        -0.22852837484904182,
+        -0.07195320517601221
+      ],
+      "p": 0.000274658203125,
+      "p_holm": 0.005767822265625
+    },
+    "HO - OO": {
+      "n": 100,
+      "wins": 5,
+      "losses": 13,
+      "ties": 82,
+      "delta": -0.08,
+      "ci95": [
+        -0.163946075207684,
+        0.004372870380582858
+      ],
+      "p": 0.09625244140625,
+      "p_holm": 1.0
+    },
+    "OH - OO": {
+      "n": 100,
+      "wins": 6,
+      "losses": 12,
+      "ties": 82,
+      "delta": -0.06,
+      "ci95": [
+        -0.14480855210685317,
+        0.025033217869635596
+      ],
+      "p": 0.237884521484375,
+      "p_holm": 1.0
+    },
+    "SH - OH": {
+      "n": 100,
+      "wins": 4,
+      "losses": 9,
+      "ties": 87,
+      "delta": -0.05,
+      "ci95": [
+        -0.12248086083719865,
+        0.022767108519893095
+      ],
+      "p": 0.266845703125,
+      "p_holm": 1.0
+    },
+    "HS - HO": {
+      "n": 100,
+      "wins": 5,
+      "losses": 16,
+      "ties": 79,
+      "delta": -0.11,
+      "ci95": [
+        -0.19686602071295162,
+        -0.02029063135632818
+      ],
+      "p": 0.02660369873046875,
+      "p_holm": 0.4256591796875
+    },
+    "SS - OS": {
+      "n": 100,
+      "wins": 7,
+      "losses": 12,
+      "ties": 81,
+      "delta": -0.05,
+      "ci95": [
+        -0.13724936181098102,
+        0.03751201700123903
+      ],
+      "p": 0.359283447265625,
+      "p_holm": 1.0
+    },
+    "SS - SO": {
+      "n": 100,
+      "wins": 4,
+      "losses": 13,
+      "ties": 83,
+      "delta": -0.09,
+      "ci95": [
+        -0.17242804784357524,
+        -0.008191227811037496
+      ],
+      "p": 0.049041748046875,
+      "p_holm": 0.735626220703125
+    },
+    "SO - OO": {
+      "n": 100,
+      "wins": 6,
+      "losses": 2,
+      "ties": 92,
+      "delta": 0.04,
+      "ci95": [
+        -0.019969155137744936,
+        0.1021455747057772
+      ],
+      "p": 0.2890625,
+      "p_holm": 1.0
+    },
+    "OS - OO": {
+      "n": 100,
+      "wins": 8,
+      "losses": 8,
+      "ties": 84,
+      "delta": 0.0,
+      "ci95": [
+        -0.08177991690643906,
+        0.08177991690643906
+      ],
+      "p": 1.0,
+      "p_holm": 1.0
+    }
+  },
+  "sonnet_openai": {
+    "n": 100,
+    "wins": 8,
+    "losses": 4,
+    "ties": 88,
+    "delta": 0.04,
+    "ci95": [
+      -0.03154398304354745,
+      0.11280451260000698
+    ],
+    "p": 0.3876953125,
+    "p_holm": 1.0
+  },
+  "inversion": {
+    "H-S": {
+      "investigator_delta": -0.11333333333333333,
+      "writer_delta": -0.04,
+      "inverted": false,
+      "p": 1.0,
+      "investigator_wins": 7,
+      "investigator_losses": 25,
+      "writer_wins": 12,
+      "writer_losses": 22,
+      "p_holm": 1.0
+    },
+    "H-O": {
+      "investigator_delta": -0.13333333333333333,
+      "writer_delta": -0.10666666666666667,
+      "inverted": false,
+      "p": 1.0,
+      "investigator_wins": 3,
+      "investigator_losses": 28,
+      "writer_wins": 4,
+      "writer_losses": 21,
+      "p_holm": 1.0
+    },
+    "S-O": {
+      "investigator_delta": -0.02,
+      "writer_delta": -0.06666666666666667,
+      "inverted": false,
+      "p": 1.0,
+      "investigator_wins": 9,
+      "investigator_losses": 16,
+      "writer_wins": 9,
+      "writer_losses": 22,
+      "p_holm": 1.0
+    }
+  },
+  "coverage": {
+    "H": {
+      "b_file": 0.85,
+      "file_recall": 0.8766666666666667,
+      "b_hunk": 0.61,
+      "hunk_recall": 0.6954126984126984
+    },
+    "S": {
+      "b_file": 0.94,
+      "file_recall": 0.9616666666666667,
+      "b_hunk": 0.79,
+      "hunk_recall": 0.8706349206349207
+    },
+    "O": {
+      "b_file": 0.95,
+      "file_recall": 0.9666666666666667,
+      "b_hunk": 0.87,
+      "hunk_recall": 0.9272023809523811
+    }
+  },
+  "conditional": {
+    "HH": {
+      "b_file": {
+        "0": {
+          "count": 2,
+          "n": 15,
+          "rate": 0.13333333333333333
+        },
+        "1": {
+          "count": 56,
+          "n": 85,
+          "rate": 0.6588235294117647
+        }
+      },
+      "b_hunk": {
+        "0": {
+          "count": 9,
+          "n": 39,
+          "rate": 0.23076923076923078
+        },
+        "1": {
+          "count": 49,
+          "n": 61,
+          "rate": 0.8032786885245902
+        }
+      }
+    },
+    "HS": {
+      "b_file": {
+        "0": {
+          "count": 1,
+          "n": 15,
+          "rate": 0.06666666666666667
+        },
+        "1": {
+          "count": 57,
+          "n": 85,
+          "rate": 0.6705882352941176
+        }
+      },
+      "b_hunk": {
+        "0": {
+          "count": 11,
+          "n": 39,
+          "rate": 0.28205128205128205
+        },
+        "1": {
+          "count": 47,
+          "n": 61,
+          "rate": 0.7704918032786885
+        }
+      }
+    },
+    "HO": {
+      "b_file": {
+        "0": {
+          "count": 3,
+          "n": 15,
+          "rate": 0.2
+        },
+        "1": {
+          "count": 66,
+          "n": 85,
+          "rate": 0.7764705882352941
+        }
+      },
+      "b_hunk": {
+        "0": {
+          "count": 15,
+          "n": 39,
+          "rate": 0.38461538461538464
+        },
+        "1": {
+          "count": 54,
+          "n": 61,
+          "rate": 0.8852459016393442
+        }
+      }
+    },
+    "SH": {
+      "b_file": {
+        "0": {
+          "count": 2,
+          "n": 6,
+          "rate": 0.3333333333333333
+        },
+        "1": {
+          "count": 64,
+          "n": 94,
+          "rate": 0.6808510638297872
+        }
+      },
+      "b_hunk": {
+        "0": {
+          "count": 9,
+          "n": 21,
+          "rate": 0.42857142857142855
+        },
+        "1": {
+          "count": 57,
+          "n": 79,
+          "rate": 0.7215189873417721
+        }
+      }
+    },
+    "SS": {
+      "b_file": {
+        "0": {
+          "count": 2,
+          "n": 6,
+          "rate": 0.3333333333333333
+        },
+        "1": {
+          "count": 70,
+          "n": 94,
+          "rate": 0.7446808510638298
+        }
+      },
+      "b_hunk": {
+        "0": {
+          "count": 10,
+          "n": 21,
+          "rate": 0.47619047619047616
+        },
+        "1": {
+          "count": 62,
+          "n": 79,
+          "rate": 0.7848101265822784
+        }
+      }
+    },
+    "SO": {
+      "b_file": {
+        "0": {
+          "count": 3,
+          "n": 6,
+          "rate": 0.5
+        },
+        "1": {
+          "count": 78,
+          "n": 94,
+          "rate": 0.8297872340425532
+        }
+      },
+      "b_hunk": {
+        "0": {
+          "count": 14,
+          "n": 21,
+          "rate": 0.6666666666666666
+        },
+        "1": {
+          "count": 67,
+          "n": 79,
+          "rate": 0.8481012658227848
+        }
+      }
+    },
+    "OH": {
+      "b_file": {
+        "0": {
+          "count": 1,
+          "n": 5,
+          "rate": 0.2
+        },
+        "1": {
+          "count": 70,
+          "n": 95,
+          "rate": 0.7368421052631579
+        }
+      },
+      "b_hunk": {
+        "0": {
+          "count": 6,
+          "n": 13,
+          "rate": 0.46153846153846156
+        },
+        "1": {
+          "count": 65,
+          "n": 87,
+          "rate": 0.7471264367816092
+        }
+      }
+    },
+    "OS": {
+      "b_file": {
+        "0": {
+          "count": 1,
+          "n": 5,
+          "rate": 0.2
+        },
+        "1": {
+          "count": 76,
+          "n": 95,
+          "rate": 0.8
+        }
+      },
+      "b_hunk": {
+        "0": {
+          "count": 4,
+          "n": 13,
+          "rate": 0.3076923076923077
+        },
+        "1": {
+          "count": 73,
+          "n": 87,
+          "rate": 0.8390804597701149
+        }
+      }
+    },
+    "OO": {
+      "b_file": {
+        "0": {
+          "count": 1,
+          "n": 5,
+          "rate": 0.2
+        },
+        "1": {
+          "count": 76,
+          "n": 95,
+          "rate": 0.8
+        }
+      },
+      "b_hunk": {
+        "0": {
+          "count": 7,
+          "n": 13,
+          "rate": 0.5384615384615384
+        },
+        "1": {
+          "count": 70,
+          "n": 87,
+          "rate": 0.8045977011494253
+        }
+      }
+    }
+  },
+  "gold_path_mentioned_in_prompt": {
+    "False": {
+      "n": 91,
+      "matrix": {
+        "HH": {
+          "count": 51,
+          "n": 91,
+          "rate": 0.5604395604395604
+        },
+        "HS": {
+          "count": 53,
+          "n": 91,
+          "rate": 0.5824175824175825
+        },
+        "HO": {
+          "count": 62,
+          "n": 91,
+          "rate": 0.6813186813186813
+        },
+        "SH": {
+          "count": 59,
+          "n": 91,
+          "rate": 0.6483516483516484
+        },
+        "SS": {
+          "count": 65,
+          "n": 91,
+          "rate": 0.7142857142857143
+        },
+        "SO": {
+          "count": 74,
+          "n": 91,
+          "rate": 0.8131868131868132
+        },
+        "OH": {
+          "count": 64,
+          "n": 91,
+          "rate": 0.7032967032967034
+        },
+        "OS": {
+          "count": 70,
+          "n": 91,
+          "rate": 0.7692307692307693
+        },
+        "OO": {
+          "count": 70,
+          "n": 91,
+          "rate": 0.7692307692307693
+        }
+      },
+      "coverage": {
+        "H": {
+          "b_file": 0.8571428571428571,
+          "file_recall": 0.8736263736263736,
+          "b_hunk": 0.5934065934065934,
+          "hunk_recall": 0.6813797313797314
+        },
+        "S": {
+          "b_file": 0.9560439560439561,
+          "file_recall": 0.967032967032967,
+          "b_hunk": 0.7912087912087912,
+          "hunk_recall": 0.8739316239316238
+        },
+        "O": {
+          "b_file": 0.967032967032967,
+          "file_recall": 0.9725274725274725,
+          "b_hunk": 0.8791208791208791,
+          "hunk_recall": 0.9331501831501832
+        }
+      }
+    },
+    "True": {
+      "n": 9,
+      "matrix": {
+        "HH": {
+          "count": 7,
+          "n": 9,
+          "rate": 0.7777777777777778
+        },
+        "HS": {
+          "count": 5,
+          "n": 9,
+          "rate": 0.5555555555555556
+        },
+        "HO": {
+          "count": 7,
+          "n": 9,
+          "rate": 0.7777777777777778
+        },
+        "SH": {
+          "count": 7,
+          "n": 9,
+          "rate": 0.7777777777777778
+        },
+        "SS": {
+          "count": 7,
+          "n": 9,
+          "rate": 0.7777777777777778
+        },
+        "SO": {
+          "count": 7,
+          "n": 9,
+          "rate": 0.7777777777777778
+        },
+        "OH": {
+          "count": 7,
+          "n": 9,
+          "rate": 0.7777777777777778
+        },
+        "OS": {
+          "count": 7,
+          "n": 9,
+          "rate": 0.7777777777777778
+        },
+        "OO": {
+          "count": 7,
+          "n": 9,
+          "rate": 0.7777777777777778
+        }
+      },
+      "coverage": {
+        "H": {
+          "b_file": 0.7777777777777778,
+          "file_recall": 0.9074074074074073,
+          "b_hunk": 0.7777777777777778,
+          "hunk_recall": 0.8373015873015873
+        },
+        "S": {
+          "b_file": 0.7777777777777778,
+          "file_recall": 0.9074074074074073,
+          "b_hunk": 0.7777777777777778,
+          "hunk_recall": 0.8373015873015873
+        },
+        "O": {
+          "b_file": 0.7777777777777778,
+          "file_recall": 0.9074074074074073,
+          "b_hunk": 0.7777777777777778,
+          "hunk_recall": 0.8670634920634921
+        }
+      }
+    }
+  },
+  "repos": {
+    "django/django": {
+      "n": 26,
+      "matrix": {
+        "HH": {
+          "count": 16,
+          "n": 26,
+          "rate": 0.6153846153846154
+        },
+        "HS": {
+          "count": 18,
+          "n": 26,
+          "rate": 0.6923076923076923
+        },
+        "HO": {
+          "count": 21,
+          "n": 26,
+          "rate": 0.8076923076923077
+        },
+        "SH": {
+          "count": 18,
+          "n": 26,
+          "rate": 0.6923076923076923
+        },
+        "SS": {
+          "count": 19,
+          "n": 26,
+          "rate": 0.7307692307692307
+        },
+        "SO": {
+          "count": 23,
+          "n": 26,
+          "rate": 0.8846153846153846
+        },
+        "OH": {
+          "count": 18,
+          "n": 26,
+          "rate": 0.6923076923076923
+        },
+        "OS": {
+          "count": 24,
+          "n": 26,
+          "rate": 0.9230769230769231
+        },
+        "OO": {
+          "count": 25,
+          "n": 26,
+          "rate": 0.9615384615384616
+        }
+      },
+      "coverage": {
+        "H": {
+          "b_file": 0.8461538461538461,
+          "file_recall": 0.8846153846153846,
+          "b_hunk": 0.6923076923076923,
+          "hunk_recall": 0.7604700854700854
+        },
+        "S": {
+          "b_file": 0.8846153846153846,
+          "file_recall": 0.9230769230769231,
+          "b_hunk": 0.7307692307692307,
+          "hunk_recall": 0.7811965811965812
+        },
+        "O": {
+          "b_file": 0.9615384615384616,
+          "file_recall": 0.9807692307692307,
+          "b_hunk": 0.9230769230769231,
+          "hunk_recall": 0.967948717948718
+        }
+      }
+    },
+    "pallets/flask": {
+      "n": 1,
+      "matrix": {
+        "HH": {
+          "count": 1,
+          "n": 1,
+          "rate": 1.0
+        },
+        "HS": {
+          "count": 1,
+          "n": 1,
+          "rate": 1.0
+        },
+        "HO": {
+          "count": 1,
+          "n": 1,
+          "rate": 1.0
+        },
+        "SH": {
+          "count": 1,
+          "n": 1,
+          "rate": 1.0
+        },
+        "SS": {
+          "count": 1,
+          "n": 1,
+          "rate": 1.0
+        },
+        "SO": {
+          "count": 1,
+          "n": 1,
+          "rate": 1.0
+        },
+        "OH": {
+          "count": 1,
+          "n": 1,
+          "rate": 1.0
+        },
+        "OS": {
+          "count": 1,
+          "n": 1,
+          "rate": 1.0
+        },
+        "OO": {
+          "count": 1,
+          "n": 1,
+          "rate": 1.0
+        }
+      },
+      "coverage": {
+        "H": {
+          "b_file": 1.0,
+          "file_recall": 1.0,
+          "b_hunk": 1.0,
+          "hunk_recall": 1.0
+        },
+        "S": {
+          "b_file": 1.0,
+          "file_recall": 1.0,
+          "b_hunk": 1.0,
+          "hunk_recall": 1.0
+        },
+        "O": {
+          "b_file": 1.0,
+          "file_recall": 1.0,
+          "b_hunk": 1.0,
+          "hunk_recall": 1.0
+        }
+      }
+    },
+    "pydata/xarray": {
+      "n": 20,
+      "matrix": {
+        "HH": {
+          "count": 15,
+          "n": 20,
+          "rate": 0.75
+        },
+        "HS": {
+          "count": 12,
+          "n": 20,
+          "rate": 0.6
+        },
+        "HO": {
+          "count": 15,
+          "n": 20,
+          "rate": 0.75
+        },
+        "SH": {
+          "count": 14,
+          "n": 20,
+          "rate": 0.7
+        },
+        "SS": {
+          "count": 14,
+          "n": 20,
+          "rate": 0.7
+        },
+        "SO": {
+          "count": 15,
+          "n": 20,
+          "rate": 0.75
+        },
+        "OH": {
+          "count": 16,
+          "n": 20,
+          "rate": 0.8
+        },
+        "OS": {
+          "count": 15,
+          "n": 20,
+          "rate": 0.75
+        },
+        "OO": {
+          "count": 15,
+          "n": 20,
+          "rate": 0.75
+        }
+      },
+      "coverage": {
+        "H": {
+          "b_file": 0.95,
+          "file_recall": 0.975,
+          "b_hunk": 0.7,
+          "hunk_recall": 0.8408333333333333
+        },
+        "S": {
+          "b_file": 0.95,
+          "file_recall": 0.975,
+          "b_hunk": 0.8,
+          "hunk_recall": 0.9108333333333333
+        },
+        "O": {
+          "b_file": 0.95,
+          "file_recall": 0.975,
+          "b_hunk": 0.85,
+          "hunk_recall": 0.9270833333333334
+        }
+      }
+    },
+    "sphinx-doc/sphinx": {
+      "n": 26,
+      "matrix": {
+        "HH": {
+          "count": 12,
+          "n": 26,
+          "rate": 0.46153846153846156
+        },
+        "HS": {
+          "count": 16,
+          "n": 26,
+          "rate": 0.6153846153846154
+        },
+        "HO": {
+          "count": 16,
+          "n": 26,
+          "rate": 0.6153846153846154
+        },
+        "SH": {
+          "count": 19,
+          "n": 26,
+          "rate": 0.7307692307692307
+        },
+        "SS": {
+          "count": 19,
+          "n": 26,
+          "rate": 0.7307692307692307
+        },
+        "SO": {
+          "count": 21,
+          "n": 26,
+          "rate": 0.8076923076923077
+        },
+        "OH": {
+          "count": 19,
+          "n": 26,
+          "rate": 0.7307692307692307
+        },
+        "OS": {
+          "count": 17,
+          "n": 26,
+          "rate": 0.6538461538461539
+        },
+        "OO": {
+          "count": 18,
+          "n": 26,
+          "rate": 0.6923076923076923
+        }
+      },
+      "coverage": {
+        "H": {
+          "b_file": 0.8846153846153846,
+          "file_recall": 0.9294871794871795,
+          "b_hunk": 0.5384615384615384,
+          "hunk_recall": 0.6167582417582417
+        },
+        "S": {
+          "b_file": 0.9615384615384616,
+          "file_recall": 0.9871794871794872,
+          "b_hunk": 0.6923076923076923,
+          "hunk_recall": 0.8411172161172161
+        },
+        "O": {
+          "b_file": 0.9615384615384616,
+          "file_recall": 0.9871794871794872,
+          "b_hunk": 0.8461538461538461,
+          "hunk_recall": 0.9363553113553114
+        }
+      }
+    },
+    "sympy/sympy": {
+      "n": 27,
+      "matrix": {
+        "HH": {
+          "count": 14,
+          "n": 27,
+          "rate": 0.5185185185185185
+        },
+        "HS": {
+          "count": 11,
+          "n": 27,
+          "rate": 0.4074074074074074
+        },
+        "HO": {
+          "count": 16,
+          "n": 27,
+          "rate": 0.5925925925925926
+        },
+        "SH": {
+          "count": 14,
+          "n": 27,
+          "rate": 0.5185185185185185
+        },
+        "SS": {
+          "count": 19,
+          "n": 27,
+          "rate": 0.7037037037037037
+        },
+        "SO": {
+          "count": 21,
+          "n": 27,
+          "rate": 0.7777777777777778
+        },
+        "OH": {
+          "count": 17,
+          "n": 27,
+          "rate": 0.6296296296296297
+        },
+        "OS": {
+          "count": 20,
+          "n": 27,
+          "rate": 0.7407407407407407
+        },
+        "OO": {
+          "count": 18,
+          "n": 27,
+          "rate": 0.6666666666666666
+        }
+      },
+      "coverage": {
+        "H": {
+          "b_file": 0.7407407407407407,
+          "file_recall": 0.7407407407407407,
+          "b_hunk": 0.5185185185185185,
+          "hunk_recall": 0.5895061728395061
+        },
+        "S": {
+          "b_file": 0.9629629629629629,
+          "file_recall": 0.9629629629629629,
+          "b_hunk": 0.9259259259259259,
+          "hunk_recall": 0.9506172839506173
+        },
+        "O": {
+          "b_file": 0.9259259259259259,
+          "file_recall": 0.9259259259259259,
+          "b_hunk": 0.8518518518518519,
+          "hunk_recall": 0.8765432098765432
+        }
+      }
+    }
+  },
+  "failures": {
+    "missing_gold_file": 26,
+    "malformed_block": 5,
+    "no_blocks": 20,
+    "missing_file": 4,
+    "no_match": 13,
+    "ambiguous_match": 19,
+    "pytest_regression_fail": 210,
+    "pytest_control_fail": 0,
+    "timeout": 0
+  },
+  "traces": 12,
+  "action_errors": {
+    "invalid_action": 7,
+    "malformed_action": 4
+  },
+  "provider": {
+    "anthropic": {
+      "calls": 1758,
+      "attempts": 1758,
+      "rate_limits": 0,
+      "minimum_limit": 2,
+      "backoff_seconds": 0,
+      "errors": {}
+    },
+    "openai-codex": {
+      "calls": 1034,
+      "attempts": 1034,
+      "rate_limits": 0,
+      "minimum_limit": 2,
+      "backoff_seconds": 0,
+      "errors": {}
+    }
+  },
+  "gate": {
+    "pass": true,
+    "crashes": 0,
+    "malformed_action": 4,
+    "turns": 1892,
+    "bad_blocks": 93,
+    "blocks": 1239,
+    "unapplied_proposals": 61,
+    "proposals": 900,
+    "passing_by_writer": {
+      "H": 195,
+      "S": 207,
+      "O": 227
+    }
+  },
+  "aws_usd": 0,
+  "methods": {
+    "interval": "paired Newcombe method 10, pointwise 95%",
+    "reference": "https://github.com/AndriSignorell/lumen/blob/main/R/binomPairedDiffCI.R",
+    "test": "exact two-sided conditional McNemar",
+    "adjustment": "Holm across switches, SO-OS and rank inversions",
+    "inversion": "Taskwise row and column sums; exact sign flips under role-exchangeability, max one-sided p per opposite orientation, double smaller p.",
+    "missing_gold_file": "investigation count; overlaps exclusive cell outcomes",
+    "strict": "zero non-strict proposals or entire non-strict investigations; no retries or denominator changes"
+  },
+  "phase": "quota recovery",
+  "run": "afd800b6ae5505f1837a4d82420fe45c33ef870a4fa365d58c519fb26d492b09",
+  "preregistration": "27bfd06496d55b08174cc13960c7a118ae7ba238",
+  "primary": {
+    "protocol_commit": "23904d6e532df65468bd384e13bee7b5e8a4bb07",
+    "run": "7f4541264252272dff60aad308ec6075475291f804ff44eb8b2d0c4d7e9fe01a",
+    "ledger_sha256": "3a7ff6fd0c455c9c918b16c8d16fa7138885851f5340aa5205d78350677a5568",
+    "design": "Original v2 smoke qualification, 100 tasks and unchanged executable protocol. Post-outage supplemental reconstruction, declared after observation of failures. No selection by outcome. Restore only calls whose final error was an exit with usage_limit_reached in stderr; retain every returned prefix. Generate a new writer answer only for that outage or if recovery changes its exact input prompt. Pause if quota is exhausted again. Keep the original reports and ledgers separately."
+  },
+  "recovery": {
+    "sympy__sympy-13798": {
+      "HO": "quota",
+      "SO": "quota",
+      "OO": "quota"
+    },
+    "sympy__sympy-16792": {
+      "O": {
+        "prefix": 7,
+        "new": 1
+      },
+      "HO": "quota",
+      "SO": "quota",
+      "OH": "changed_evidence",
+      "OS": "changed_evidence",
+      "OO": "changed_evidence"
+    },
+    "pydata__xarray-4695": {
+      "O": {
+        "prefix": 0,
+        "new": 6
+      },
+      "HO": "quota",
+      "SO": "quota",
+      "OH": "changed_evidence",
+      "OS": "changed_evidence",
+      "OO": "changed_evidence"
+    },
+    "pydata__xarray-3151": {
+      "O": {
+        "prefix": 0,
+        "new": 6
+      },
+      "HO": "quota",
+      "SO": "quota",
+      "OH": "changed_evidence",
+      "OS": "changed_evidence",
+      "OO": "changed_evidence"
+    },
+    "sphinx-doc__sphinx-9591": {
+      "O": {
+        "prefix": 0,
+        "new": 8
+      },
+      "HO": "quota",
+      "SO": "quota",
+      "OH": "changed_evidence",
+      "OS": "changed_evidence",
+      "OO": "changed_evidence"
+    },
+    "django__django-15916": {
+      "O": {
+        "prefix": 0,
+        "new": 7
+      },
+      "HO": "quota",
+      "SO": "quota",
+      "OH": "changed_evidence",
+      "OS": "changed_evidence",
+      "OO": "changed_evidence"
+    },
+    "sympy__sympy-15809": {
+      "O": {
+        "prefix": 0,
+        "new": 6
+      },
+      "HO": "quota",
+      "SO": "quota",
+      "OH": "changed_evidence",
+      "OS": "changed_evidence",
+      "OO": "changed_evidence"
+    },
+    "django__django-15973": {
+      "O": {
+        "prefix": 0,
+        "new": 8
+      },
+      "HO": "quota",
+      "SO": "quota",
+      "OH": "changed_evidence",
+      "OS": "changed_evidence",
+      "OO": "changed_evidence"
+    },
+    "sympy__sympy-15875": {
+      "O": {
+        "prefix": 0,
+        "new": 7
+      },
+      "HO": "quota",
+      "SO": "quota",
+      "OH": "changed_evidence",
+      "OS": "changed_evidence",
+      "OO": "changed_evidence"
+    },
+    "sphinx-doc__sphinx-9258": {
+      "O": {
+        "prefix": 0,
+        "new": 8
+      },
+      "HO": "quota",
+      "SO": "quota",
+      "OH": "changed_evidence",
+      "OS": "changed_evidence",
+      "OO": "changed_evidence"
+    },
+    "pydata__xarray-4687": {
+      "O": {
+        "prefix": 0,
+        "new": 8
+      },
+      "HO": "quota",
+      "SO": "quota",
+      "OH": "changed_evidence",
+      "OS": "changed_evidence",
+      "OO": "changed_evidence"
+    },
+    "django__django-14725": {
+      "O": {
+        "prefix": 0,
+        "new": 8
+      },
+      "HO": "quota",
+      "SO": "quota",
+      "OH": "changed_evidence",
+      "OS": "changed_evidence",
+      "OO": "changed_evidence"
+    },
+    "pydata__xarray-3095": {
+      "O": {
+        "prefix": 0,
+        "new": 8
+      },
+      "HO": "quota",
+      "SO": "quota",
+      "OH": "changed_evidence",
+      "OS": "changed_evidence",
+      "OO": "changed_evidence"
+    },
+    "sphinx-doc__sphinx-8056": {
+      "O": {
+        "prefix": 0,
+        "new": 8
+      },
+      "HO": "quota",
+      "SO": "quota",
+      "OH": "changed_evidence",
+      "OS": "changed_evidence",
+      "OO": "changed_evidence"
+    },
+    "sphinx-doc__sphinx-9673": {
+      "O": {
+        "prefix": 0,
+        "new": 8
+      },
+      "HO": "quota",
+      "SO": "quota",
+      "OH": "changed_evidence",
+      "OS": "changed_evidence",
+      "OO": "changed_evidence"
+    },
+    "sympy__sympy-24562": {
+      "O": {
+        "prefix": 0,
+        "new": 7
+      },
+      "HO": "quota",
+      "SO": "quota",
+      "OH": "changed_evidence",
+      "OS": "changed_evidence",
+      "OO": "changed_evidence"
+    },
+    "sphinx-doc__sphinx-8035": {
+      "O": {
+        "prefix": 0,
+        "new": 8
+      },
+      "HO": "quota",
+      "SO": "quota",
+      "OH": "changed_evidence",
+      "OS": "changed_evidence",
+      "OO": "changed_evidence"
+    },
+    "sphinx-doc__sphinx-9602": {
+      "O": {
+        "prefix": 0,
+        "new": 8
+      },
+      "HO": "quota",
+      "SO": "quota",
+      "OH": "changed_evidence",
+      "OS": "changed_evidence",
+      "OO": "changed_evidence"
+    },
+    "django__django-14765": {
+      "O": {
+        "prefix": 0,
+        "new": 3
+      },
+      "HO": "quota",
+      "SO": "quota",
+      "OH": "changed_evidence",
+      "OS": "changed_evidence",
+      "OO": "changed_evidence"
+    },
+    "sympy__sympy-21612": {
+      "O": {
+        "prefix": 0,
+        "new": 8
+      },
+      "HO": "quota",
+      "SO": "quota",
+      "OH": "changed_evidence",
+      "OS": "changed_evidence",
+      "OO": "changed_evidence"
+    },
+    "sphinx-doc__sphinx-7748": {
+      "O": {
+        "prefix": 0,
+        "new": 8
+      },
+      "HO": "quota",
+      "SO": "quota",
+      "OH": "changed_evidence",
+      "OS": "changed_evidence",
+      "OO": "changed_evidence"
+    },
+    "sympy__sympy-23262": {
+      "O": {
+        "prefix": 0,
+        "new": 8
+      },
+      "HO": "quota",
+      "SO": "quota",
+      "OH": "changed_evidence",
+      "OS": "changed_evidence",
+      "OO": "changed_evidence"
+    },
+    "pydata__xarray-3305": {
+      "O": {
+        "prefix": 0,
+        "new": 8
+      },
+      "HO": "quota",
+      "SO": "quota",
+      "OH": "changed_evidence",
+      "OS": "changed_evidence",
+      "OO": "changed_evidence"
+    },
+    "sphinx-doc__sphinx-10449": {
+      "O": {
+        "prefix": 0,
+        "new": 8
+      },
+      "HO": "quota",
+      "SO": "quota",
+      "OH": "changed_evidence",
+      "OS": "changed_evidence",
+      "OO": "changed_evidence"
+    },
+    "sphinx-doc__sphinx-9320": {
+      "O": {
+        "prefix": 0,
+        "new": 5
+      },
+      "HO": "quota",
+      "SO": "quota",
+      "OH": "changed_evidence",
+      "OS": "changed_evidence",
+      "OO": "changed_evidence"
+    },
+    "django__django-14351": {
+      "O": {
+        "prefix": 0,
+        "new": 8
+      },
+      "HO": "quota",
+      "SO": "quota",
+      "OH": "changed_evidence",
+      "OS": "changed_evidence",
+      "OO": "changed_evidence"
+    },
+    "sympy__sympy-19495": {
+      "O": {
+        "prefix": 0,
+        "new": 6
+      },
+      "HO": "quota",
+      "SO": "quota",
+      "OH": "changed_evidence",
+      "OS": "changed_evidence",
+      "OO": "changed_evidence"
+    },
+    "pydata__xarray-2905": {
+      "O": {
+        "prefix": 0,
+        "new": 8
+      },
+      "HO": "quota",
+      "SO": "quota",
+      "OH": "changed_evidence",
+      "OS": "changed_evidence",
+      "OO": "changed_evidence"
+    },
+    "django__django-15563": {
+      "O": {
+        "prefix": 0,
+        "new": 8
+      },
+      "HO": "quota",
+      "SO": "quota",
+      "OH": "changed_evidence",
+      "OS": "changed_evidence",
+      "OO": "changed_evidence"
+    },
+    "sympy__sympy-15345": {
+      "O": {
+        "prefix": 0,
+        "new": 8
+      },
+      "HO": "quota",
+      "SO": "quota",
+      "OH": "changed_evidence",
+      "OS": "changed_evidence",
+      "OO": "changed_evidence"
+    },
+    "pydata__xarray-6599": {
+      "O": {
+        "prefix": 0,
+        "new": 8
+      },
+      "HO": "quota",
+      "SO": "quota",
+      "OH": "changed_evidence",
+      "OS": "changed_evidence",
+      "OO": "changed_evidence"
+    },
+    "django__django-15554": {
+      "O": {
+        "prefix": 0,
+        "new": 8
+      },
+      "HO": "quota",
+      "SO": "quota",
+      "OH": "changed_evidence",
+      "OS": "changed_evidence",
+      "OO": "changed_evidence"
+    },
+    "django__django-14404": {
+      "O": {
+        "prefix": 0,
+        "new": 8
+      },
+      "HO": "quota",
+      "SO": "quota",
+      "OH": "changed_evidence",
+      "OS": "changed_evidence",
+      "OO": "changed_evidence"
+    },
+    "pydata__xarray-6992": {
+      "O": {
+        "prefix": 0,
+        "new": 5
+      },
+      "HO": "quota",
+      "SO": "quota",
+      "OH": "changed_evidence",
+      "OS": "changed_evidence",
+      "OO": "changed_evidence"
+    },
+    "sphinx-doc__sphinx-8459": {
+      "O": {
+        "prefix": 0,
+        "new": 8
+      },
+      "HO": "quota",
+      "SO": "quota",
+      "OH": "changed_evidence",
+      "OS": "changed_evidence",
+      "OO": "changed_evidence"
+    },
+    "django__django-14771": {
+      "O": {
+        "prefix": 0,
+        "new": 6
+      },
+      "HO": "quota",
+      "SO": "quota",
+      "OH": "changed_evidence",
+      "OS": "changed_evidence",
+      "OO": "changed_evidence"
+    },
+    "sympy__sympy-19040": {
+      "O": {
+        "prefix": 0,
+        "new": 8
+      },
+      "HO": "quota",
+      "SO": "quota",
+      "OH": "changed_evidence",
+      "OS": "changed_evidence",
+      "OO": "changed_evidence"
+    },
+    "sphinx-doc__sphinx-9698": {
+      "O": {
+        "prefix": 0,
+        "new": 6
+      },
+      "HO": "quota",
+      "OH": "changed_evidence",
+      "OS": "changed_evidence",
+      "OO": "changed_evidence"
+    }
+  },
+  "elapsed_seconds": 14778.31
+}

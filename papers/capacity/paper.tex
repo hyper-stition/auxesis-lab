@@ -1,0 +1,299 @@
+\documentclass[11pt,a4paper,twocolumn]{article}
+\input{../../shared/auxesis-style.tex}
+\title{The Capacity to Return\\[3pt]\large Response laws, material renewal and regenerative competence}
+\auxesisauthor
+\hypersetup{pdftitle={The Capacity to Return},pdfsubject={Response laws, material renewal and regenerative competence},pdfkeywords={regeneration, pattern memory, stochastic reduction, viability, bioelectricity}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Regeneration can restore present function without restoring the processes needed to recover that function again. We propose to characterize tissue organization by a family of response laws: distributions of functional outcomes under specified disturbances, interventions and conditions of support. Planarian pattern memory motivates this choice of state. Finite stochastic models separate displacement of a tissue ensemble, alteration of its collective dynamics and depletion of its means of repair. Distinct microscopic rate architectures can realize the same collective law. The independence that protects such a law against hidden fluctuations also limits the influence of interventions confined to those fluctuations. We distinguish this quantitative limit on access from a mixing constraint on memory after withdrawal and a recursive viability criterion for repeated recovery. A matched-history calculation shows how to reveal a hidden difference without identifying its substrate. Paired interventions test whether reversing their order changes the outcome by the amount predicted from their individual dynamics. These results motivate experiments that measure which recoveries remain available after temporary correction ends. The biological hypothesis is that a tissue can restore an old capacity through a new material organization, and regulate when that organization is susceptible to revision.
+\end{abstract}
+
+\section{Regenerative organization}
+
+Regeneration requires tissue to produce structures that are no longer present. The relevant organization must therefore be sought not only in the regenerated structures but also in the surviving tissue that determines what will replace them. In a planarian, the ability to produce new cell types and the information that directs their arrangement can be experimentally separated. Witchley and colleagues found region-specific expression of position-control genes in differentiated body-wall muscle. Following amputation, existing muscle cells in irradiated tail fragments could begin expressing an anterior gene even in the absence of the neoblasts needed to make new tissue \cite{muscle}. The positional system can itself be reorganized. Its reorganization and the construction of an anterior structure are distinct biological events.
+
+Electrical physiology supplies a complementary distinction. In regenerating planarian fragments, Beane and colleagues found that preventing anterior blastema depolarization inhibited head formation; depolarizing a posterior-facing blastema could induce an ectopic head \cite{beane}. Durant and colleagues asked whether a transient perturbation of gap-junctional communication could change subsequent regeneration \cite{durant}. Of 155 morphologically normal regenerates recut in water, 23\% regenerated with two heads. In a separate arm, manipulation of membrane voltage in persistently two-headed animals restored single-headed regeneration in 34\% of 102, with the change retained through later recuts. The first observation concerns a latent difference between presently similar animals; the second concerns a revision of what a later injury produces. These experiments establish a persistent change in regenerative pattern, not, by themselves, an improvement in function or in the capacity to recover from subsequent injury.
+
+The distinction extends beyond axial identity. Murugan and colleagues reported that a 24-hour treatment of amputated adult \emph{Xenopus laevis} hindlimbs was followed by 18 months of regrowth; tissue complexity and sensorimotor function exceeded those of control spikes \cite{frog}. The instructive input and the ensuing development have very different durations. This result makes endogenous continuation a plausible object of study without deciding whether the regenerated limb could repeat the response. Taken together, these experiments give three separate questions: what specifies an outcome, what builds it, and what remains able to specify and build it again?
+
+Our hypothesis concerns the last question. A tissue may maintain a scale of organization: its changing constituents continue to support reliable collective responses. It may also regulate which disturbances can revise those responses, as opposed to merely displacing the tissue within an existing repertoire. Restoration could then proceed through a different material realization of an earlier capacity. The experimental target is a set of maintained possibilities, not return to one configuration. To make that proposal testable we need to say which futures are compared, which interventions are available, and who supplies the correction after an experiment has ended.
+
+\section{Response laws and biological equivalence}
+
+Fix the tissue boundary, observational resolution and time horizon. An experiment $e$ specifies a disturbance, the allowed subsequent actions, ordinary environmental support, an observation schedule and the rule for scoring the outcome $O_e$. With $h$ the history available at its start, define
+\begin{equation}
+ C_e(h,D)=\Pr_e\{O_e\in D\mid h\}.                 \label{eq:atlas}
+\end{equation}
+Here $D$ is a specified set of outcomes. The subscript denotes assignment to the test, rather than conditioning retrospectively on which intervention happened to be given. An outcome may be recovery of regulated transport by a deadline, a subsequent change of axial identity, or an entire sequence of functional measurements. The collection of laws $C_e(h,\cdot)$ is the \emph{response atlas}. Its antecedent in predictive representations is the use of predictions of future action-conditioned observations as state coordinates \cite{predictive}. Here the choice of coordinates is governed by function and continuation: a test can include the reserve remaining when recovery is complete.
+
+Histories $h,h'$ are equivalent for a family $\mathcal E$ when their laws in \eqref{eq:atlas} agree for every $e\in\mathcal E$. Adding a challenge can split such a class; observing a new microscopic difference need not. This gives an experimental interpretation of the relation between embodiment and a repertoire of patterns raised by Levin \cite{levin}: the correspondence is established through shared response laws. Equivalence becomes useful for control only on the tests that include the actions, observation histories and outcomes on which the controller will rely. A finite panel need not itself evolve as a Markov process; sufficiency is assessed by its predictions of subsequent, independently chosen tests.
+ 
+It is helpful to distinguish equivalence from acceptability. For each challenge let $D_e$ be its acceptable functional outcomes and $\gamma_e$ a probability standard determined independently of the response model. For a given history the repertoire of adequate responses under the specified support is
+\[
+ \mathcal C(h)=\{e\in\mathcal E:C_e(h,D_e)\ge\gamma_e\}.
+\]
+A finite intervention can enlarge this set even if it fails to recover every earlier response law exactly. Conversely, improving one coordinate at the expense of another need not enlarge the set. In this sense the object of comparison is a repertoire, not a scalar ordering of tissues. A repeated challenge asks whether one recovery preserves the repertoire of the tissue undertaking the next.
+
+\subsection{Identification by an assay panel}
+For a finite illustration let $p$ be an initial probability row on $n$ microscopic states. Suppose each test has a known stochastic matrix $M_e$, with row $x$ its outcome distribution from state $x$. The prediction is $pM_e$. For the concatenated matrix $M=[M_1\,\cdots\, M_m]$,
+\begin{equation}
+ p\sim_{\mathcal E}p' \quad\Longleftrightarrow\quad (p-p')M=0.
+ \label{eq:rank}
+\end{equation}
+The panel identifies all initial laws exactly when $\operatorname{rank}M=n$. Indeed a row $v$ in its left null space has $v\mathbf 1=0$ since $M_e\mathbf 1=\mathbf 1$. If $v\ne0$, small perturbations in the directions $\pm v$ of any strictly positive law are distinct probability rows with the same predictions. Full row rank excludes such pairs. More economically, a new outcome column $m$ is predictable for \emph{all} initial laws from this panel precisely when $m$ lies in the column space of $M$: this is the orthogonal complement of its left null space. Predicting the next recovery can require fewer measurements than identifying the entire initial law.
+
+For example, enumerate the two signs $(Y,H)$ as $++,+-,-+,--$. The separately measured marginals of $Y$ and $H$ give four outcome columns of rank three. The undetected row $(1,-1,-1,1)$ changes their association; it is visible in a joint observation, whose matrix is $I_4$. Measurements on different sacrificed specimens do not supply that joint observation. In an estimated response model, small singular values, uncertain response operators and noise also matter. Equation~\eqref{eq:rank} identifies what can be distinguished \emph{given} the operators; the following construction shows why the operators' physical interpretation is a further question.
+
+\section{Matched histories and latent dynamics}
+
+Consider a freely measured pool $f$ and an unobserved store $z$. Input enters $f$; clearance has rate $c$, transfer to the store rate $a$, and return from it rate $r$. Between inputs,
+\begin{align}
+  \dot f &= -(c+a)f+rz, \nonumber\\
+  \dot z &= af-rz. \label{eq:pool}
+\end{align}
+These are material deviations rather than probabilities. From an initial state of zero, a pulse of size $v$ adds $v$ to $f$. Let $k(t)$ be the free response at age $t$ to one unit. History B delivers a single unit at age $1$ before the matching time. History A divides the unit between ages $3$ and $0.25$. The fraction assigned to the older pulse is determined, rather than fitted:
+\[
+ \alpha=\frac{k(0.25)-k(1)}{k(0.25)-k(3)} .
+\]
+Indeed $\alpha k(3)+(1-\alpha)k(0.25)=k(1)$, and the response below is strictly decreasing for the chosen parameters. With $(c,a,r)=(1,0.8,0.2)$, the weights are $0.7527$ and $0.2473$. At the match $f=0.189963$ for both histories, but $z_A=0.282934$ and $z_B=0.335144$. With further input set to zero, $\dot f_B-\dot f_A=r(z_B-z_A)>0$ at that instant. The later difference has a sign and a timescale predicted before it is observed.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{matched_history.pdf}
+  \caption{\textbf{Delayed separation of matched histories.} (a) Pulse schedules with equal total input and equal free-pool signal at time zero. (b) Free-pool trajectories following the match. (c) The difference $f_B-f_A$ attains its maximum at $t=1.614$ before decaying to zero. Time, amounts and rates are in model units; no tissue data are plotted.}
+  \label{fig:history}
+\end{figure*}
+
+The two relaxation rates of (\ref{eq:pool}) are $\lambda_s=0.105573$ and $\lambda_f=1.894427$, slow and fast, respectively. Because the readouts start together, their difference is proportional to $e^{-\lambda_s t}-e^{-\lambda_f t}$. Setting its slope to zero gives the delay of greatest separation,
+\[
+ t_*=\frac{\log(\lambda_f/\lambda_s)}{\lambda_f-\lambda_s}.
+\]
+At $t_*=1.614034$, A reads 0.042103 and B reads 0.046752; the difference before rounding is 0.004648. At long delays both signals vanish. This delay maximizes the standardized separation of the two means for one observation with time-independent variance. A tissue experiment would estimate its own timescale and measurement variance; the dimensionless delay is not a biological parameter.
+
+\subsection{Equivalence of input--output realizations}
+The matched response rules out $f(0)$ as a sufficient initial condition for deterministic prediction of $f(t)$ under the same subsequent inputs. It does not identify the store. The two positive decay rates are the roots of $\lambda^2-(c+a+r)\lambda+cr=0$. The unit response has $k(0)=1$, $k'(0)=-(c+a)$, hence
+\[
+\begin{aligned}
+ k(t)&=w e^{-\lambda_s t}+(1-w)e^{-\lambda_f t},\\
+ w&=\frac{\lambda_f-(c+a)}{\lambda_f-\lambda_s}.
+\end{aligned}
+\]
+Both weights are positive here: $w=0.052786$ and $1-w=0.947214$. A second realization splits each pulse in those proportions between two \emph{noncommunicating} components clearing at rates $\lambda_s$ and $\lambda_f$, and observes their sum. By linearity its signal from rest is identical to that of the exchanging pools for every pulse history. Additional scalar measurements can resolve the history contrast arbitrarily well in the model, yet cannot decide between return flow and two independent clearance processes. A measurement selective for the putative stored material, or an independently characterized intervention specific to exchange, is needed to discriminate between those physical accounts.
+
+\section{Physical realizations of a collective law}
+
+The equivalence just constructed holds at one input and output. There is a stronger equivalence that preserves an entire collective jump process. Let a finite microscopic state $x$ have retained label $y=\phi(x)$; the states with the same label form a fibre. Write $J_{xy}=\mathbf 1_{\{\phi(x)=y\}}$. For a microscopic generator $Q$ and a row law $\dot p=pQ$, the retained law is $q=pJ$. Fix a retained generator $K$. The exact forward realizations are
+\begin{equation}
+ \mathcal R(J,K)=\{Q:\ Q\text{ a generator},\ QJ=JK\}.
+ \label{eq:realize}
+\end{equation}
+For $y'\ne y$, $(QJ)_{xy'}$ sums the rates of all routes from $x$ into fibre $y'$. Equation~\eqref{eq:realize} fixes their \emph{sum}, not the microscopic destinations of the jumps or the rates within a fibre. The retained jump intensity is therefore $K_{yy'}$ for every microscopic past ending in $y$. This is strong lumpability. Since generator constraints are convex and the displayed equality is linear, $\mathcal R$ is convex. Even bounded, measurably time-varying rates in this set give the same retained path law for the same initial retained law. If a policy acts on the retained history, this statement applies action by action with its specified $K^a$.
+
+As a concrete pair, on $(Y,H)\in\{-1,1\}^2$ let a rate-one jump flip $Y$ in one architecture and flip both $Y$ and $H$ in another. Add any hidden-only flip rates to either. Each architecture and each convex interpolation has unit rate into the opposite $Y$ fibre, hence, starting at $Y=+1$,
+\[
+ \Pr\{Y_t=+1\}=\tfrac12(1+e^{-2t}).
+\]
+Their hidden redistribution can differ even immediately after a retained jump. Agreement of response dynamics does not oblige either architecture to reconstruct the other's material state. Equation~\eqref{eq:realize} establishes this possibility at a fixed partition, not the physical feasibility or energetic cost of an interpolation. Across different microscopic state spaces one needs a common interpretation of the retained labels and actions instead. Biologically, this distinction admits a demanding form of restoration: a changed tissue could regain the responses of interest while renewing the structures that support them by a different route.
+
+\subsection{State displacement and structural change}
+To distinguish a change of rates from displacement with the rates held fixed, choose a stochastic reconstruction $\Gamma$ supported on the fibres, so $\Gamma J=I$. Its rows specify conditional microscopic ensembles. Set $\Pi=J\Gamma$, $K=\Gamma QJ$ and $z=p-q\Gamma$. Then $zJ=0$. Two different residuals enter the dynamics \cite{rogers,givan,repair}:
+\begin{align}
+ A&=\Gamma Q-K\Gamma, &F&=QJ-JK,                 \label{eq:defects}\\
+ \dot q&=qK+zF, &\dot z&=zQ(I-\Pi)+qA.           \label{eq:balance}
+\end{align}
+The second line follows by substituting $p=q\Gamma+z$ in $\dot p=pQ$ and differentiating $z=p(I-\Pi)$ for fixed $\Gamma$. It explains why two notions of exact reduction arise. If $A=0$, an ensemble initially reconstructed as $q\Gamma$ remains in that family. If $F=0$, the retained dynamics are autonomous for \emph{every} initial ensemble, without a chosen reconstruction. Under controlled actions these assertions require the respective identities for each action; preserving a linked family across actions requires a common reconstruction. Conditional independence of two components given a third in a stationary distribution supplies neither identity by itself.
+
+An intervention can reduce displacement without changing either residual. At rate $\rho$ redraw $x$ from the chosen reconstruction in its current fibre, adding $R=\rho(\Pi-I)$ to $Q$. Then $RJ=0$, $\Gamma R=0$, and $zR=-\rho z$. The two defects stay fixed while the transverse equation in \eqref{eq:balance} acquires additional damping. Where $qA\ne0$ it still has a source of displacement. Nor does $z=0$ at one time diagnose its source: choosing $\Gamma$ to reproduce the instantaneously observed fibre conditionals makes that equality true by construction.
+
+A reversible example \cite{repair} locates the distinction in an observable. Let $Y$ flip at rate $a+\theta H$ and $H$ at rate $\kappa/2$; $a>|\theta|$ and $\kappa>0$. The uniform law is stationary for every $\theta$ by pairwise balance. For uniform reconstruction of $H$, $K$ has flip rate $a$; the maximum absolute row sums of $A$ and $F$ are both $2|\theta|$. Write $u=\mathbb E Y$, $w=\mathbb E(YH)$. Then
+\[
+ \dot u=-2au-2\theta w,\qquad
+ \dot w=-(2a+\kappa)w-2\theta u .
+\]
+Under stationarity let $C(t)=\mathbb E[Y_0Y_t]$. By symmetry it equals $u(t)$ started with $Y_0=1$ and uniform $H_0$, giving $C'(0)=-2a$ and $C''(0)=4a^2+4\theta^2$. A stationary binary Markov chain with that uniform law and initial slope would have $C(t)=e^{-2at}$. Thus a time series can distinguish a failure of the reduced law that not even a complete stationary census of the four microscopic states would reveal. In tissue, a discrepancy of this kind tests a specified model; altered rates, an omitted slow variable and drift of the measurement process make different predictions for further experiments.
+
+\section{Material renewal and the cost of repair}
+
+Vernadsky's account of the biosphere places living organization within transformations of energy; Prigogine's theory of dissipative structures explains why continued exchange can sustain dynamical order away from equilibrium \cite{vernadsky,prigogine}. A regenerative tissue poses a further problem. The processes of replacement must preserve, among other things, the relations that direct replacement. In the account of organizational closure developed by Montévil and Mossio \cite{closure}, constraints regulate material processes on one timescale and depend on processes regulated by other constraints for their own maintenance on another. This is distinct from the stochastic closure of \eqref{eq:realize}: the latter specifies which details disappear from a prediction, not what supplies the physical conditions for that prediction to remain valid.
+
+Supply is a flux from the environment. Reserve is a stock accumulated and available to the tissue. Use depends on transport, catalytic capacity and coordination of expenditure. Two specimens with the same measured stock can therefore repair at different rates; two with the same influx can emerge from repair with different stocks. Nor is a metabolic signal necessarily a stock measurement. Love and colleagues found that reducing wound-induced reactive oxygen species in \emph{Xenopus} tadpoles impaired tail regeneration and reduced cell proliferation; sustained production was required for Wnt signalling and activation of its downstream target \emph{fgf20} \cite{love}. The redox response in this case participates in the regulation of growth. Interpreting a reporter as an available repair budget would lose precisely that distinction.
+
+Consider the constitutive model \cite{repair} in which the hidden rate dependence $\theta$ above can itself be repaired, using a nonnegative reserve $r$. Supply is limited by structural integrity:
+\begin{align}
+ \dot\theta &=-kr\theta,                                    \nonumber\\
+ \dot r &=\sigma(1-\theta^2/\Theta^2)-\lambda r-\eta r\theta^2 .
+ \label{eq:material}
+\end{align}
+Here $0<\Theta<a$, $|\theta_0|\le\Theta$, $k,\eta>0$ and $\sigma,\lambda\ge0$. The terms in $\dot r$ are uptake, leakage and repair expenditure; $k$ specifies how effectively reserve can be used. Repair improves uptake, which can in turn sustain repair. Integration gives $|\theta_t|=|\theta_0|\exp(-k\int_0^t r_s\,ds)$. It is the time integral of usable reserve, not the initial stock in isolation, that sets the remaining defect.
+
+Set $d=|\theta|$ and take no supply, with initial defect $d_0>\varepsilon>0$. Division of the two rate equations gives $\mathrm{d}r/\mathrm{d}d=\lambda/(kd)+\eta d/k$ while repair proceeds. At tolerance $\varepsilon$ the required draw on reserve is consequently
+\begin{equation}
+ B_\varepsilon=
+ \frac{\lambda}{k}\log\frac{d_0}{\varepsilon}
+ +\frac{\eta}{2k}(d_0^2-\varepsilon^2).
+ \label{eq:budget}
+\end{equation}
+Finite-time attainment requires $r_0>B_\varepsilon$: for a strictly larger stock, $r$ is bounded away from zero until attainment; at equality the tolerance is approached with vanishing repair rate. A smaller stock leaves a larger defect. With neither supply nor leakage, $r-\eta\theta^2/(2k)$ is conserved. A negative balance leaves incomplete repair, a zero balance gives $\theta^2(t)=d_0^2/(1+\eta d_0^2t)$, and a positive balance gives asymptotically exponential repair. If $\lambda>0$ and there is no supply, the logarithm in \eqref{eq:budget} prevents a finite stock from removing all defect, even asymptotically.
+
+With positive supply and leakage, $|\theta_0|<\Theta$ implies a positive lower bound on uptake. Since $|\theta|$ cannot increase, comparison with a scalar equation of constant influx and linear loss gives a positive eventual lower bound on $r$; hence $\theta\to0$ exponentially and then $r\to\sigma/\lambda$. At $|\theta_0|=\Theta,\ r_0>0$ the tissue model enters the interior, whereas at $|\theta_0|=\Theta,\ r_0=0$ repair cannot start. These alternatives distinguish provision of substrate, capacity for uptake and effectiveness of use. In \eqref{eq:material} the repair machinery and its target are stipulated. A biological account of closure would also need to explain how the machinery, including the means of acquiring supply, is made and repaired.
+
+\section{Assay geometry and intervention cost}
+
+Let $\beta$ be a parameter vector and $p_e(o;\beta)>0$ the smooth outcome probabilities of test $e$. Stack their derivatives as the rows of $S$. For positive design weights $w_e$ summing to one, the Fisher information of the experiment in which the chosen test is observed is \cite{amari}
+\begin{equation}
+ g_{ij}=\sum_{e,o}w_e\,
+ \frac{\partial_i p_e(o;\beta)\,\partial_j p_e(o;\beta)}
+      {p_e(o;\beta)}.                                      \label{eq:fisher}
+\end{equation}
+For any parameter direction $v$, $v^\top g v=0$ exactly when $Sv=0$. For a single categorical distribution, $\mathrm ds^2=\sum_o(\mathrm dp_o)^2/p_o=\sum_o[\mathrm d(2\sqrt{p_o})]^2$. The square-root coordinates thus lie on a sphere of radius two. The great-circle distance $2\arccos\sum_o\sqrt{p_oq_o}$ is the intrinsic Fisher--Rao distance on the full positive simplex. A family constrained by tissue dynamics need not contain that arc.
+
+Now let $b(\beta)$ collect consistently scaled discrepancies from the desired response laws or from specified generator identities. Put $G=\partial b/\partial\beta$. For first-order identification of the defect change from the assay change, the condition is $\ker S\subseteq\ker G$: any unobserved variation must leave the quantity to be acted upon unchanged. It need not leave all parameters unchanged. For first-order \emph{repair}, let $\delta\beta=Bv$ be the effect of a signed actuator increment. The new discrepancy is $b+GBv$ to first order. The minimum-norm residual over unconstrained inputs is
+\[
+ b_{\rm res}=(I-CC^+)b,\qquad C=GB ,
+\]
+since $CC^+$ projects orthogonally onto the column space of $C$. Thus detectability of $b$ does not imply that $-b$ lies in the actuator span. With positive definite input cost $v^\top Rv$ and a feasible desired increment $d$, its least cost under $Cv=d$ is $\|(CR^{-1/2})^+d\|_2^2$, by substituting $R^{1/2}v$ for $v$. Bounds, delays and state-dependent sensitivities require a reachable-set calculation rather than this local projection.
+
+These two geometries make different recommendations for instrumentation. A new sensor is valuable if it distinguishes variations requiring different corrective actions; a new actuator is valuable if it supplies a missing direction at an acceptable cost. A voltage-sensitive dye, a magnetic-resonance signal and a mechanical readout may distinguish different aspects of the same tissue. Imposing a desired signal in the reporting medium does not identify a path to a desired biological response. Conversely a large reproducible physiological effect may lie almost entirely outside the direction that would restore lost competence. The transferable design objective is an identifiable, accessible family of responses.
+
+\section{Selective openness and consolidation}
+
+The relation that makes many microscopic changes invisible can also protect the collective process from an intervention intended to revise it \cite{whole}. Let $Q_t$ be a common prescribed bounded baseline generator. For each $y'\ne\phi(x)$ let $r_t(x,y')=(Q_tJ)_{xy'}$, and take the maximum, over fibres, of the diameter of their outgoing rate vectors:
+\begin{equation}
+ d(t)=\max_{\phi(x)=\phi(\tilde x)}
+       \sum_{y'\ne\phi(x)}|r_t(x,y')-r_t(\tilde x,y')|.
+ \label{eq:diam}
+\end{equation}
+Two nonanticipating policies $\alpha,\beta$ may respond to their respective \emph{microscopic} histories, but may add only bounded within-fibre jump generators, $R_tJ=0$. Start with identical retained laws, not necessarily identical hidden laws. Writing $L_T^\alpha$ for the law of the entire retained trajectory on $[0,T]$, one has
+\begin{equation}
+ \operatorname{TV}(L_T^\alpha,L_T^\beta)
+ \le 1-\exp\!\left[-\int_0^T d(t)\,\mathrm dt\right].
+ \label{eq:access}
+\end{equation}
+Here total variation is the supremum of event-probability differences. Couple the initial labels identically. While labels agree, match jumps into each other label at the smaller of the two aggregate rates and choose microscopic destinations in that fibre with their respective conditional probabilities. The remaining within-fibre jumps do not split the labels. The total intensity of unmatched exits is the sum of the absolute rate differences, bounded by $d(t)$ regardless of either microscopic history. Integration bounds the probability of any mismatch, giving \eqref{eq:access}.
+
+At $d=0$ even complete microscopic information cannot steer the retained process through this channel. An absolute difference $0\le g<1$ in the \emph{expected value} of a fixed path score in $[0,1]$ requires $\int_0^T d(t)\,\mathrm dt\ge-\log(1-g)$. This is a necessary exposure to susceptibility, not a sufficient route to a desired state. In the binary model, $d(t)=2|\theta_t|$: biasing hidden occupancy towards $H=+1$ rather than $-1$ can change the retained flip rate when $\theta_t\ne0$, and cannot when $\theta_t=0$. An independently measured interaction between susceptibility and the same hidden intervention is thus more discriminating than a main effect of either variable. An actuator that changes $K$ directly could revise the response laws while preserving forward closure throughout.
+
+The biological hypothesis of \emph{selective openness} is that a tissue can control which hidden influences its collective organization admits, where and when. During maintenance, dependence on certain differences among constituents may be suppressed. During remodelling, the same differences might become informative or instructive. An externally imposed schedule for $\theta$ demonstrates the channel, not its regulation by the tissue. Evidence for the latter would require a tissue process that changes susceptibility in anticipation of, or in response to, local conditions, and a consequent alteration in collective responses. A failure of an old reduction is useful in this account only if the revision it allows is useful.
+
+\subsection{Persistence after withdrawal}
+Suppose two interventions end at time $s$ and thereafter leave the same autonomous time-homogeneous retained generator $K$ for all microscopic states. For $P_t=e^{tK}$ the retained endpoint difference is $(q_s^\alpha-q_s^\beta)P_t$. In particular,
+\begin{align}
+ \operatorname{TV}(q_{s+t}^\alpha,q_{s+t}^\beta)
+ &\le \tau(P_t)\operatorname{TV}(q_s^\alpha,q_s^\beta), \nonumber\\
+ \tau(P_t)&=\max_{i,j}\operatorname{TV}(P_t(i,\cdot),P_t(j,\cdot)).
+ \label{eq:contract}
+\end{align}
+If the endpoint laws already agree, they remain equal. Otherwise normalize the positive and negative parts of $q_s^\alpha-q_s^\beta$ by their common mass. They yield two mixtures of rows of $P_t$, whose distance is at most its maximum row distance. In a finite irreducible chain the rows approach a common stationary law, so $\tau(P_t)\to0$. When the binary opening closes at $\theta=0$, endpoint separation decays by the factor $e^{-2at}$. The earlier path record remains distinguishable; it is the current occupancy contrast that fades. The timescale of contraction, not irreducibility alone, determines whether a memory is discernible over the interval of an experiment.
+
+A consolidated revision may thus reside in a sufficiently slow mode, in a nonmixing component, in altered rates, or in a variable omitted from the retained state. It cannot appear as a new endpoint difference from identical retained laws under the stated common dynamics. A confined period of stimulation followed by normal anatomy distinguishes none of these explanations. Responses at different delays and under new challenges can. Optical feedback, for example, can clamp intracellular signals while it operates \cite{feedback}; the maintained performance of that combined system and independent competence after withdrawal concern different dynamics. Ordinary provision of medium or perfusion remains part of the latter test; physiological autonomy is not isolation from the environment.
+
+\subsection{Transfer of a response law}
+For transfer between embodiments, the useful comparison is with a common reduced reference, not between microscopic readouts. Let $r_t^a(x,y')$ be the aggregate rates for action $a$ and $K_t^a$ those of the reference. Assume bounded rates and a deterministic integrable envelope
+\[
+ \sup_{x,a}\sum_{y'\ne\phi(x)}
+ |r_t^a(x,y')-K_t^a(\phi(x),y')|\le\epsilon(t).
+\]
+From matching initial retained laws, the same coupling gives a retained path-law error at most $1-\exp(-\int_0^T\epsilon(t)\,\mathrm dt)$. Here the two models use the \emph{same retained-history policy}, sharing any policy randomization: before disagreement, their actions then agree. This differs from \eqref{eq:access}, which compares two possibly different microscopic policies confined to a common baseline's hidden coordinates. Two devices compared with the same reference and corresponding actions have path-law distance at most the sum of their respective error bounds, capped at one. This offers a conditional route to transfer without identical images or waveforms. With fitted rates the envelope needs a simultaneous error allowance, and an unknown observation map needs independent calibration; concordance on a handful of endpoints is not a bound on all paths.
+
+To see what material repair restores, restart the binary model at time $t$ with an arbitrary microscopic law, and compare its \emph{whole future} $Y$ path with that of a rate-$a$ chain starting with the same retained law. For deterministic $\theta$, the unmatched hazard before disagreement is $|\theta_s|$. The supremum $\Delta_t$ of the resulting path-law distances over microscopic initializations is bounded by $1-\exp(-\int_t^\infty|\theta_s|\,\mathrm ds)$. Thus exponential defect decay with continuing supply gives convergence of the entire predictive law, not just the next transition. At the critical reserve with no supply or leakage the absolute integral diverges although $\theta\to0$. For the centred, mixing hidden sign the observed intensity is instead $a+\theta_s\mathbb E[H_{s-}\mid\text{retained past}]$. Averaging over that unobserved sign yields a bound that remains informative when $\int|\theta|$ diverges \cite{future}
+\begin{align*}
+ \Delta_t^2\le {}&
+ \frac{1}{2a}\int_t^\infty e^{-2\kappa(s-t)}\theta_s^2\,\mathrm ds\\
+ &+\frac{1}{4a\kappa(a-\Theta)}
+   \int_t^\infty\theta_s^4\,\mathrm ds .
+\end{align*}
+For the critical trajectory $\theta_s^2=d_0^2/(1+\eta d_0^2s)$, both terms are $O(t^{-1})$. Thus the entire-future error tends to zero even there. This comparison concerns the stipulated dynamics after restart; a further injury that alters the material trajectory changes the experiment. Predictive recovery of undisturbed dynamics and viability through future disturbances are different achievements.
+
+\section{Intervention order as a test of reduction}
+
+Two well-characterized disturbances applied for equal durations in opposite orders test an aspect of a response law that neither disturbance tests alone. Fix microscopic generators $Q^a,Q^b$, candidate reduced generators $K^a,K^b$ and a common map $J$. For duration $h$ let $P_a=e^{hQ^a}$, $U_a=e^{hK^a}$, and similarly for $b$. For row laws the left factor acts first. The excess order operator is
+\begin{equation}
+ E_h=(P_aP_b-P_bP_a)J-J(U_aU_b-U_bU_a).
+ \label{eq:order}
+\end{equation}
+From the same initial microscopic law $p$, $pE_h$ is the microscopic model's endpoint contrast (order $ab$ minus order $ba$) less the reduced contrast from $pJ$. An order effect need not be excess: $U_a$ and $U_b$ need not commute even in an exact reduction.
+
+Write $[U,V]=UV-VU$ and $F^a=Q^aJ-JK^a$. Expanding the exponentials through second order for fixed finite generators gives
+\begin{align}
+ E_h&=h^2 D_{ab}+O(h^3),\nonumber\\
+ D_{ab}&=[Q^a,Q^b]J-J[K^a,K^b] \nonumber\\
+       &=Q^a F^b-Q^b F^a+F^aK^b-F^bK^a.          \label{eq:comm}
+\end{align}
+The last line follows by substituting $Q^aJ=JK^a+F^a$ in both products. If both forward defects vanish, $P_aJ=JU_a$ and $P_bJ=JU_b$ by the exponential series, so $E_h=0$ at every duration. Conversely the two defects may cancel in \eqref{eq:comm}, or $p$ and the outcome may fail to detect their contrast. A nonzero excess, not a zero contrast for one pair, is the decisive model test.
+
+In the four-state model let $a$ denote a challenge that flips $Y$ at rate $1+0.6H$ and flips $H$ in either direction at rate $0.4$. Challenge $b$ only changes $H=-1$ to $+1$ at rate one. Start at $Y=+1$ with uniform $H$. Uniform reconstruction predicts a unit $Y$-flip rate under $a$ and none under $b$, so the reduced order contrast is zero. Under $b$ first, the initial mean $H$ increases at rate one, raising the subsequent exit rate of $Y$ by $0.6h+O(h^2)$; under $b$ last it cannot change final $Y$. The excess in the probability of ending at $+1$ is therefore $0.6h^2+O(h^3)$ for $ab$ minus $ba$. In a biological test a model fitted to each input separately should predict the contrast before the two sequences are measured. Exposure, time since preparation, starting law and observation error must be matched or modelled. Persistence of excess after apparently normal individual responses would locate the missing information in their composition, not by itself in a particular molecule.
+
+\section{Competence under repeated disturbances}
+
+For a single disturbance, success can consume the means for the next success. To express continuation, let $\mathcal S$ be a finite sufficient state space that includes relevant reserve, memory and environmental context. Let $V_0$ contain the states meeting the functional standard. For each revealed challenge $e$ and state $s$, specify a nonempty finite set $\mathcal U_e(s)$ of available responses. Write $P_e^v(s,\cdot)$ for the completion kernel under response $v$. A failed or constraint-violating trajectory ends in an absorbing state outside $V_0$, even if its visible endpoint would otherwise be acceptable. For $0\le\delta<1$ define the predecessor sets \cite{viability} by
+\begin{equation}
+ \begin{split}
+ V_{j+1}=\{s\in V_0:\ &\forall e\ \exists v\in\mathcal U_e(s),\\[-2pt]
+                     &P_e^v(s,V_j)\ge1-\delta\}.
+ \end{split}                                                    \label{eq:viable}
+\end{equation}
+Starting in $V_1$, a response to each challenge must achieve an acceptable completion with probability at least $1-\delta$. Starting in $V_2$, it must achieve that probability of a successor with a further response available. The quantifier order matters: the response can depend on the observed challenge. If the challenge is not observed before action, this recursion generally overstates competence.
+
+Since $V_1\subseteq V_0$ and the construction is monotone in its target set, the sets are nested. There are at most $|V_0|$ strict deletions before they stabilize at $V_*$. Select a witnessing response for each surviving $(s,e)$. From $S_0\in V_*$ the conditional probability of the next completion in $V_*$ given all previous successful completions is at least $1-\delta$. Iteration gives
+\[
+ \Pr\{S_1,\ldots,S_N\in V_*\mid S_0\in V_*\}\ge(1-\delta)^N,
+\]
+without independence, even for challenges selected from preceding history. This is controlled invariance when $\delta=0$ and a finite-horizon, per-cycle guarantee otherwise. Existence of a witnessing policy does not show that tissue implements it. For that attribution the recurring options must exclude withdrawn external direction and the actual endogenous responses must be measured.
+
+The trajectory certificate also gives an uncertainty margin for a proposed continuation set. Let $W\subseteq V_0$. Suppose that for every $(s,e)$ with $s\in W$ a reference response completes in $W$ with probability at least $1-\delta+\xi$, and that the corresponding true and reference cycle laws differ by at most $\xi$ in total variation, uniformly for those starts and responses. If successful completion in $W$ is an event of the certified observation path, its true probability is at least $1-\delta$. Induction in \eqref{eq:viable} then gives $W\subseteq V_*$. An assay that reports visible function but omits the reserve determining membership in $W$ cannot use this argument until the observation or sufficient state is enlarged.
+
+For example let reserves $0,1,2,3,4$ all meet today's functional standard. A single challenge spends one unit when reserve is at least one; at zero it causes failure. From two units upwards a renewing response can draw on ordinary supply to finish with its starting reserve. For $\delta=0$, $V_1=\{1,2,3,4\}$ but $V_2=V_*=\{2,3,4\}$. Without renewal the limiting set is empty. A temporary intervention that raises reserve from one to two can therefore change which future disturbances remain manageable without itself serving as a recurrent response. The functional change consists in entry into a set, not movement toward one preferred amount of reserve.
+
+\section{Experimental tests of maintained competence}
+
+Planarian polarity, epithelial barrier assembly and organ perfusion offer different ways of testing the programme. In planarians, compare physiological and positional measurements among anatomically matched regenerates, then ask which measurements predict the \emph{distribution} of polarity on a later challenge. Separately measure growth and tissue differentiation: correct positional instructions and the ability to execute them can fail independently. A test of selective openness would compare the same internal intervention across independently characterized windows of susceptibility. Large collective effects where \eqref{eq:access} predicts almost none would point to an action directly changing aggregate rates, unaccounted memory, or an inaccurate rate envelope. A difference between windows alone does not establish endogenous regulation of the window.
+
+In organ preservation the change of environment is central. Normothermic machine perfusion has been studied in a randomized liver-transplantation trial; Nasralla and colleagues reported less hepatocellular enzyme release than with static cold storage but no significant difference in graft survival \cite{perfusion}. A response atlas for a perfused organ would distinguish its function under active machine support from what its measurements predict under subsequent recipient conditions. The target of transfer would be prediction of function across that change, not a requirement to reproduce the machine's settings in the recipient.
+
+\subsection{An epithelial barrier application}
+An epithelial monolayer on a permeable support allows comparison of ion conductance, molecular tracer passage and junction organization. In cultured canine kidney cells, Zhang and colleagues found that AICAR, an agent that can activate AMP-activated protein kinase (AMPK), accelerated relocation of the junctional protein ZO-1 and increased peak electrical resistance during calcium-induced reassembly; the change in dextran flux was more modest. With kinase-impaired AMPK, junctions could eventually appear normal despite delayed assembly. AMPK activity also increased during reassembly with only minor changes in measured ATP \cite{zhang}. Thus the electrical, structural and energetic measurements distinguish different processes. The proposed test asks whether a temporary intervention at assembly changes later competence.
+
+In the proposed study the unit is an independently cultured insert, with batch retained in allocation and analysis. Use preparation histories differing in the spacing but not total duration of reduced extracellular calcium. In development batches, select a common landmark at which viability, monolayer coverage, resistance and tracer exclusion have overlapping distributions. Fix matching tolerances prospectively and report the distribution of all preparations, including failures to reach the landmark. The overlap comparison concerns alternative histories of a matched present, not the total effect of assigning the preparation histories. Sham handling and equal subsequent medium isolate the contrast of interest.
+
+Before any corrective treatment, use the prior record and a prespecified short physiological trace to predict subsequent tracer-defined recovery. Choose observation times relative to expected signal separation and measurement variability, as in Fig.~\ref{fig:history}. Compare the matched snapshot, a flexible history-based predictor and a structured response model on held-out batches and schedules. Give the latter two the same observations; assess probabilistic calibration and a proper score in untreated controls. Sister cultures sacrificed for mechanistic measurements supply group information, not paired predictions for destroyed inserts.
+
+During a common conditioning episode randomize eligible inserts within batch and prognostic stratum to vehicle, time-limited AICAR during reassembly, or AICAR maintained through the tests. A directional hypothesis is that finite support benefits the poorer predicted stratum more; report absolute arm differences in both strata because ceiling effects alone can generate an interaction. Measure junction recruitment and target engagement separately. These measures establish which process moved during the intervention; a causal effect of assignment on later recovery would not identify exclusive mediation through that process.
+
+At separately allocated short and long delays after withdrawal, test for residual active exposure, including intracellular metabolite, and hold ordinary support fixed. Apply two challenges on a fixed schedule to the same insert. Score recovery blind by a predeclared tracer threshold, deadline and holding interval, recording viability and cell loss. Include ordinary reference cultures exposed to the same tests. For $S_j$ the event of successful recovery on challenge $j$, the primary outcome in \emph{all} randomized inserts is
+\[
+ \Pr(S_1\cap S_2)=\Pr(S_1)\Pr(S_2\mid S_1).
+\]
+An improvement confined to the first factor can raise the joint rate without improving the second. Success among survivors can also rise by loss of frail units; it is not a basis for comparing like survivors across arms. Report both factors, the randomized joint-rate difference with batch-aware uncertainty, and the sensitivity to nonbiological missing observations. A larger joint success rate only in the continuously treated arm would indicate effective assistance; a finite-arm gain only at the short delay would indicate transient advantage. A benefit persisting at the long delay would show an effect of finite treatment on the tested sequence, not distinguish by itself between changed composition, more time for replenishment, and a lasting change in junction dynamics. Additional challenge sequences, reserve fluxes and selective interventions can separate these alternatives.
+
+\section{Regeneration of a response repertoire}
+
+The object of restoration proposed here is the capacity of a tissue to produce and maintain an appropriate range of responses. This choice leaves room for development: faithful return to a previous organization can be desirable after injury, whereas return to that same organization after a useful revision can be a failure of consolidation. Which interpretation applies depends on the function, environmental support and future disturbances, not on distance from an image.
+
+The mathematical results divide the biological question at experimentally meaningful points. The realization class shows how collective behaviour can survive a change of microscopic routes. The access bound explains why manipulating those routes need not steer an exactly insulated collective variable. Mixing separates temporary access from memory; a material budget separates using a reserve from renewing it. Recursive viability asks whether the result of a response still belongs to a region from which further responses are available. A nonviable system can be exactly lumpable and a competent tissue can require a model with memory. Function and continuation therefore select the response laws worth preserving, rather than following from exactness of a reduction.
+
+The strongest empirical result would join three observations in the same system: a matched present with predictably different response laws; temporary intervention that revises one of those laws through an independently measurable channel; and preservation of the revised capacity after withdrawal and material renewal. To establish restoration through reorganization, measure the difference in the new microscopic architecture independently of its function, then test the recovered repertoire on challenges not used to select the intervention. A positive result would distinguish regeneration of a capacity from reversal of a material history. The remaining mechanistic question is how the tissue maintains the very relations that let it admit a useful revision and undertake another one.
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{muscle} J. N. Witchley et al. \href{https://doi.org/10.1016/j.celrep.2013.07.022}{Muscle cells provide instructions for planarian regeneration}. \emph{Cell Rep.} \textbf{4}, 633--641 (2013).
+\bibitem{beane} W. S. Beane et al. \href{https://doi.org/10.1016/j.chembiol.2010.11.012}{A chemical genetics approach reveals H,K-ATPase-mediated membrane voltage is required for planarian head regeneration}. \emph{Chem. Biol.} \textbf{18}, 77--89 (2011).
+\bibitem{durant} F. Durant et al. \href{https://doi.org/10.1016/j.bpj.2017.04.011}{Long-term, stochastic editing of regenerative anatomy via targeting endogenous bioelectric gradients}. \emph{Biophys. J.} \textbf{112}, 2231--2243 (2017).
+\bibitem{frog} N. J. Murugan et al. \href{https://doi.org/10.1126/sciadv.abj2164}{Acute multidrug delivery via a wearable bioreactor facilitates long-term limb regeneration and functional recovery in adult \emph{Xenopus laevis}}. \emph{Sci. Adv.} \textbf{8}, eabj2164 (2022).
+\bibitem{predictive} M. L. Littman, R. S. Sutton and S. Singh. \href{https://papers.nips.cc/paper/1983-predictive-representations-of-state}{Predictive representations of state}. \emph{Advances in Neural Information Processing Systems} \textbf{14} (2001 conference).
+\bibitem{levin} M. Levin. \href{https://doi.org/10.3390/philosophies11050161}{Ingressing minds: causal, non-physical patterns in-form natural, synthetic, and hybrid embodiments}. \emph{Philosophies} \textbf{11}, 161 (2026).
+\bibitem{rogers} L. C. G. Rogers and J. W. Pitman. \href{https://doi.org/10.1214/aop/1176994363}{Markov functions}. \emph{Ann. Probab.} \textbf{9}, 573--582 (1981).
+\bibitem{givan} R. Givan, T. Dean and M. Greig. \href{https://doi.org/10.1016/S0004-3702(02)00376-4}{Equivalence notions and model minimization in Markov decision processes}. \emph{Artif. Intell.} \textbf{147}, 163--223 (2003).
+\bibitem{repair} M. Shelley. \emph{Regeneration of Stochastic Reductions: Disturbance, Structural Repair, and Resource Budgets}. Unpublished mathematical manuscript (2026).
+\bibitem{vernadsky} V. I. Vernadsky. \href{https://doi.org/10.1007/978-1-4612-1750-3_2}{The biosphere as a region of transformation of cosmic energy}. In \emph{The Biosphere}, 47--51 (Springer, 1998).
+\bibitem{prigogine} I. Prigogine. \href{https://www.nobelprize.org/prizes/chemistry/1977/prigogine/lecture/}{Time, structure and fluctuations}. Nobel Lecture (1977).
+\bibitem{closure} M. Montévil and M. Mossio. \href{https://doi.org/10.1016/j.jtbi.2015.02.029}{Biological organisation as closure of constraints}. \emph{J. Theor. Biol.} \textbf{372}, 179--191 (2015).
+\bibitem{love} N. R. Love et al. \href{https://doi.org/10.1038/ncb2659}{Amputation-induced reactive oxygen species are required for successful \emph{Xenopus} tadpole tail regeneration}. \emph{Nat. Cell Biol.} \textbf{15}, 222--228 (2013).
+\bibitem{amari} S. Amari. \emph{\href{https://doi.org/10.1007/978-4-431-55978-8}{Information Geometry and Its Applications}}. Springer (2016).
+\bibitem{whole} M. Shelley. \emph{A Whole That Can Change: Selective Openness and the Restoration of Regenerative Agency}. Unpublished research manuscript (2026).
+\bibitem{feedback} J. E. Toettcher et al. \href{https://doi.org/10.1038/nmeth.1700}{Light-based feedback for controlling intracellular signaling dynamics}. \emph{Nat. Methods} \textbf{8}, 837--839 (2011).
+\bibitem{future} M. Shelley. \emph{Uniform Convergence of the Entire Future Retained-Path Law: A Fourth-Order Entropy Bound for Centred Hidden Modulation}. Unpublished mathematical note (2026).
+\bibitem{viability} L. Doyen and M. De Lara. \href{https://arxiv.org/abs/1002.1140}{Stochastic viability and dynamic programming}. arXiv:1002.1140 (2010).
+\bibitem{perfusion} D. Nasralla et al. \href{https://doi.org/10.1038/s41586-018-0047-9}{A randomized trial of normothermic preservation in liver transplantation}. \emph{Nature} \textbf{557}, 50--56 (2018).
+\bibitem{zhang} L. Zhang, J. Li, L. H. Young and M. J. Caplan. \href{https://doi.org/10.1073/pnas.0608531103}{AMP-activated protein kinase regulates the assembly of epithelial tight junctions}. \emph{Proc. Natl. Acad. Sci. USA} \textbf{103}, 17272--17277 (2006).
+\end{thebibliography}
+\end{document}

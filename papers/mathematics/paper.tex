@@ -1,0 +1,504 @@
+\documentclass[11pt,a4paper,twocolumn]{article}
+\input{../../shared/auxesis-style.tex}
+\title{Stationary Shielding, Exact Reduction, and Regeneration in Finite Markov Systems}
+\auxesisauthor
+\hypersetup{pdftitle={Stationary Shielding, Exact Reduction, and Regeneration in Finite Markov Systems},pdfsubject={Stationary conditional independence, stochastic intertwining and recovery of retained trajectory laws}}
+\newcommand{\G}{\Gamma}
+\newcommand{\qb}{\bar Q}
+\newcommand{\A}{\mathcal A}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\M}{\mathcal M_{\Gamma}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\Law}{Law}
+\DeclareMathOperator{\KL}{KL}
+\DeclareMathOperator{\diag}{diag}
+\allowdisplaybreaks[2]
+\begin{document}
+\maketitle
+\begin{abstract}
+A stationary conditional independence constrains the distribution of a system, whereas an exact stochastic reduction constrains its transition rates. We determine when the former yields the latter in finite continuous-time chains with single-coordinate dynamics $E\to B\to I$. Stationary balance gives a linear equation for the conditional laws of $I$ given $B$. Independence of the profile differences along incoming boundary edges identifies the reversed boundary rates; under internal connectivity this converts shielding into exact filtering of $E$ from the retained history. We classify shielding, filtering and forward lumpability in a symmetric binary chain and give an explicit rate test without spin symmetry. For a perturbed reduction we separate the transport of an initial reconstruction error from the error continually produced by a defective generator. In a reversible four-state system the stationary law conceals this defect, but the retained autocorrelation detects it. Coupling the rates to a material reserve yields an exact tolerance budget and a critical regime in which the defect decays as $t^{-1/2}$. Although the accumulated rate discrepancy then diverges, the total variation error on the entire future retained path is $O(t^{-1/2})$, uniformly over microscopic initial laws. A fourth-order entropy estimate extends this conclusion to centred rate modulation by a finite nonreversible hidden chain.
+\end{abstract}
+
+\section{Stationary and dynamical reduction}
+Stationary shielding of an internal variable $I$ from an external variable $E$ by a boundary $B$ is the factorization $\pi(e,b,i)=\pi(e,b)\pi(i\mid b)$. It does not specify the law of $E_t$ conditional on the observed trajectory of $(B,I)$. A wait without a boundary transition can be evidence about the external state even when the internal state at the end of the wait supplies no such evidence. The distinction matters for regeneration: returning the distribution of a disturbed system to its stationary form need not restore the transition relations on which its subsequent responses depend.
+
+We start with the transition relations. Let $X$ be a finite continuous-time Markov chain with generator $Q$, acting on probability rows by $\dot p=pQ$ and on observable columns by $f\mapsto Qf$. A surjection $\phi:\mathcal X\to\mathcal Y$ specifies the retained state $Y=\phi(X)$ and its incidence matrix $J_{xy}=\one_{\{\phi(x)=y\}}$. A stochastic matrix $\G$ satisfying $\G J=I$ reconstructs a microscopic law from a retained law. Its row $\G(y,\cdot)$ is supported on $F_y=\phi^{-1}(y)$. Thus $\Pi=J\G$ is a projector on microscopic columns; on laws $p\Pi=(pJ)\G$ keeps the retained marginal and replaces the conditionals. Write $\M=\{q\G:q\text{ a probability row}\}$.
+
+The candidate reduced generator $\qb=\G QJ$ averages the total rates into other fibres against a supported probability row. Its off-diagonals are nonnegative and its rows sum to zero. Define
+\begin{align}
+ \A &=\G Q-\qb\G=\G Q(I-\Pi),\label{A}\\
+ \F &=QJ-J\qb=(I-\Pi)QJ.\label{F}
+\end{align}
+The reconstruction defect $\A$ measures whether microscopic evolution propagates the specified conditional profiles. The forward defect $\F$ measures whether retained predictions depend on the microscopic starting state inside a fibre. Neither definition uses a stationary law.
+
+\begin{proposition}[Two reduction identities]\label{compat}
+The following are equivalent: $\A=0$; $\G e^{tQ}=e^{t\qb}\G$ for every $t\ge0$; and invariance of $\M$. Similarly, $\F=0$ if and only if $e^{tQ}J=Je^{t\qb}$ for every $t\ge0$. In the latter case the retained chain has generator $\qb$ from every microscopic initial law. Both defects vanish if and only if $[Q,\Pi]=0$, equivalently both $\operatorname{im}J$ and $\ker\G$ are invariant under $Q$ on columns.
+\end{proposition}
+\begin{proof}
+Intertwining passes to powers and exponentials; differentiate the exponential identity at zero for necessity. Invariance of $\M$ gives $q\G e^{tQ}=(q\G e^{tQ}J)\G$; differentiate and test retained point masses. Under $\F=0$ all rates into a different fibre are constant on the source fibre, hence remain the same conditional on its observed history. The two links imply commutation. Conversely multiply commutation on the right by $J$ and on the left by $\G$. The complementary subspaces are the range and kernel of $\Pi$ since $\G J=I$; no orthogonality is required.
+\end{proof}
+In the maximum absolute row-sum norm $\|D\|_{\rm r}=\max_i\sum_j|D_{ij}|$, the first-order discrepancies of the two exponential identities have slopes $\|\A\|_{\rm r}$ and $\|\F\|_{\rm r}$: subtract their zeroth-order terms and divide by $t\downarrow0$. These are tests over all starting fibres or states, respectively. The link and lumpability relations belong to classical Markov reduction theory \cite{rp,buchholz,crane}; our first result concerns how a particular stationary balance equation can enforce one of them.
+
+\section{Feed-forward balance and reverse flow}
+External transitions have generator $G$, boundary transitions generator $K^e$ at external state $e$, and internal transitions generator $L^b$ at boundary state $b$. There are no simultaneous jumps. Including each coordinate diagonal, the generator is
+\begin{align*}
+ (Qf)(e,b,i)={}&\sum_{e'}G_{ee'}f(e',b,i)\\
+ &+\sum_{b'}K^e_{bb'}f(e,b',i)\\
+ &+\sum_{i'}L^b_{ii'}f(e,b,i').
+\end{align*}
+The pair $(E,B)$ is autonomous. Fix a positive stationary marginal $\mu(e,b)$ for this pair. Its backward boundary rate at $(e,b)$ into $b'\ne b$ is
+\begin{equation}
+ k^e_{bb'}=\frac{\mu(e,b')}{\mu(e,b)}K^e_{b'b}.\label{reverseoff}
+\end{equation}
+Denote by $\widehat K^e$ the generator with these off-diagonals and diagonals fixed by zero row sums. The boundary block alone need not preserve $\mu(e,\cdot)$, so diagonal similarity of that block is not a conservative reversal. \emph{Common reverse flow} means $\widehat K^e=\widehat K$ independently of $e$.
+
+\begin{theorem}[Stationary compatibility and local identification]\label{profilethm}
+Let $\rho_b$ be probability rows on the internal states. Then $\pi(e,b,i)=\mu(e,b)\rho_b(i)$ is stationary if and only if, for every $e,b$,
+\begin{equation}
+ \rho_bL^b+\sum_{b'\ne b} k^e_{bb'}(\rho_{b'}-\rho_b)=0.\label{profile}
+\end{equation}
+Let $N_b=\{b'\ne b: K^e_{b'b}>0\text{ for some }e\}$. If for each $b$ the indexed family $(\rho_{b'}-\rho_b)_{b'\in N_b}$ is linearly independent and $\pi(e,b,i)=\mu(e,b)\rho_b(i)$ is stationary for the fixed positive marginal $\mu$, then there is common reverse flow. Full row rank of $R=(\rho_b)_b$ suffices for the independence condition.
+\end{theorem}
+\begin{proof}
+From full stationarity at $(e,b,i)$ subtract $\rho_b(i)$ times upstream stationarity at $(e,b)$. All external terms and the boundary diagonal cancel. What remains is $\mu(e,b)(\rho_bL^b)(i)$ plus incoming masses $\mu(e,b')K^e_{b'b}$ multiplied by the difference $\rho_{b'}(i)-\rho_b(i)$. Division by $\mu(e,b)>0$ gives \eqref{profile}; the subtraction is reversible. For fixed $b$, subtract \eqref{profile} at two external states. The coefficient of each neighbour difference is the corresponding difference of backward rates. Independence forces every coefficient to vanish; all rates outside $N_b$ are zero. Full row rank implies independence of any such differences by expanding a putative linear relation in the rows of $R$.
+\end{proof}
+In particular the identification problem is local in the boundary graph: it need not require $|B|\le |I|$. A directed three-cycle with distinct adjacent binary profiles satisfies the local test although no three binary probability rows are independent (Supplement, §1).
+
+\begin{proposition}[Existence of a shielded stationary law]\label{exist}
+Common reverse flow supplies a stochastic solution of \eqref{profile} for every family of finite internal generators $L^b$.
+\end{proposition}
+\begin{proof}
+If $k_b=\sum_{b'\ne b}k_{bb'}>0$, send row $b$ to $(\sum_{b'\ne b}k_{bb'}\rho_{b'})(k_bI-L^b)^{-1}$. The resolvent is the integral of $e^{-k_bu}e^{uL^b}$ over $u\ge0$ and has nonnegative entries and row sums $1/k_b$. If $k_b=0$, use a fixed stationary row of $L^b$. The resulting continuous map of the product of simplices has a Brouwer fixed point, and every such point solves \eqref{profile}. Existence alone does not imply uniqueness.
+\end{proof}
+
+\subsection{Stationary adjunction and path conditioning}
+Retain $Y=(B,I)$. For a strictly positive stationary $\pi$ write $D_p=\diag(p)$, $\nu=\pi J$,
+\[
+ Q^\dagger=D_\pi^{-1}Q^TD_\pi,\qquad
+ \G=D_\nu^{-1}J^TD_\pi .
+\]
+The latter is the stationary conditional law of $X$ given $Y$. Its interpretation as a conditional law given the \emph{history} of $Y$ requires an additional identity.
+
+\begin{theorem}[Reverse-flow criterion]\label{reversal}
+Shielding and common reverse flow imply strong lumpability of $Q^\dagger$ through $Y$. Conversely, reverse strong lumpability implies shielding if the undirected internal graph of each $L^b$ is connected. For every positive stationary law, irrespective of the graph conditions, reverse strong lumpability is equivalent to $\G Q=\qb\G$ for the stationary reconstruction.
+\end{theorem}
+\begin{proof}
+Under shielding, the backward rates for internal and boundary jumps are, respectively,
+\[
+ L^b_{i'i}\rho_b(i')/\rho_b(i),\qquad
+ k^e_{bb'}\rho_{b'}(i)/\rho_b(i).
+\]
+Both are independent of $e$ under common flow. Backward external jumps do not change $Y$. Conversely, reverse lumpability makes the conditional internal mass ratio independent of $e$ along every positive internal edge. Ratios multiply along undirected paths using reciprocals as necessary; normalization yields a common profile. Finally $\nu\qb=0$ and $\qb^\dagger=\G Q^\dagger J$. Transpose $Q^\dagger J=J\qb^\dagger$ and multiply by stationary diagonal matrices to obtain $\G Q=\qb\G$; the steps are reversible.
+\end{proof}
+
+\begin{proposition}[Exact linked filter]\label{filter}
+For any surjection and fixed reconstruction, $\A=0$ if and only if, for every linked initial law $q\G$ and every deterministic time or almost surely finite retained stopping time $\tau$,
+\begin{equation}
+ \Law(X_\tau\mid\mathcal H^Y_\tau)=\G(Y_\tau,\cdot).\label{stopped}
+\end{equation}
+Here $\mathcal H^Y$ is the completed, right-continuous natural filtration. For necessity deterministic times and the initial rows $\G(y,\cdot)$ suffice.
+\end{proposition}
+Writing $\gamma_y$ for the supported part of row $y$, the link is exactly $\gamma_yQ_{yz}=\bar q_{yz}\gamma_z$ in every pair of fibre blocks. The diagonal block accounts for information in a waiting time: $\gamma_y e^{uQ_{yy}}=e^{u\bar q_{yy}}\gamma_y$. The off-diagonal block accounts for information in the destination of a jump. Their product along the observed trajectory gives its reduced likelihood times the final conditional row. The supplement (§2) proves \eqref{stopped} by testing expectations against stopped events and proves the converse by differentiation at zero.
+
+\begin{corollary}[Shielding equivalence]\label{equivalence}
+Suppose $\pi>0$ is stationary, the internal graphs are connected and the profiles $\rho_b=\Law_\pi(I\mid B=b)$ satisfy the local independence condition of Theorem~\ref{profilethm}. Then shielding, reverse strong lumpability, the stationary reconstruction identity and \eqref{stopped} for all linked starts are equivalent. In this case the posterior law of $E_\tau$ given the $(B,I)$ history is $\Law_\pi(E\mid B=B_\tau)$.
+\end{corollary}
+\begin{proof}
+Combine Theorems~\ref{profilethm} and \ref{reversal} with Proposition~\ref{filter}. Under shielding, the external marginal of the stationary reconstruction at $(b,i)$ depends only on $b$.
+\end{proof}
+Connectivity cannot simply be removed: take $B$ a singleton and $G=L=0$ on binary $E,I$. The stationary masses $(.4,.1,.1,.4)$ are positive and correlated, whereas the null reverse generator is lumpable through $I$.
+
+\subsection{Spectral obstruction and upstream synthesis}
+Let $\alpha$ be the external stationary marginal, $\Lambda_{eb}=\mu(e,b)/\alpha_e$, $\beta=\alpha\Lambda$ and $G^*=D_\alpha^{-1}G^TD_\alpha$. The upstream condition imposes a restriction even before an internal generator is chosen.
+\begin{proposition}[Upstream intertwining and realization]\label{spectral}
+Common reverse flow implies $G^*\Lambda=\Lambda\widehat K$. If $G$ and $\widehat K$ are irreducible and $\Lambda\ne\one\beta$, their spectra meet away from zero. Conversely, for irreducible $G^*,\widehat K$ with stationary rows $\alpha,\beta$, a common nonzero eigenvalue yields a nonconstant positive stochastic link. Any such link can be realized by some forward boundary generators $K^e$ when those rates are free to choose.
+\end{proposition}
+\begin{proof}
+With $M=D_\alpha\Lambda$, row $\mu_e=M_{e\cdot}$ satisfies $\mu_e\widehat K=-\mu_eK^e$: each outgoing mass of one is an incoming mass of the other, by \eqref{reverseoff} and the conservative diagonals. Upstream balance is therefore $G^TM=M\widehat K$. Left multiplication by $D_\alpha^{-1}$ proves the intertwining and $\beta\widehat K=0$. The centred part $Z=\Lambda-\one\beta$ intertwines and satisfies $\alpha Z=0$, $Z\one=0$. It maps the nonstationary column space $\ker\beta$ into $\ker\alpha$; a nonzero such map requires overlapping restricted spectra by the Sylvester equation. The two zero modes are simple and $G^*$ is similar to $G^T$.
+
+Conversely let $u,v$ be a right eigencolumn of $G^*$ and a left eigenrow of $\widehat K$ at the same nonzero eigenvalue. Then $uv$ intertwines, $\alpha u=v\one=0$, and a nonzero real or imaginary part supplies a real centred $Z$. The link $\one\beta+\varepsilon Z$ is positive and stochastic for all sufficiently small nonzero real $\varepsilon$. For positive $M=D_\alpha\Lambda$, choose
+\[
+ K^e_{bb'}=\frac{M_{eb'}}{M_{eb}}\widehat K_{b'b}\quad(b'\ne b)
+\]
+and conservative diagonals; take $G$ to be the stationary reverse of $G^*$. Then \eqref{reverseoff} holds and $G^TM=M\widehat K$ is precisely upstream stationarity. This construction does not fit arbitrary preassigned $K^e$.
+\end{proof}
+
+\section{Binary classification in rate space}
+Let $E,B,I$ be signs and suppose all five symmetric rates are positive. The external sign flips at rate $a$, the boundary at $k_+$ or $k_-$ according as $EB=1$ or $-1$, and the internal sign at $l_+$ or $l_-$ according as $BI=1$ or $-1$. Put $c=(k_++k_-)/2$, $C=(k_+-k_-)/2$, $d=(l_++l_-)/2$, $D=(l_+-l_-)/2$ and $\delta=a^2-k_+k_-$.
+\begin{theorem}[Symmetric rate locus]\label{binary}
+The unique stationary masses are $\pi(e,b,i)=(1+reb+sbi+tei)/8$, where
+\begin{align*}
+ r&=-C/(a+c),\\
+ t&=CD/[(a+c)(a+d)],\\
+ s&=-(Ct+D)/(c+d).
+\end{align*}
+For either value of $B$, the conditional covariance is
+\begin{equation}
+ \epsilon=t-rs=-\frac{CD\delta}{(a+c)^2(a+d)(c+d)}.\label{cov}
+\end{equation}
+For $Y=(B,I)$ and its stationary reconstruction,
+\begin{align*}
+ E\perp I\mid B &\iff CD\delta=0,\\
+ \G Q=\qb\G &\iff C\delta=0,\\
+ QJ=J\qb &\iff C=0.
+\end{align*}
+\end{theorem}
+\begin{proof}
+The irreducible generator is invariant under global spin reversal, so the odd moments vanish. The remaining moments $r=\E EB$, $s=\E BI$, $t=\E EI$ determine the mass function. Applying stationarity to the three sign products gives
+\begin{align*}
+ (a+c)r&=-C,& (a+d)t&=-Dr,\\
+ (c+d)s&=-Ct-D.
+\end{align*}
+Substitute and use $c^2-C^2=k_+k_-$. The conditional $2\times2$ determinant at either $b$ is $(t-rs)/4$, giving the first equivalence. The backward boundary rates from aligned and misaligned pairs are
+\[
+ q_+=k_-\frac{a+k_+}{a+k_-},\qquad q_-=k_+\frac{a+k_-}{a+k_+}.
+\]
+They agree exactly when $C\delta=0$. In that case shielding holds and Theorem~\ref{reversal} supplies the link. Conversely the link gives reverse lumpability and thus shielding by connectivity. Its positive boundary profile ratios then force $q_+=q_-$. Forward lumpability requires identical boundary rates in either hidden alignment, namely $C=0$.
+\end{proof}
+At $(a,k_+,k_-,l_+,l_-)=(1,1,4,1,1)$ the profiles coincide and shielding holds, yet $q_+=8/5\ne5/2=q_-$. At $(2,1,4,1,3)$ both backward rates equal $2$ but the forward boundary rates differ. On $\delta=0$ the common backward rate is $a$ and the nonzero eigenvalue of both upstream generators is $-2a$. For $C\ne0$ the centred link realizes this common mode; if $C=0$, the upstream link is constant and no spectral match is necessary.
+
+\begin{proposition}[Conditional information near the matched locus]\label{information}
+For fixed $r,s\in(-1,1)$ and $t=rs+\epsilon$, using natural logarithms,
+\begin{align*}
+ I(E;I\mid B)={}&\frac{\epsilon^2}{2(1-r^2)(1-s^2)}\\
+ &-\frac{2rs\epsilon^3}{3(1-r^2)^2(1-s^2)^2}+O(\epsilon^4).
+\end{align*}
+Near a positive matched point with $CD\ne0$, use smooth coordinates $(\delta,z)$ and write \eqref{cov} as $\epsilon=H(\delta,z)\delta$. Then locally uniformly in the tangential coordinates,
+\begin{align*}
+ I &= K(z)\delta^2+O(\delta^3),\\
+ K(z)&=\left.\frac{H^2}{2(1-r^2)(1-s^2)}\right|_{(0,z)}>0.
+\end{align*}
+The coefficient can be fixed at $K(z_0)$ with cubic remainder if $z-z_0=O(|\delta|)$.
+\end{proposition}
+The proof (Supplement, §3) expands the four-cell conditional relative entropy about the product of its marginals. In particular, a positive quadratic coefficient is not asserted at intersections with $C=0$ or $D=0$. Nor does small conditional information bound the accuracy of a trajectory prediction.
+
+\subsection{Elimination of the asymmetric upstream marginal}
+Use states $0,1$ and positive rates throughout. The external rates $0\to1,1\to0$ are $m,n$; the boundary rates at $e$ are $p_e,q_e$; the internal rates at $b$ are $u_b,v_b$, in the same order. All ten may vary independently.
+\begin{theorem}[Asymmetric binary shielding]\label{asymmetric}
+Shielding holds if and only if $u_0v_1=u_1v_0$ or $\widehat K^0=\widehat K^1$. The latter condition admits the following test directly in the six upstream rates. It holds when $(p_0,q_0)=(p_1,q_1)$. For distinct boundary rate pairs it is equivalent to
+\begin{align}
+ p_0q_0&=p_1q_1=:P,\nonumber\\
+ N[(m+n)S-N]&=PS^2,\label{asympoly}
+\end{align}
+where $S=q_0+q_1$ and $N=mq_0+nq_1-q_0q_1+P$.
+\end{theorem}
+\begin{proof}
+If shielding holds, the two stochastic profile rows either coincide or are linearly independent. In the first case \eqref{profile} requires both internal generators to have the same equilibrium, i.e.\ $u_0v_1=u_1v_0$; in the second case Theorem~\ref{profilethm} gives common flow. Conversely a common equilibrium gives constant profiles and common flow gives stochastic profiles by Proposition~\ref{exist}. Full irreducibility identifies either constructed law with the stationary law.
+
+For equal boundary rate pairs the upstream chain is a product. Otherwise write $k,l$ for the proposed common backward rates $0\to1,1\to0$. With $h_e=\PP(B=1\mid E=e)$, reversal requires $k=q_e h_e/(1-h_e)$ and $l=p_e(1-h_e)/h_e$. Thus $kl=P$ and $h_e=k/(k+q_e)$. Distinct pairs with equal products have $q_0\ne q_1$, so the link is nonconstant. Theorem~\ref{spectral} forces $k+l=m+n$, the nonzero relaxation rates. The first row of the upstream intertwining, applied to the indicator of $B=1$, now says
+\[
+ m(h_1-h_0)=k-(k+l)h_0.
+\]
+Substitute $h_e=k/(k+q_e)$ to get $m(q_0-q_1)=(q_0-l)(q_1+k)$. Using $kl=P$ and $l=m+n-k$ gives $kS=N$ and hence \eqref{asympoly}.
+
+Conversely set $k=N/S$, $l=m+n-k$. The polynomial gives $kl=P>0$; since their sum is positive both are positive. The same substitutions give the first row of the intertwining. Subtracting its two row equations gives an identity since $k+l=m+n$, so the second holds too ($G^*=G$ for two external states). Set $\mu(e,1)=\alpha_e h_e$, $\mu(e,0)=\alpha_e(1-h_e)$ for the external equilibrium $\alpha$. Both reversal relations then hold for the \emph{given} rates, and the upstream intertwining implies stationarity of $\mu$ by the row-balance calculation in Proposition~\ref{spectral}. Uniqueness completes the test.
+\end{proof}
+For example $(m,n;p_0,q_0;p_1,q_1)=(4,1;6,1;3/2,4)$ yields $(k,l)=(2,3)$. Here the external and boundary generators share their nonzero mode without spin symmetry. Imposing symmetric upstream rates in \eqref{asympoly} recovers the matched branch of Theorem~\ref{binary}.
+
+\section{Information classes under control}
+Let the finite actions $u$ be available everywhere, with generators $Q^u$ and $\qb^u=\G Q^u J$. A retained observer may choose predictable actions from the retained trajectory and past actions, with independent external randomization. Actions do not reset the state; there is no separate observation of microscopic rewards. These assumptions specify the observation filtration $\mathcal H^{Y,U}$ and fix what a reduced value represents.
+\begin{proposition}[Controlled filtering and observer-relative value]\label{controlled}
+A common link $\G Q^u=\qb^u\G$ for every action is equivalent to \eqref{stopped} with $\mathcal H^{Y,U}$ under every admissible retained policy and every linked initial law. For bounded running rewards $r^u$ and terminal reward $g$, original and reduced expected finite-horizon returns then agree policy by policy with $\bar r^u=\G r^u$, $\bar g=\G g$. The retained optimal value solves
+\begin{align*}
+ -\partial_t V(t,y)&=\max_u\{\bar r^u(y)+(\qb^u V)(t,y)\},\\
+ V(T,y)&=\bar g(y).
+\end{align*}
+A Markov maximizing selector is optimal in this observation class.
+\end{proposition}
+\begin{proposition}[Microscopic optimal value]\label{fullvalue}
+If $Q^uJ=J\qb^u$ for every $u$ and $r^u=J\bar r^u$, $g=J\bar g$, the full-information optimal value is the lifted reduced value for every microscopic start. Conversely, if $e^{tQ^u}Jf$ is fibre-constant for \emph{each} action, every retained observable $f$ and every $t\ge0$, then every $Q^u$ is strongly lumpable.
+\end{proposition}
+The first result propagates the common conditional profile across each no-departure segment and each retained jump under a predictable retained policy; the second uses invariance of lifted columns under the microscopic Bellman Hamiltonian. The proofs and the action-by-action derivative for the converse are in Supplement §2. Microscopic policies may distinguish states of the same fibre: equality of optimal values does not make every such policy a retained policy. This distinction is the finite-state information-state and state-equivalence distinction in control \cite{astrom,givan}.
+
+\section{Structural defects and quantitative recovery}
+\subsection{Impulses and moving reconstructions}
+An instantaneous disturbance acts on laws by a stochastic kernel $D$. Set $\bar D=\G DJ$, $B_D=\G D-\bar D\G$, and $H_D=DJ-J\bar D$.
+\begin{proposition}[Disturbance compatibility]\label{disturb}
+$D$ preserves $\M$ if and only if $B_D=0$; its retained effect depends only on the retained law for all initial laws if and only if $H_D=0$. Both hold if and only if $D\Pi=\Pi D$. A finite ordered protocol of compatible impulses and compatible Markov evolutions reduces by taking the same ordered product of their reduced kernels.
+\end{proposition}
+\begin{proof}
+The retained marginal of $q\G D$ is $q\bar D$, so preservation of all linked rows is exactly $B_D=0$. The forward property tested on microscopic point masses gives $H_D=0$. The projector proof of Proposition~\ref{compat} applies to $D$, and intertwining identities multiply in temporal order.
+\end{proof}
+For $X=(Y,H)$ with independent symmetric sign flips, retain $Y$ and reconstruct a uniform $H$. Both generator relations hold. The impulse $(y,h)\mapsto(h,h)$ reveals $h$ in the retained label: its forward property fails. The impulse $(y,h)\mapsto(y,1)$ has unchanged retained label but destroys conditional uniformity. Thus specifying the ordinary generator is not enough to specify the reduction under an intervention.
+
+Allow now locally bounded measurable $Q_t$ and a prescribed locally absolutely continuous stochastic $\G_t$ with $\G_tJ=I$. Put $\Pi_t=J\G_t$, $\qb_t=\G_t Q_tJ$, $\F_t=Q_tJ-J\qb_t$, and
+\[
+ \A_t=\G_t Q_t-\qb_t\G_t-\dot\G_t .
+\]
+The derivative is part of the structural defect: a profile might change even with no microscopic movement. For $\dot p_t=p_tQ_t$, let $q_t=p_tJ$, $z_t=p_t-q_t\G_t$. The error $z_t$ belongs to the fixed row space $\Z=\{z:zJ=0\}$.
+\begin{proposition}[Deterministic moving link]\label{movinglink}
+Writing $P(s,t),\bar P(s,t)$ for the two propagators, $\A_t=0$ almost everywhere if and only if $\G_sP(s,t)=\bar P(s,t)\G_t$ for every $s\le t$.
+\end{proposition}
+\begin{proof}
+The derivative of $\bar P(s,t)\G_t$ is $\bar P(s,t)(\qb_t\G_t+\dot\G_t)$ a.e. Under zero defect this is right multiplication of $\bar P(s,t)\G_t$ by $Q_t$. Both sides of the proposed identity have initial value $\G_s$. Conversely take the right derivative at $t=s$ at common Lebesgue points of the coefficients and differentiability points of $\G$. The result is $\G_sQ_s=\qb_s\G_s+\dot\G_s$ a.e.
+\end{proof}
+\begin{theorem}[Transverse transport and forcing]\label{transport}
+Almost everywhere,
+\begin{align}
+ \dot q_t &=q_t\qb_t+z_t\F_t,\nonumber\\
+ \dot z_t &=z_t Q_t(I-\Pi_t)+q_t\A_t.\label{drift}
+\end{align}
+Let $T(s,t)$ denote the homogeneous propagator in the second equation on $\Z$. Suppose $\|zT(s,t)\|_1\le M e^{-\alpha(t-s)}\|z\|_1$ for all $z\in\Z$, $s\le t$, with $M\ge1$, $\alpha>0$. Then
+\begin{align}
+ \|z_t\|_1\le{}&M e^{-\alpha(t-s)}\|z_s\|_1\nonumber\\
+ &+M\int_s^t e^{-\alpha(t-u)}\|\A_u\|_{\rm r}\,du.\label{convolution}
+\end{align}
+A uniformly bounded defect $\varepsilon$ gives a forcing term at most $M\varepsilon(1-e^{-\alpha(t-s)})/\alpha$; a bounded defect tending to zero gives $z_t\to0$.
+\end{theorem}
+\begin{proof}
+Differentiate $p_t=q_t\G_t+z_t$ and use $z_tJ=0$, $\dot\G_tJ=0$. Both $Q_t(I-\Pi_t)$ acting on rows and the rows of $\A_t$ have images in $\Z$. Variation of constants on this space gives the homogeneous term plus $\int_s^t q_u\A_u T(u,t)du$. Use $\|q_u\A_u\|_1\le\|\A_u\|_{\rm r}$. For vanishing forcing split the integral at a late time, where the uniform tail is arbitrarily small.
+\end{proof}
+\begin{proposition}[Distance and retained prediction]\label{prediction}
+At fixed $\G$, $\tfrac12\|p-p\Pi\|_1\le\inf_{m\in\M}\|p-m\|_1\le\|p-p\Pi\|_1$. In the moving setting restart a reduced prediction $\widehat q_t=q_s\bar P(s,t)$ at the actual retained law. Then
+\[
+ \|q_t-\widehat q_t\|_1\le I_{s,t}:=\int_s^t\|z_u\|_1\|\F_u\|_{\rm r}\,du.
+\]
+For each retained observable $g$ the absolute error is at most $\tfrac12(\max g-\min g)I_{s,t}$.
+\end{proposition}
+\begin{proof}
+Choose $m=p\Pi$ for the upper estimate. For any linked $m$, $(p-m)(I-\Pi)=p-p\Pi$ and $\|I-\Pi\|_{\rm r}\le2$. The retained error equals $\int_s^t z_u\F_u\bar P(u,t)du$ by \eqref{drift}. Use stochastic contraction on rows and centre $g$ at the midpoint of its range, since the two laws have equal mass.
+\end{proof}
+An initially defective reduced prediction can retain its earlier error after the profiles have recovered. The bound therefore specifies its restart time. Neither $\|z_t\|_1$ nor this endpoint estimate controls a hidden posterior conditional on a rare retained history.
+
+\subsection{Repeated disturbances and transverse stability}
+\begin{corollary}[Repair between successive impulses]\label{frequency}
+Keep $\G$ fixed, use the same impulse $D$ at intervals $\tau>0$, and suppose \eqref{convolution} holds with $M=1$, $\|\A_t\|_{\rm r}\le\varepsilon$. Let $d_D$ be the operator norm of $z\mapsto zD(I-\Pi)$ on $\Z$ in $\ell^1$ and $b_D=\|B_D\|_{\rm r}$. With $\delta_j$ the error norm immediately after impulse $j$, put
+\begin{align*}
+ a_*&=d_D e^{-\alpha\tau},\\
+ c_*&=b_D+d_D\varepsilon(1-e^{-\alpha\tau})/\alpha.
+\end{align*}
+If $a_*<1$, then $\delta_j\le a_*^j\delta_0+c_*(1-a_*^j)/(1-a_*)$.
+\end{corollary}
+\begin{proof}
+At an impulse, $z^+=z^-D(I-\Pi)+q^-B_D$. Thus $\|z^+\|_1\le d_D\|z^-\|_1+b_D$, with $d_D\le2$. Insert the between-impulse estimate \eqref{convolution} to obtain $\delta_{j+1}\le a_*\delta_j+c_*$. Iteration gives the assertion, a sufficient frequency condition rather than a necessary one.
+\end{proof}
+\begin{proposition}[Refreshment and sufficient contraction]\label{refresh}
+At fixed $\G$, adding the generator $c(\Pi-I)$, $c\ge0$, leaves $\qb,\A,\F$ unchanged. For constant $c$ it multiplies the transverse propagator by $e^{-c(t-s)}$. If each reference generator $Q_t^0$ is forward lumpable, the refreshed propagator satisfies the stability estimate with $M=1$, $\alpha=c>0$. If each $Q_t^0$ also commutes with $\Pi$, both defects vanish.
+\end{proposition}
+\begin{proof}
+$\G(\Pi-I)=0$ and $(\Pi-I)J=0$ give the defect identities. On $\Z$ the added term is $-cI$, which commutes with the transverse evolution. If $Q_t^0J=J\bar Q_t^0$, then $zQ_t^0J=0$ for every $z\in\Z$. Thus on $\Z$ its transverse evolution is the ordinary stochastic propagator restricted to an invariant row space; its norm is at most one. Proposition~\ref{compat} gives the last claim.
+\end{proof}
+Transverse contraction is a separate hypothesis in Theorem~\ref{transport}: $Q_t(I-\Pi_t)$ need not be a generator. Under the forward-lumpability condition of Proposition~\ref{refresh}, or with a constant refreshment rate exceeding a uniform exponential growth rate of the unrefreshed transverse propagator, it is secured by refreshment without changing either defect. Conversely, at fixed $\G$, slowing every rate scales both defects per unit time, but does not change the zero set of either structural identity.
+
+\section{A regenerative system with a fixed stationary law}
+Consider $X=(Y,H)\in\{-1,1\}^2$ with separate flips
+\begin{align}
+ (y,h)\to(-y,h)&\quad\text{at rate } a+\theta h,\nonumber\\
+ (y,h)\to(y,-h)&\quad\text{at rate }\kappa/2.\label{square}
+\end{align}
+Here $a>\Theta>0$, $|\theta|\le\Theta$, $\kappa>0$. Retain $Y$ and reconstruct a conditionally uniform $H$. The parameter $\theta$ changes the dependence of the visible rate on hidden occupancy, not the reference rate $a$.
+\begin{proposition}[Invariant law and dynamic defect]\label{squarethm}
+At every fixed $\theta$, \eqref{square} is irreducible and reversible for the uniform law. The reduced flip rate is $a$ and $\|\A_\theta\|_{\rm r}=\|\F_\theta\|_{\rm r}=2|\theta|$. For deterministic time-dependent $\theta_t$ the moments $(u,v,w)=(\E Y,\E H,\E YH)$ satisfy
+\begin{align*}
+ \dot u&=-2au-2\theta_t w,\qquad \dot v=-\kappa v,\\
+ \dot w&=-(2a+\kappa)w-2\theta_tu .
+\end{align*}
+Moreover $\|z_t\|_1=\max(|v_t|,|w_t|)$ and
+\[
+ \|z_t\|_1\le e^{-\kappa t}\|z_0\|_1+2\int_0^t e^{-\kappa(t-s)}|\theta_s|\,ds.
+\]
+\end{proposition}
+\begin{proof}
+Reverse edges have equal rates, hence detailed balance. A row of $\F$ has entries $\pm\theta h$; a row of $\A$ has four entries of absolute value $|\theta|/2$. Apply the generator to $y,h,yh$ for the moments. In $p(y,h)=(1+uy+vh+wyh)/4$, reconstruction removes the last two terms. Their norm is $(|v+w|+|v-w|)/2$. Homogeneous transverse decay rates are $\kappa$ and $2a+\kappa$; the forced estimate follows from $|u_t|\le1$.
+\end{proof}
+\begin{proposition}[Retained autocorrelation]\label{correlation}
+For constant $\theta$ at stationarity, $C_\theta(t)=\E[Y_0Y_t]$ equals
+\[
+ e^{-(2a+\kappa/2)t}\left[\cosh(\omega t)+\frac{\kappa}{2\omega}\sinh(\omega t)\right],
+\]
+where $\omega^2=\kappa^2/4+4\theta^2$ and $\omega>0$. For $\theta\ne0$ the stationary retained process is not a homogeneous two-state Markov chain.
+\end{proposition}
+\begin{proof}
+Condition on $Y_0=1$. Symmetry identifies $C_\theta$ with the ensuing $u_t$, with $(u_0,w_0)=(1,0)$. The $2\times2$ moment matrix plus $(2a+\kappa/2)I$ squares to $\omega^2 I$; exponentiating gives the formula. A stationary homogeneous chain with uniform law has correlation $e^{-2bt}$ for its flip rate $b$. The slope requires $b=a$, whereas $C_\theta''(0)=4a^2+4\theta^2$.
+\end{proof}
+For each fixed nonzero $\theta$ all microscopic laws converge to the same linked uniform law, but the rates remain defective and the stationary retained correlation remains non-Markovian. To repair the relation rather than the law with this reconstruction and retained variable, a dynamic variable must change the rates themselves.
+
+\subsection{Material trajectories and finite tolerance}
+Let $r\ge0$ be a reserve available to the repair process. We prescribe
+\begin{align}
+ \dot\theta&=-kr\theta,\nonumber\\
+ \dot r&=\sigma(1-\theta^2/\Theta^2)-\lambda r-\eta r\theta^2 ,\label{resource}
+\end{align}
+where $k,\eta>0$, $\lambda,\sigma\ge0$. Expenditure decreases as the defect diminishes, and supply increases. With deterministic initial material coordinates this gives a finite microscopic chain in a deterministic evolving environment. The joint generator on functions of $(x,\theta,r)$ is $Q_\theta+\dot\theta\,\partial_\theta+\dot r\,\partial_r$; the full state space is not finite. The restoring term is stipulated, not inferred from the stationary distribution.
+\begin{lemma}[Invariant material region]\label{material}
+Every start with $d_0=|\theta_0|\le\Theta$ and $r_0\ge0$ gives a unique global solution in this region, with
+\begin{equation}
+ \theta_t=\theta_0\exp\!\left(-k\int_0^t r_s\,ds\right).\label{exptheta}
+\end{equation}
+The sign is preserved, $d_t=|\theta_t|$ is nonincreasing and nonzero defect never reaches zero in finite time.
+\end{lemma}
+\begin{proof}
+The smooth vector field points inward or tangentially on $r=0$ and $|\theta|=\Theta$. Equation \eqref{exptheta} follows by the scalar linear equation. The upper bound $r_t\le r_0+\sigma t$ excludes finite-time explosion.
+\end{proof}
+\begin{theorem}[Budget to reach a tolerance]\label{budgetthm}
+Let $\sigma=0$, $0<\varepsilon<d_0$. The budget spent by the time the defect has fallen to $d$ is
+\begin{equation}
+ B(d)=\frac{\lambda}{k}\log\frac{d_0}{d}+\frac{\eta}{2k}(d_0^2-d^2),\qquad r_t=r_0-B(d_t).\label{budget}
+\end{equation}
+The tolerance $d_t\le\varepsilon$ (operator defects at most $2\varepsilon$) is reached in finite time precisely for $r_0>B(\varepsilon)$. At equality $d_t\downarrow\varepsilon$ asymptotically; below threshold $d_\infty>\varepsilon$. Starts with $d_0\le\varepsilon$ already satisfy the tolerance. Above threshold,
+\begin{align*}
+ T_\varepsilon&=\frac1k\int_\varepsilon^{d_0}\frac{d\xi}{\xi[r_0-B(\xi)]},\\
+ \frac{\log(d_0/\varepsilon)}{kr_0}&\le T_\varepsilon\le\frac{\log(d_0/\varepsilon)}{k[r_0-B(\varepsilon)]}.
+\end{align*}
+If $\lambda>0$, every finite stock leaves the unique positive residual solving $B(d_\infty)=r_0$.
+\end{theorem}
+Differentiation gives \eqref{budget}. The reserve is bounded below by $r_0-B(\varepsilon)>0$ up to an above-threshold hit. At equality it would have to vanish, whereas positive stock under $\sigma=0$ stays positive at every finite time. The root and limit argument in Supplement §5 also covers $r_0=0$. In particular, positive leakage makes the required budget diverge logarithmically as $\varepsilon\downarrow0$.
+
+\begin{theorem}[No-leakage threshold]\label{threshold}
+Let $\lambda=\sigma=0$, $d_0>0$, $x_t=d_t^2$, $b=r_0-\eta x_0/(2k)$. Then $r_t=b+\eta x_t/(2k)$ and $\dot x=-2kbx-\eta x^2$. If $b\ne0$,
+\[
+ x_t=\frac{x_0 e^{-2kbt}}{1+[\eta x_0/(2kb)](1-e^{-2kbt})}.
+\]
+For $b>0$, $r_t\to b$ and $\lim t^{-1}\log(d_t/d_0)=-kb$. For $b<0$, $r_t\to0$ and $x_t\to -2kb/\eta>0$. At $b=0$,
+\begin{equation}
+ x_t=\frac{x_0}{1+\eta x_0t},\qquad r_t=\frac{\eta x_t}{2k}.\label{critical}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Use \eqref{budget} with $\lambda=0$ and differentiate $x=\theta^2$. The reciprocal solves $(1/x)'=2kb/x+\eta$, giving both displayed solutions, including $r_0=0$ where $x_t=x_0$. Their limits prove the classification. If $d_0=0$ there is no defect to repair.
+\end{proof}
+\begin{theorem}[Continuing supply]\label{supply}
+Let $\sigma,\lambda>0$, $d_0<\Theta$ and $r_0\ge0$. Set $c_0=1-d_0^2/\Theta^2$, $L_0=\lambda+\eta d_0^2$, $\gamma=k\sigma c_0/L_0$. Then
+\begin{align*}
+ r_t&\ge r_0e^{-L_0t}+(\sigma c_0/L_0)(1-e^{-L_0t}),\\
+ d_t&\le d_0\exp\{-\gamma[t-(1-e^{-L_0t})/L_0]\}\le C e^{-\gamma t},
+\end{align*}
+where $C=d_0e^{\gamma/L_0}$. Consequently $d_t\to0$, $r_t\to\sigma/\lambda$, and for $d_0>0$ the logarithmic rate is $\lim t^{-1}\log(d_t/d_0)=-k\sigma/\lambda$. These limits also hold for $d_0=\Theta$, $r_0>0$. The two points $(\pm\Theta,0)$ are equilibria.
+\end{theorem}
+\begin{proof}
+Since $d_t\le d_0$, $\dot r\ge\sigma c_0-L_0r$; integrate the comparison and use \eqref{exptheta}. The upper comparison $\dot r\le\sigma-\lambda r$ bounds $r$. Then $r-\sigma/\lambda$ solves a stable linear equation forced by $-d_t^2(\sigma/\Theta^2+\eta r_t)\to0$. Taking time averages of $r$ in \eqref{exptheta} gives the logarithmic rate. Positive boundary stock immediately brings $d$ below $\Theta$; direct substitution gives the trapped equilibria.
+\end{proof}
+\begin{corollary}[Structural and distributional restoration]\label{restore}
+Under the interior hypotheses of Theorem~\ref{supply}, both defects decay exponentially, and
+\begin{align*}
+ \|z_t\|_1&\le e^{-\kappa t}\|z_0\|_1+2C H(t),\\
+ H(t)&=\begin{cases}(e^{-\gamma t}-e^{-\kappa t})/(\kappa-\gamma),&\kappa\ne\gamma,\\
+ t e^{-\kappa t},&\kappa=\gamma.\end{cases}
+\end{align*}
+For every fixed $T>0$, the maximum restarted retained prediction error $\sup_{0\le h\le T}\|p_{t+h}J-(p_tJ)e^{h\qb}\|_1$ tends to zero uniformly in the microscopic initial law.
+\end{corollary}
+\begin{proof}
+Apply Proposition~\ref{squarethm} to the exponential envelope; its convolution is $H$. By Proposition~\ref{prediction} the prediction error is at most $2T\sup_{t\le s\le t+T}d_s\|z_s\|_1$. The material trajectory is fixed and $\|z_0\|_1\le2$ for all microscopic laws.
+\end{proof}
+
+\section{Regeneration of the entire retained trajectory}
+At time $t$ restart \eqref{square} with an arbitrary microscopic law $\mu$. The reference $\widehat Y$ flips at constant rate $a$ from the same retained marginal $\mu_Y$. Let $P^\mu_{t,T}$ and $R^{\mu_Y}_{T}$ be the corresponding retained path laws on $[0,T]$ with time shifted by $t$. Write
+\[
+ \Delta_{t,T}=\sup_\mu\TV(P^\mu_{t,T},R^{\mu_Y}_{T}),\qquad \Delta_t=\Delta_{t,\infty},
+\]
+using $\TV(P,R)=\sup_A|P(A)-R(A)|$ on the coordinate sigma-field of càdlàg paths. The supremum permits point masses, correlated coordinates and all retained marginals. Finite-lag prediction convergence does not imply convergence in this distance.
+
+\begin{theorem}[Coupling of the retained trajectories]\label{coupling}
+For deterministic measurable $|\theta_s|\le\Theta<a$ and $0<T\le\infty$,
+\[
+ \Delta_{t,T}\le1-\exp\!\left(-\int_t^{t+T}|\theta_s|\,ds\right).
+\]
+Under the supplied interior dynamics $\Delta_t\le (C/\gamma)e^{-\gamma t}$.
+\end{theorem}
+\begin{proof}
+Couple the initial labels identically. Until first mismatch, flip both labels at the smaller of $a+\theta_s H_s$ and $a$, and flip only the faster one at the difference, preserving both marginal rates. The hidden switching process is unchanged. The mismatch hazard is exactly $|\theta_s|$ regardless of the hidden state. Integrate this hazard and use the coupling inequality; the nonexplosive construction extends to all finite times on the same space. Integrating $Ce^{-\gamma s}$ gives the supplied bound.
+\end{proof}
+At the nonzero critical budget \eqref{critical}, neither $\theta$ nor $\theta^2$ is integrable on an infinite tail. A sharper comparison uses the intensity seen by the retained observer, rather than the intensity conditional on the actual hidden sign.
+\begin{theorem}[Fourth-order path certificate]\label{quartic}
+Under the same hypotheses with $\kappa>0$, put $U_t=\int_t^\infty e^{-2\kappa(s-t)}\theta_s^2ds$ and $W_t=\int_t^\infty\theta_s^4ds$. Then
+\begin{equation}
+ \Delta_t^2\le\frac{U_t}{2a}+\frac{W_t}{4a\kappa(a-\Theta)}.\label{quarticbound}
+\end{equation}
+For a conditionally uniform hidden initialization the first term is absent for that law. In particular $\theta\in L^4(0,\infty)$ suffices for uniform full-future convergence.
+\end{theorem}
+We compare conditional intensities in the retained filtration, using the relative-entropy identity for counting observations \cite{atar}. Let $N$ count observed flips since $t$, $m_s=\E[H_s\mid\mathcal H^Y_s]$, and $\lambda_s=a+\theta_s m_{s-}$. Normalizing the killed hidden law between jumps and weighting by its rate at a jump gives
+\[
+ dm_s=-\kappa m_s\,ds+\frac{\theta_s(1-m_{s-}^2)}{\lambda_s}(dN_s-\lambda_s\,ds).
+\]
+The predictive intensity error is therefore the product of the structural defect and a posterior mean. For $v_s=\E m_s^2$, the quadratic jump term yields $v_s'\le-2\kappa v_s+\theta_s^2/(a-\Theta)$. On a finite prefix, the hazard likelihood gives $\KL(P\Vert R)\le a^{-1}\int\theta_s^2 v_s\,ds$. The exponentially propagated initial $v_t$ produces $U_t$; the convolution of the two squared modulations produces $W_t$. Supplement §6 proves the constants and passes from finite prefixes to the entire future for each $\mu$ before taking the supremum. Since $U_t\le W_t^{1/2}/(2\sqrt\kappa)$, no pointwise decay assumption is needed. With deterministic coefficients the bound also applies almost surely after an earlier observed history by restarting with its conditional microscopic law. This is not a uniform assertion about hidden posteriors after subsequent rare observations.
+
+\begin{corollary}[Critical and algebraic repair]\label{criticalpath}
+For \eqref{critical} with $d_0>0$,
+\begin{equation}
+ \Delta_t\le\frac{|\theta_t|}{2\sqrt{a\kappa}}\sqrt{1+\frac{1}{\eta(a-\Theta)}}=O(t^{-1/2}).\label{criticalbound}
+\end{equation}
+More generally, if $|\theta_s|\le c(1+s)^{-\beta}$ with $\beta>1/4$, then
+\begin{align*}
+ \Delta_t^2\le{}&\frac{c^2(1+t)^{-2\beta}}{4a\kappa}\\
+ &+\frac{c^4(1+t)^{1-4\beta}}{4a\kappa(a-\Theta)(4\beta-1)}.
+\end{align*}
+\end{corollary}
+\begin{proof}
+At criticality monotonicity gives $U_t\le\theta_t^2/(2\kappa)$ and integration of $x'=-\eta x^2$ gives $W_t=\theta_t^2/\eta$. For the general envelope use the same monotone upper bound in $U_t$ and integrate its fourth power for $W_t$.
+\end{proof}
+\begin{figure*}[t]
+\centering\includegraphics[width=.91\textwidth]{recovery-curves.pdf}
+\caption{Retained dynamics and bounds on trajectory recovery in the reversible four-state system. Left: the exact stationary autocorrelation in Proposition~\ref{correlation} varies with $|\theta|$ although every microscopic stationary mass is $1/4$ ($a=1$, $\kappa=0.6$). Right: at the critical budget ($|\theta_0|=\Theta=0.8$, $k=\eta=1$), the jump-coupling upper bound is one at every finite restart. The fourth-order certificate \eqref{criticalbound}, capped at one, decreases to zero. The right panel shows bounds, not estimates of the distance.}\label{fig:critical}
+\end{figure*}
+
+\subsection{Finite hidden modulation and failure of uniformity}
+Let $L$ be an autonomous irreducible generator on a finite hidden set of at least two states, with equilibrium row $\pi>0$. Hidden jumps leave the retained state fixed. On a nonempty fixed set of directed retained edges the rate $y\to z$ is $a_{yz}+\theta_s b_{yz}(h)$, with no simultaneous hidden transition, $a_{yz}\ge a_*>0$, $|b_{yz}(h)|\le B$, $|\theta_s|\le\Theta$, and $\ell=a_*-\Theta B>0$. Require centring on \emph{each} edge: $\sum_h\pi_h b_{yz}(h)=0$. The retained reference has rates $a_{yz}$. Define $\Delta_t$ as above, taking the supremum over all joint laws of the finite hidden and retained states. Choose $\gamma>0$ such that on $\pi$-centred columns $g$,
+\[
+ \tfrac12\sum_{i,j}\pi_i L_{ij}(g_j-g_i)^2\ge\gamma\sum_i\pi_i g_i^2.
+\]
+Irreducibility and compactness give a positive constant even without detailed balance. Let $p_*=\min_h\pi_h$, $m_*$ be the maximum retained outdegree, and set
+\begin{align*}
+ C_0&=p_*^{-1}-1,\qquad C_1=4m_* B^2/(\ell p_*),\\
+ C_2&=\max_y\sum_{z:y\to z}a_{yz}^{-1}\sum_h\pi_h b_{yz}(h)^2 .
+\end{align*}
+\begin{theorem}[Centred finite-state modulation]\label{finitestate}
+For deterministic measurable modulation under the preceding hypotheses,
+\begin{align*}
+ \Delta_t^2\le{}&\frac{C_2 C_0}{2}\int_t^\infty e^{-2\gamma(s-t)}\theta_s^2\,ds\\
+ &+\frac{C_2 C_1}{4\gamma}\int_t^\infty\theta_s^4\,ds .
+\end{align*}
+In particular $\Delta_t\to0$ for $\theta\in L^4$. For $\theta_s=c(1+s)^{-1/2}$ with $0<c\le\Theta$ it gives $\Delta_t^2\le C_2c^2(C_0+C_1c^2)/(4\gamma(1+t))$, so $\Delta_t=O(t^{-1/2})$. An infinite upper bound gives no information.
+\end{theorem}
+The relevant energy of the posterior $\rho$ is $V(\rho)=\sum_h(\rho_h-\pi_h)^2/\pi_h$. Hidden mixing contributes at most $-2\gamma V$ to its drift. The quadratic variation from observed jumps contributes at most $C_1\theta_s^2$. Edgewise centring bounds the marked intensity entropy rate by $C_2\theta_s^2\E V$. Supplement §7 derives all three inequalities and the full-path result.
+\begin{proposition}[Singular full-future alternatives]\label{singular}
+For $\theta_s=c(1+s)^{-1/2}$, $0<c<a$, the retained full-future law can have total variation distance one from its reference at every finite restart if hidden mixing or centring is removed. It suffices respectively to freeze the hidden sign at $+1$, or to retain hidden mixing but set $b(h)=1$.
+\end{proposition}
+In either case the count has deterministic intensity $a+\theta_s$. The weighted excess count $\int_t^T\theta_s(dN_s-a\,ds)$ has mean $\int_t^T\theta_s^2ds$ under the true law, zero under the reference, and variance of order that integral. Supplement §7 constructs disjoint almost-sure events by letting this integral grow along a geometric sequence. The examples show the need for structural hypotheses, not sharpness of the quartic condition with centred mixing.
+
+\section{Intervention, consolidation and continued competence}
+Under forward closure the rates into another retained fibre cannot be changed by moving probability among microscopic states of the present fibre. This places a restriction on hidden-only actuation, distinct from the ability to restore the rates themselves. For a common prescribed bounded generator $Q_t$, let $r_t(x,z)$ be its total rate into fibre $z\ne\phi(x)$, and define
+\[
+ d(t)=\max_{\phi(x)=\phi(x')=y}\sum_{z\ne y}|r_t(x,z)-r_t(x',z)|.
+\]
+\begin{proposition}[Access and consolidation]\label{access}
+Compare two policies that add bounded predictable within-fibre jump rates, possibly using their own microscopic histories. From equal initial retained marginals, their retained path distance through time $s$ is at most $1-e^{-D_s}$, $D_s=\int_0^s d(t)dt$. If after withdrawal both systems have the same retained transition semigroup $P_h$ valid for every microscopic start, then
+\[
+ \TV(q^\alpha_{s+h},q^\beta_{s+h})\le\tau(P_h)(1-e^{-D_s}),
+\]
+where $\tau(P)=\max_{i,j}\TV(P(i,\cdot),P(j,\cdot))$.
+\end{proposition}
+\begin{proof}
+Couple initial labels. Until mismatch, match jumps into each other label at the smaller aggregate rate, drawing microscopic destinations according to their respective conditional rates. Remaining cross-fibre jumps have total hazard at most $d(t)$; internal jumps preserve the labels. This coupling preserves both history-dependent marginal intensities, giving the path bound. Endpoint TV at withdrawal is no larger. Any zero-mass row is its TV norm times a difference of two probability rows; their images by $P_h$ are mixtures of rows whose distance is at most $\tau(P_h)$. Multiplying the bounds proves the result.
+\end{proof}
+In the four-state model $d(t)=2|\theta_t|$. After setting $\theta=0$, $\tau(P_h)=e^{-2ah}$: even a successful intervention can leave no persistent endpoint difference. The bound concerns an actuator working through hidden occupancy, not one changing the common reduced rates. Supplement §8 derives the related controlled transfer bound and tests for which response differences are observable under a specified assay panel.
+
+\begin{proposition}[Viability under successive revealed challenges]\label{viability}
+Let $V_0$ be the acceptable subset of a finite sufficient state space including reserve and memory. For each revealed challenge $e$ and feasible action $u$, the completion kernel $P_e^u$ is the conditional law of the next sufficient state given the current one, $e$ and $u$; constraint failures enter an absorbing state outside $V_0$. Challenges and action sets are finite and nonempty. For $0\le\delta_0<1$ define
+\[
+ V_{j+1}=\{s\in V_0:\ \forall e\ \exists u,\ P_e^u(s,V_j)\ge1-\delta_0\}.
+\]
+The sets stabilize after at most $|V_0|$ strict deletions. From any state in the limit $V_*$ a selector for revealed challenges keeps all $N$ successive completions in $V_*$ with probability at least $(1-\delta_0)^N$, even for challenges dependent on previous history.
+\end{proposition}
+\begin{proof}
+The set operator is monotone; $V_1\subseteq V_0$ implies nesting, and finiteness gives stabilization. Choose one witness for every surviving state and challenge. Conditional on each previous surviving history the next success probability is at least $1-\delta_0$. Iterate conditional expectations. Only at $\delta_0=0$ does this lower bound itself imply indefinite survival.
+\end{proof}
+The quantifier order is essential: the response is selected \emph{after} the challenge is observed. Reserve and memory cannot be removed from the state merely because they leave a present endpoint unchanged.
+
+\section{Discussion}
+Stationary balance recovers dynamic information when arrivals at a boundary state have distinguishable internal profiles. It identifies backward rates; it does not identify equal forward rates. The asymmetric binary criterion makes this distinction computable without reconstructing an eight-state law. In a time-dependent system, by contrast, one must follow both the transverse transport of probability and the forcing produced by the moving rates. Restoration of a linked law is an ensemble statement. Restoration of the entire retained future requires a bound in its own path space; the critical resource trajectory exhibits the difference even with a common reversible stationary law at every frozen parameter value.
+
+For biological regeneration these distinctions suggest what a functional endpoint must predict. Two preparations with equal retained marginals can differ in the distribution of waiting times, the response to a hidden intervention, or the reserve left for a subsequent challenge. Measuring only the endpoint cannot distinguish them. A comparison can instead specify the challenge kernels, intervention channel, post-withdrawal dynamics and ordinary resource supply independently of the putative recovery, then test the corresponding trajectory or repeated-response predictions. The present material system restores a specified relation. A system that selects which relation to revise, consolidates that revision and renews its own repair mechanism would require an additional construction.
+
+\begin{thebibliography}{9}
+\bibitem{rp} L. C. G. Rogers and J. W. Pitman. \href{https://doi.org/10.1214/aop/1176994363}{Markov functions}. \emph{Ann. Probab.} 9 (1981), 573--582.
+\bibitem{buchholz} P. Buchholz. \href{https://doi.org/10.2307/3215235}{Exact and ordinary lumpability in finite Markov chains}. \emph{J. Appl. Probab.} 31 (1994), 59--75.
+\bibitem{crane} E. T. Crane, A. E. Holroyd and E. G. Russell. \href{https://arxiv.org/abs/2604.12853}{Coupling Markov chains with a common image chain}. arXiv:2604.12853 (2026).
+\bibitem{astrom} K. J. \AA str\"om. \href{https://doi.org/10.1016/0022-247X(65)90154-X}{Optimal control of Markov processes with incomplete state information}. \emph{J. Math. Anal. Appl.} 10 (1965), 174--205.
+\bibitem{givan} R. Givan, T. Dean and M. Greig. \href{https://doi.org/10.1016/S0004-3702(02)00376-4}{Equivalence notions and model minimization in Markov decision processes}. \emph{Artif. Intell.} 147 (2003), 163--223.
+\bibitem{atar} R. Atar and T. Weissman. \href{https://doi.org/10.1109/TIT.2011.2172572}{Mutual information, relative entropy, and estimation in the Poisson channel}. \emph{IEEE Trans. Inf. Theory} 58 (2012), 1302--1318.
+\end{thebibliography}
+\end{document}

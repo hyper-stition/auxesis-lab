@@ -1,0 +1,613 @@
+\documentclass[11pt,a4paper,twocolumn]{article}
+\input{../../shared/auxesis-style.tex}
+\title{From Return to Auxesis\\[4pt]\large How a living system acquires the means of learning again}
+\auxesisauthor
+\hypersetup{pdftitle={From Return to Auxesis},pdfsubject={AUXESIS VI. Rediscovering Superintelligence from Biology: metabolic history and the comparison of attainable experiments}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\begin{document}
+\maketitle
+\begin{abstract}
+One investigator can surpass another on every nonconstant question with a unique correct answer and lose almost the entire reward to the same rival when either may choose a true statement to certify. We construct such pairs on uniform finite worlds; the winner of the first comparison receives an advantage in information tending to zero in bits. At equal information two eight-bit instruments agree on every prescribed linear list yet score $100\%$ and $1.5625\%$ on a menu graded from three bytes. For random linear observations a single prior and priced menus of exact completions suffice to attain the directed Le Cam error between repertoires. Requiring zero error in the reverse direction turns the comparison into a criterion of growth. We ask how a brief metabolic episode could leave a living system with this greater freedom of inquiry. The same repair trajectory admits a permanent gain and one which eventually vanishes, however closely the two agree during observation. A thyroid signal in chicks, effective four days before the first sight of the object to be learnt, suggests a human experiment in which even the content of the lesson is decided after the physiological episode has passed.
+\end{abstract}
+
+\section{The capacity to acquire a capacity}
+
+The usual precaution in comparing two learners is to give them precisely the same evidence. If the effect of education is that one of them would have gone to the trouble of obtaining a decisive observation where the other would have made an inconclusive one, this precaution abolishes the effect before the examination begins.
+
+Restoring freedom of investigation leaves a second convention intact. When we prepare an answer key we generally require all successful candidates, given the same state of affairs, to agree. A laboratory which establishes one of two conjectures need hardly envy the laboratory which establishes the other. Suppose we favour the first investigator so generously that it would be rational to employ her for \emph{any} one question with a unique answer, however ingeniously chosen. In Section~\ref{ai} it becomes rational to employ her rival, by a margin approaching the whole value of the commission, as soon as we agree to pay for either discovery. We can print both contracts before either investigator begins.
+
+The problem first arises for us in regeneration. In \emph{The Capacity to Return} \cite{one}, a tissue can replace its material constituents and recover the law of its responses to a specified family of challenges. By repeating the old challenges we can learn how closely it has recovered. How could we discover, in the course of the same inquiry, that it had also acquired a power it never possessed? We shall call the preservation of the old means of inquiry together with the acquisition of a strictly more extensive repertoire \emph{auxesis}. The question of permanence then turns on the fate of that repertoire as the conditions which produced it subside.
+
+\subsection{Four days without the object}
+
+On day four of life, when the sensitive period for filial imprinting had closed, Yamaguchi and colleagues gave triiodothyronine (T$_3$) to dark-reared chicks. The birds remained in darkness until day eight, when they were trained with a red LEGO object. An hour later they showed a preference for it over a grey one. Giving T$_3$ just before training on day eight failed to confer the same capacity \cite[Fig.~7e,f]{chicks}. During the four intervening days there could have been no improvement in the retention of the red object. The birds had yet to see it.
+
+Two other experiments in the same study bear on the word \emph{capacity}. Chicks imprinted on a first object could subsequently acquire a second preference and retain the first. In a separate series, imprinting or T$_3$ on day one improved performance on a reinforced colour discrimination learnt on day four \cite[Figs.~6, 7g,h]{chicks}. The first comparison addresses the cost to an earlier acquisition; the second changes the kind of learning demanded of the bird. A longer retention test for the original preference would leave both questions unanswered.
+
+The evidence in chicks establishes the timing of a change in susceptibility to learning. Whether an altered metabolic history can leave an adult human better able to organise a later investigation, and whether that advantage can be made permanent, are open questions. We develop a comparison of experiments, a model in which the distinction between transient and permanent change can be calculated, and a proposed human test. The comparison applies equally to a machine. It gives a precise sense in which the ambition of AUXESIS, \emph{Rediscovering Superintelligence from Biology}, depends on what the intelligence test allows its subject to do.
+
+\subsection{The examiner's prerogative}
+
+Fill the upper left four cells of a three-by-three board with independent fair bits and complete the board by requiring even parity along every row and column (Fig.~\ref{board}). One investigator reads two different entries of a uniformly chosen row, the other two of a uniformly chosen column. Within the line, choose the ordered pair uniformly. Both keep the locations and readings; the examiner has yet to announce the question.
+
+\begin{figure}[ht]
+\centering
+\setlength{\arraycolsep}{4pt}\renewcommand{\arraystretch}{1.12}
+\[
+\begin{array}{c|c|c}
+ a&b&a+b\\\hline c&d&c+d\\\hline a+c&b+d&a+b+c+d
+\end{array}
+\]
+\begin{tabular}{@{}c@{\qquad}c@{}}
+ $\begin{array}{c|c|c}\mathbf 1&\mathbf 0&\cdot\\\hline\cdot&\cdot&\cdot\\\hline\cdot&\cdot&\cdot\end{array}$ &
+ $\begin{array}{c|c|c}\mathbf 1&\cdot&\cdot\\\hline\mathbf 0&\cdot&\cdot\\\hline\cdot&\cdot&\cdot\end{array}$\\[4pt]
+ Same row & Same column
+\end{tabular}
+\caption{The four free entries $a,b,c,d$ determine all nine sums modulo two. The same readings, $1,0$, settle the top row at left and the first column at right. At right each of the three rows still admits two completions.}
+\label{board}
+\end{figure}
+
+Ask for the top row, paying only for a completely correct answer. The first investigator knows the answer one time in three and must guess among four alternatives the other two times, for a mean score of $1/3+(2/3)(1/4)=1/2$. The second always knows one entry in the top row and hence has one fair bit to guess. On this scoring rule the two tie. Asked instead to name and complete any row, the first succeeds with certainty while the second remains at $1/2$. An invitation to complete any column reverses the advantage.
+
+Shannon begins with a choice which the examiner can easily overlook: from what set of possible messages was the message selected \cite{shannon}? Take the message to be the entire board: four bits of uncertainty before the observation become two afterwards, in either case. Take the message to be the top row: its remaining uncertainty is, on average, $4/3$ bits for the investigator sampling rows and just one bit for the investigator sampling columns. The latter would therefore be the better correspondent from whom to request a probability distribution for the top row, scored by logarithmic loss. The investigator who can always supply a complete row is the poorer source of probabilistic forecasts for a row chosen in advance.
+
+The tie in exact scores extends to all 67 linear examinations of the board, including those with no visible counterpart among the nine cells (Section~\ref{records}). The reversal between rows and columns is of equal importance for the biology. Either specialist can be made to look more highly developed than the other by choosing a congenial commission. To establish enlargement we have to give one of them a second way of working and make sure the first remains at its disposal.
+
+\section{What the interval can contain}
+
+\subsection{The return of an ordinary appearance}
+
+A planarian with one head gives every appearance of having settled the question of how many heads it should grow. In the experiments of Durant, Levin and colleagues \cite{durant}, a brief bioelectric perturbation produced, among other animals, apparently normal regenerates. After a subsequent amputation in water these animals again produced a mixture of one- and two-headed forms. Even histology, the distribution of neoblasts and the expression of key polarity genes had failed to distinguish the cryptic animals from wild type. The second cut made observable a property of the first recovery. Counting heads more accurately at the end of the first recovery would have missed it.
+
+In the four-state system of AUXESIS~II \cite{two}, a visible sign $Y$ flips at rate $a+\theta H$, with $|\theta|<a$, and a hidden sign $H$ at rate $\kappa/2>0$. At every fixed $\theta$ the reverse of each transition has the same rate, so the stationary law assigns probability $1/4$ to each state. Even an exact census of \emph{both} signs at stationarity leaves $\theta$ undetermined. Yet for the stationary correlation $C(t)=\mathbb E[Y_0Y_t]$,
+\[
+ C'(0)=-2a,\qquad C''(0)=4a^2+4\theta^2.
+\]
+Indeed the generator takes $Y$ to $-2aY-2\theta YH$ and $YH$ to $-(2a+\kappa)YH-2\theta Y$; applying it twice gives the curvature. Stationary shielding can coexist with a visible rate that still depends on hidden occupancy. A homeostatic criterion based on occupancy would declare recovery for every value of the structural defect $|\theta|$.
+
+The corresponding mistake in a study of inquiry would be to count the frequency with which each cell is inspected. The two investigators of Fig.~\ref{board} have identical distributions of first locations and readings, and identical distributions of second locations and readings. From a given first location, however, the probability of remaining in its row is one under one rule and zero under the other. Suppressing the rule destroys the possibility of specifying a common transition law from the retained observation. Here the missing measurement is simply the relation between two looks made by the same individual.
+
+\subsection{What passes through and what stays}
+
+Vernadsky began his account of the biosphere by classifying the transformations undergone by the radiation reaching it \cite{vernadsky}. The incident radiation figures in his account as a common source for activities which, measured where they occur, are electrical, chemical, mechanical and thermal. To specify the influx leaves open which of these transformations the receiving matter will sustain. In the problem of development the receiving matter presents a further complication: its present manner of employing energy may itself have been acquired in the course of employing energy differently in the past.
+
+In a note on hysteresis Peat singles out the lingering effects of earlier interactions of energy and matter \cite[p.~25, note~1]{energy}. The chapter on anticipation opens with a more definite proposal: ``Energy flows through all systems, and the flow of energy leaves a residue of structure'' \cite[p.~36]{energy}. Consider the two accommodations to food he distinguishes there. A change in the food already available can favour an organisation adapted to its use. A daily alternation of availability can bring about a metabolic adjustment \emph{before} the food arrives; Peat adduces the rise of blood sugar before dawn \cite[pp.~37--38]{energy}. In the second case we can learn something about the residue by withholding the expected event and observing what the organism does in its absence.
+
+In \emph{Mind and Tissue} Peat takes up a difficulty with the very idea of learning a movement. The more precisely the act is performed, the smaller the permitted variation in its execution. A theory which takes the movement as its unit of account will have to describe mastery as a progressive restriction of freedom. Peat writes, ``Learning is not a closing, but an opening of possibilities'' \cite[p.~56]{mind}. A precisely executed measurement may settle a question on which half a dozen different subsequent undertakings depend. One can therefore lose almost all discretion over the movement and gain considerable discretion over the undertaking. The experiments we compare below have the same precision all along.
+
+\subsection{The specificity of a surprise}
+
+In an experiment described by Anokhin, a dog accustomed for years to receive bread crumbs was given meat in their place \cite[pp.~234--236]{anokhin}. The signal was familiar, the dog secreted and approached the feeder as usual, and food was there. Yet the animal began to investigate and for a time refused to eat. A description that records the delivery of food as successful reinforcement has erased the discrepancy to which the animal responded. Anokhin inferred that some of the sensory particulars of the expected result must have been prepared in advance. His \emph{acceptor of the results of action} gives the animal a means of comparing what arrives with a result specified more closely than the experimenter's reward category.
+
+Pavlov's ``what is it?'' reflex acquires a direction once the expectation is this specific \cite[pp.~44, 55--57]{mind}. Ukhtomskii's dominant raises the converse problem: a novel excitation can be recruited into an activity already in progress, strengthening the very tendency from which an observer expected it to distract the animal \cite[p.~450]{anokhin}. In Peat's treatment a dominant can also make a familiar object richer in possible uses \cite[pp.~31--32, 63--64]{mind}. Whether a persistent disposition has enriched perception or merely enlisted every fresh observation in its own support is an experimental question. Keep the appearance and frequency of a signal unchanged and reverse the relation it bears to the result. An observer who has learnt the old relation should initially do \emph{worse} than one who ignores the signal. Section~\ref{lesson} calculates the size of that disadvantage.
+
+Polanyi \cite{polanyi} asks why we are interested in the contents of a test tube and in the strategy of a chess player. Both the glass and the player's policy impose restrictions. In chemistry we generally want to know how the reaction proceeds within the boundary; in chess the restrictions which the player imposes on the set of legal moves are precisely what we wish to discover. A shutter which uncovers only adjacent cells in a row and a trained observer who elects to inspect those cells can produce indistinguishable records, down to the last reading. Take away the shutter before crediting the observer with a strategy. Conversely, putting the shutter back supplies a way to ask how well the observer uses evidence once the problem of obtaining it has been solved.
+
+The ``sense of possibility'' in the account of Cuba which Peat reproduces \cite[p.~142]{energy} accompanies a change in what people are actually free to undertake. To locate a change within the learner, we must compare what can be done when the cost, the instruments, the time allowed and the outside opportunities have been made the same. We next give such a comparison for a finite world in which the entire cost of inquiry can be counted.
+
+\section{The value of an unfinished inquiry}
+\label{records}
+
+In a fresh world $X$ drawn uniformly from $\F^n$ independently of the learner's past, the answer to a question $v\in\F^n$ is the single bit $v\cdot X$. The observer may use past experience, private randomisation and the answers so far to choose the next question or to stop, subject to a finite budget. The board, for example, has $n=4$ and a budget of two observations. We record each question with its answer, in order, and assume that no other information about $X$ reaches the observer.
+
+Write $V$ for the span of the questions in a record. For any space $W$ of questions, $WX$ denotes the answers in a publicly specified basis of $W$. An examination pays one for all of $WX$ correct and zero otherwise. Repetitions and dependent questions are immaterial, since a correct statement in one basis determines the answers in every other basis. A \emph{menu} offers a choice of spaces $W$, with reward $t_W\in[0,1]$ for a complete answer to the one selected. The observer must put a name to the question as well as supply the answer.
+
+\begin{lemma}[Value of a record]\label{leaf}
+Conditional on any record of positive probability, the chance of a correct answer to $W$, under the best use of the record, is
+\begin{equation}
+ c(V,W)=2^{\dim(V\cap W)-\dim W}.\label{c}
+\end{equation}
+The best expected payment on the menu, conditional on this record, is $\max_W t_W c(V,W)$.
+\end{lemma}
+\begin{proof}
+Fix the complete transcript, including the decision to stop. For any two worlds satisfying its equations, the same set of private seeds and initial histories produces that transcript: at each step the policy has received the same replies. Thus its likelihood is constant on the affine solution space and zero elsewhere. This remains true on conditioning on the observer's private information whenever the transcript is possible. The posterior is uniform on a translate of $V^\perp$. Its image under $W$ is uniform on a translate of $W(V^\perp)$, of dimension $\dim W-\dim(V\cap W)$ by rank and nullity. Every admissible completion is equally good; randomising over targets cannot improve on the most remunerative one.
+\end{proof}
+
+If the payments are all one, a question to which one must commit in advance has value $\max_W\E c(V,W)$, whereas the right to defer commitment is worth $\E\max_W c(V,W)$. Both expressions refer to the same law of observation. Consider two targets, each of which can be answered with certainty on half the records. Whether it is prudent to undertake to answer one of them depends rather heavily on whether the two halves coincide.
+
+This calculation allows us to score an investigation even if the investigator never hands in an answer. Write $B$ for the mean of the conditional maxima and $A$ for the mean reward actually earned. The shortfall $L=B-A$ is nonnegative in the population, and between two populations or dates
+\[
+ \Delta A=\Delta B-\Delta L.
+\]
+Inattention to a reading, a poor choice of target and a faulty calculation can all increase $L$. An improvement in $A$ could arise entirely from a reduction in these losses. Conversely, a reproducible excess of $A$ over $B$ would give us reason to look for information we failed to record.
+
+\subsection{How an exhaustive examination loses information}
+
+\begin{proposition}[Collapse of fixed tests]\label{collapse}
+Set $p(v)=\Pr\{v\in V\}$. For each prescribed list of linear questions with joint exact scoring,
+\begin{equation}
+ \E c(V,W)=\frac{1}{|W|}\sum_{v\in W}p(v).\label{flat}
+\end{equation}
+Two policies have the same optimal mean on every such examination if and only if their functions $p$ agree.
+\end{proposition}
+\begin{proof}
+The numerator of $c(V,W)=|V\cap W|/|W|$ counts the members of $W$ which occur in $V$. Taking expectations proves the formula. Conversely the score on the span of a single nonzero $v$ is $(1+p(v))/2$, and $p(0)=1$ for every policy.
+\end{proof}
+
+An examiner hoping to recover the joint occurrences by marking a whole script right or wrong has, in effect, taken another average of the one-question scores. On the board the three vectors along a line, together with zero, constitute a plane. Each of the nine distinct displayed vectors occurs in the sampled plane with probability $1/3$ under either policy; the other six nonzero vectors never occur. In dimensions $0,1,2,3,4$ there are respectively $1,15,35,15,1$ such spaces (counted in Section~\ref{cost}), and~\eqref{flat} gives equality for all 67 means. The distribution around a mean can still be quite revealing, as the two forecasts of the top row illustrate.
+
+\section{Comparing the means of inquiry}
+\label{menus}
+
+Blackwell's comparison begins with a set of risks \cite{blackwell}. One can ask whether every risk vector attainable with a particular experiment is available with another, before settling what weight to give to any one state of nature. In the finite case the practical consequence is striking: one random transformation of the better record will do for all the uses to which the poorer record might be put \cite{equivalent,raginsky}. Le Cam asks how closely we can approach this undertaking when exact substitution fails \cite{lecam,transition}. The direction of the substitution is essential in biology. To recover an earlier competence it suffices to be able to carry out the old work with the new organisation. To establish an increase we must also find work for which the old organisation will no longer do.
+
+For the moment let the instrument draw $V$ from a law $P$ independently of the world $x$ and report $(V,Vx)$. Denote this experiment by $E_P$, allowing the dimension of $V$ to vary from one draw to the next. In units of probability, put
+\begin{equation}
+ \delta(P,Q)=\min_K\max_x\TV(KE_P(x),E_Q(x)),\label{def}
+\end{equation}
+where $K$ is any stochastic transformation of the report and $\TV$ is the largest absolute difference in event probabilities, half the $\ell^1$ distance. The instrument on hand is $P$; the one we wish to imitate is $Q$. Since the expectation of a reward in $[0,1]$ changes by at most this distance, using the imitation in place of $Q$ bounds the advantage of $Q$ over $P$ by $\delta(P,Q)$ under any prior and for any decision problem with such rewards.
+
+Ordinarily one would have to allow a very wide variety of decisions to make this bound sharp. Here it suffices to let the investigator choose a list of equations of the very sort the missing instrument would have supplied.
+
+\begin{theorem}[An attaining examination]\label{menu}
+Let $\mathcal W=\supp Q$ and, for $t\in[0,1]^{\mathcal W}$, set
+\[
+ B_P(t)=\E_{V\sim P}\max_{W\in\mathcal W}t_Wc(V,W).
+\]
+Then the uniform prior suffices, and
+\begin{align}
+ \delta(P,Q)&=\max_t\Big\{\sum_W Q(W)t_W-B_P(t)\Big\}\label{dual}\\
+             &=\max_t\{B_Q(t)-B_P(t)\}.\label{gap}
+\end{align}
+\end{theorem}
+\begin{proof}
+Consider first an imitation which, on seeing $V$, names $W$ with probability $a(W\mid V)$ and completes the missing answers uniformly among those consistent with the record. For every $x$ the mass it places at the correct report $(W,Wx)$ is
+\[
+ s_W=\sum_V P(V)a(W\mid V)c(V,W).
+\]
+Only correct reports carry mass under $E_Q(x)$. Consequently the distance is the sum of the shortfalls there,
+\[
+ \sum_W[Q(W)-s_W]_+=\max_{0\le t\le1}\sum_W t_W[Q(W)-s_W].
+\]
+Minimise over $a$ and interchange minimum and maximum by finite minimax: both domains are compact convex polytopes and the expression is bilinear up to an affine term. For each $V$ the minimising rule puts all its weight on a maximiser of $t_Wc(V,W)$. This gives the first maximum in~\eqref{gap} as an upper bound on the error of unrestricted simulation.
+
+On the corresponding menu the holder of a genuine $Q$ report can always name its own space and answer exactly. Hence $B_Q(t)\ge\sum_W Q(W)t_W$. The second maximum is at least the first and, by the substitution argument preceding the theorem, at most $\delta(P,Q)$. All three quantities coincide.
+\end{proof}
+
+In particular, exact simulation is possible precisely when there is a coupling $V\sim P$, $W\sim Q$ with $W\subseteq V$ almost surely. Indeed, a vanishing sum of shortfalls forces $\sum_W s_W=1$, so every used pair has $c(V,W)=1$ and the assigned marginal is $Q$. Conversely, the coupling puts all the requested answers at our disposal, since each is a linear combination of answers already known. At equal fixed rank the inclusion forces equality of the paired spaces. A change from one law of spans to another at that rank always sacrifices something if the earlier instrument is surrendered.
+
+\subsection{From an instrument to a repertoire}
+\label{repertoires}
+
+Suppose a learner can call upon several instruments at the same cost, selecting one before seeing the fresh world. Taking a finite collection of these instruments together with all their independent random mixtures gives a compact convex set $\mathcal A$ of laws of spans. Keeping a label for the instrument used adds no information about $x$ once $V$ is given: its conditional distribution given $V$ can be sampled by the recipient. Thus the convex combination really is an available experiment. The choice of instrument precedes the observation; the choice of the question to settle follows it.
+
+Let $\mathcal B$ be the later repertoire, and allow prices on all subspaces of $\F^n$, with zero prices for unwanted targets. Define
+\begin{align*}
+ C_{\mathcal A}(t)&=\max_{P\in\mathcal A}B_P(t),\\
+ \mathcal D(\mathcal A,\mathcal B)&=\max_{Q\in\mathcal B}\min_{P\in\mathcal A}\delta(P,Q).
+\end{align*}
+For a given commission the first expression values the best inquiry open to the learner. The second measures the difficulty of the most exacting request the new learner could make of the old: furnish an imitation of this particular experiment, specified in advance.
+
+Wang \cite[Theorem~4]{wangsets} gives the general comparison for sets of information sources, retaining the identity of a source in a random mixture. The unrestricted comparison lets the examiner vary both the prior and the decision problem. Here the examiner must work with the uniform prior and can vary only the prices of exact completions. That this small class still attains the full error is the point of the following result. The very possibility of rewarding a choice among overlapping truths has an instructive precedent in Alvim and colleagues \cite[Example~1]{alvim}: learning a randomly indexed component can be excellent preparation for reporting \emph{some} component and poor preparation for reporting any one specified in advance.
+
+\begin{theorem}[Directed choice-capacity]\label{catalogue}
+For nonempty compact convex repertoires,
+\begin{equation}
+ \mathcal D(\mathcal A,\mathcal B)=\max_t\{C_{\mathcal B}(t)-C_{\mathcal A}(t)\}.
+ \label{directed}
+\end{equation}
+Thus $\mathcal D(\mathcal B,\mathcal A)=0$ expresses preservation of all the earlier experiments up to simulation. With preservation, $\mathcal D(\mathcal A,\mathcal B)>0$ is equivalent to a strict gain on some menu with no loss on any menu.
+\end{theorem}
+\begin{proof}
+Fix $Q$. Enlarging its price list to all subspaces leaves the first maximum in~\eqref{gap} unchanged: an extra price can only increase the subtracted term. The function $Q\cdot t-B_P(t)$ is affine in $P$ and continuous and concave in $t$. Convex minimax therefore gives
+\[
+ \min_{P\in\mathcal A}\delta(P,Q)
+   =\max_t\{Q\cdot t-C_{\mathcal A}(t)\}.
+\]
+For a direct reduction to linear minimax, replace $\max_W t_Wc(V,W)$ by an auxiliary variable in $[0,1]$ constrained to dominate every term for that $V$. The maximiser may always take the least feasible value, leaving a compact polytope opposite $\mathcal A$. Maximising over $Q$ and using $Q\cdot t\le B_Q(t)$ gives at most the right side of~\eqref{directed}. In the other direction, for each $t$ choose a $Q$ attaining $C_{\mathcal B}(t)$. For every $P\in\mathcal A$,
+\[
+ C_{\mathcal B}(t)-C_{\mathcal A}(t)\le B_Q(t)-B_P(t)\le\delta(P,Q).
+\]
+Take the minimum over $P$ and then the maximum over $t$. Compactness ensures attainment throughout; in particular zero error entails an exact simulator for each experiment requested.
+\end{proof}
+
+The two directions distinguish recovery, replacement and enlargement. If both errors vanish we have return, in the sense of AUXESIS~I, for this class of challenges. If both are positive we have exchanged some powers for others. Under strict enlargement the entire old repertoire can be used as before; only the backward reconstruction of the new from the old fails. At common fixed rank this amounts to proper inclusion of the two sets of laws. The defect of a scalar average over the two directions is that it prices acquisition and amputation alike.
+
+\subsection{Finding a witness in observation logs}
+
+For a specified pair of policies estimate $P,Q$ by span frequencies on a discovery sample. The first maximum in~\eqref{gap} is the linear programme
+\begin{align*}
+ &\text{maximise }\sum_W Q(W)t_W-\sum_V P(V)b_V,\\
+ &0\le t_W\le1,\qquad b_V\ge c(V,W)t_W\quad(\text{all }V,W).
+\end{align*}
+Freeze the menu it selects. On independent records from each policy, including spans unseen during discovery, score the maximum priced ceiling on this same menu. Let $\widehat g$ be the difference of the two means, $Q$ less $P$. With $n_P,n_Q$ independent records and $0<\alpha<1$, a one-sided lower confidence bound on $\delta(P,Q)$ at level $1-\alpha$ is
+\[
+ \widehat g-\sqrt{\tfrac12(n_P^{-1}+n_Q^{-1})\log(1/\alpha)}.
+\]
+Conditional on discovery, each summand has range length $1/n_P$ or $1/n_Q$. The second derivative of its log moment generating function is a variance under exponential tilting, at most a quarter of the squared range length. Two integrations give the centred sum a log moment bound of $\lambda^2(n_P^{-1}+n_Q^{-1})/8$; optimising the exponential tail bound gives the displayed allowance. Where successive trials depend on the same learner, treating them as independent would understate the sampling uncertainty. Reusing the discovery records would let their sampling errors help set the prices at which they themselves were valued.
+
+In applying~\eqref{directed}, comparing a new policy only with the one its owner habitually used before instruction would credit the lesson with every earlier ability the subject happened to leave idle. The old subject must be allowed the best of its available policies on the proposed menu.
+
+\subsection{When the answers choose the questions}
+
+An adaptive observer might read $x_1$, then $x_2$ if $x_1=0$ and $x_3$ otherwise. A second observer who reverses the branching rule obtains exactly the same law of spans on uniform inputs. The bit requested by the second rule is always known to the second observer and remains a fair guess for the first. In either direction a simulator can keep $x_1$ and guess the missing bit, so the raw deficiency is exactly $1/2$. Equation~\eqref{c} still scores every transcript correctly. The reduction to an input-independent lottery of instruments would have assigned a deficiency of zero.
+
+An experimenter who wants the latter comparison can impose it by design. Draw a fresh uniform mask $M$, run the entire policy on $Y=x+M$ and disclose $M$ only after observation ends. Since $Y$ is uniform for every $x$, the span law $P$ is independent of $x$, and subtraction recovers $(V,Vx)$ from the transcript and mask. Conversely, given this pair, sample a uniform-world transcript conditional on its span being $V$, then draw $M$ uniformly subject to $VM=VY-Vx$. The constant likelihood in Lemma~\ref{leaf} makes this exactly the conditional mask law. The masked experiment and $E_P$ simulate one another; for the two branching rules the masked deficiency really is zero. If responding to the content of early observations is the faculty under study, the loss of that half point is an excellent reason to retain the unmasked records.
+
+\section{Eight bits and the price of a choice}
+\label{cost}
+
+Suppose the examiner, dissatisfied with the averages in~\eqref{flat}, records how often two particular answers are known together, then three, and so on. How much discretion can still be concealed from an examiner who has carried this census through order $r$?
+
+Draw $V\sim P$, of dimension $k$, and choose an $r$-dimensional subspace of $V$ uniformly, $1\le r\le k$. Denote its law by $P_r$, the \emph{$r$-shadow} of $P$. For a specified $r$-space $U$,
+\[
+ P_r(U)=\frac{\Pr\{U\subseteq V\}}{N_{k,r}},\qquad
+ N_{k,r}=\prod_{i=0}^{r-1}\frac{2^k-2^i}{2^r-2^i}.
+\]
+The product counts ordered independent tuples in $V$ and divides by the number of bases for each space they span. Equality of shadows therefore gives equality of the probabilities of knowing any prescribed $r$ independent answers jointly.
+
+Subsampling gives the same result in every smaller dimension. In fact, for fixed $U$ of dimension at most $r$ we can recover the law of $V\cap U$. Starting at $U$ and descending through its subspaces $T$, subtract from $\Pr\{T\subseteq V\}$ the intersection masses already assigned to strict superspaces of $T$ inside $U$. Thus every distribution of conditional ceilings for these targets agrees. For input-independent instruments and uniform $X$, the entire posterior for $UX$ is uniform subject to the equations in $V\cap U$, whose values, conditional on the intersection, are uniform. The two instruments consequently give the same optimal value for \emph{every} decision about $UX$ alone, whatever the scoring rule.
+
+\begin{theorem}[Sharp shadow bound]\label{sharp}
+For rank-$k$ laws $P,Q$, put $\epsilon=\TV(P_r,Q_r)$. In either direction,
+\begin{equation}
+ \delta(P,Q)\le 1-2^{-k}\big[1+(2^r-1)(1-\epsilon)\big].\label{bound}
+\end{equation}
+For every $1\le r<k$ and $0\le\epsilon\le1$, equality in the displayed direction is possible in dimension $2k$. When $\epsilon=0$ the same pair attains equality both ways.
+\end{theorem}
+\begin{proof}
+Couple the shadows by matching their common mass $1-\epsilon$, then draw their parent spaces conditionally. Given the first parent, sample the second by this coupling and guess the remaining answers uniformly. When the shadows agree, the parents share at least $r$ dimensions and completion succeeds with probability at least $2^{r-k}$. Otherwise the probability is at least $2^{-k}$. Coupling the imitation with the true answer on the same second parent bounds the error by the probability of failure, giving~\eqref{bound} for every input.
+
+To attain the bound, identify the question space with $F\times F$, where $F$ is the field of $2^k$ elements, regarded as a binary vector space. For $a\in F^r$ form two binary linear maps
+\[
+ f_a(z)=\sum_{i=0}^{r-1}a_i z^{2^i},\qquad g_a(z)=f_a(z)+z^{2^r}.
+\]
+Let $P^0$ and $Q$ choose uniformly among the graphs of $f_a$ and $g_a$ respectively. On independent inputs $z_1,\ldots,z_r$, the values of $f_a$ determine $a$. Indeed a nonzero difference polynomial has degree at most $2^{r-1}$ and would have to vanish on the $2^r$ points in their span. Equal finite cardinalities give existence as well as uniqueness, and adding the last term merely translates the prescribed values. Every $r$-space whose projection on the first coordinate is injective therefore lies in precisely one graph of each family. All other $r$-spaces contain a nonzero vertical vector, which excludes them from every graph. The two shadows therefore agree.
+
+Across families $f_a-g_b$ has degree exactly $2^r$, so its kernel has dimension at most $r$. Each graph meets some graph of the other family in exactly $r$ dimensions, by interpolation on any $r$ independent inputs. Offer all the second family's graphs at unit reward. Their owner can name the graph actually drawn; the owner of a first-family graph, even with the most fortunate choice of question, must guess $k-r$ bits. The resulting scores, $1$ and $2^{r-k}$, are interchanged on offering the first family as the menu.
+
+Finally replace a fraction $\epsilon$ of $P^0$ by the vertical space $\{0\}\times F$. Its shadow is disjoint from $Q_r$ and it meets each offered graph only at zero. Its score is $2^{-k}$, which gives equality throughout~\eqref{bound}.
+\end{proof}
+
+At $k=8$, $r=2$ the world has sixteen independent bits. Each instrument reveals eight bits about it, since every rank-eight map has $2^8$ equally likely answers and the name of the map is independent of the world. Both instruments agree on the optimal mean exact score of \emph{every} fixed linear list, however long. They even agree on all decisions confined to any specified pair of parities. Yet on the menu of $256^2$ second-family graphs the second instrument scores $100\%$ and the first $1/64=1.5625\%$. Could a more ingenious examiner extract the same $63/64$ deficiency by offering only a handful of choices?
+
+\begin{proposition}[How many choices?]\label{size}
+Under equal $r$-shadows, $1\le r<k$, a menu of rank-$k$ targets witnessing the full gap $1-2^{r-k}$ requires at least $N_{k,r}$ options. For $r=1$ the minimum is $2^k-1$.
+\end{proposition}
+\begin{proof}
+Put $s=2^{r-k}$. On every coupled pair in the matched simulation, success has probability at least $s$ independently of the input. Apply the optimal target decision to the imitation, whether or not it is correct. On the event of correct imitation this earns the target reward, and on the complement it earns at least zero. Thus $B_P\ge sB_Q$. A gap of $1-s$ forces $B_Q=1$ and $B_P=s$. Each $Q$-space must itself be a unit-price option, since a different space of the same rank cannot be completed with certainty. Every $P$-space meets some $Q$-space in at least $r$ dimensions by shadow agreement; an intersection of larger dimension anywhere in the two supports would raise the mean above $s$. Now fix one $P$-space. Each of its $N_{k,r}$ subspaces of dimension $r$ must lie in some $Q$-space, and no one $Q$-space can contain two of them.
+
+For $r=1$ take the graphs of $z\mapsto az$ and $z\mapsto bz^2$ with $a,b$ uniform over the \emph{nonzero} elements of $F$. Each family covers every pair of nonzero coordinates exactly once and no other nonzero point. As the unique nonzero common input across families is $z=a/b$, the menu attains the maximum with exactly $2^k-1$ options. At $k=2$ the nine pairs are the nine cells of Fig.~\ref{board}, each incident with one line of each family.
+\end{proof}
+
+The design problem of equal incidences is familiar from subspace trades \cite{krotov}, and the interpolation in the proof uses the geometry of lifted maximum rank distance codes \cite[Lemma~4]{etzion}. The extremum here has an additional requirement: on the very menu which one family can answer perfectly, even the best choice available to a member of the other family must leave the prescribed number of independent guesses.
+
+\section{From repair to enlargement}
+\label{reserve}
+
+\subsection{A reserve and two possible fates for its work}
+
+A slowly exhausted reserve can outlive the investigator. If we intend to distinguish a permanent acquisition from the prolonged expenditure of a surplus, it is useful to consider a case in which we can follow the surplus all the way to zero.
+
+Give the learner permanent access to $P$ and suppose it can acquire a second routine which succeeds in calling $Q$ with probability $z$, otherwise calling $P$. Choosing how often to invoke the second routine gives the repertoire
+\[
+ \mathcal A_z=\{(1-h)P+hQ:0\le h\le z\}.
+\]
+Here $z$ describes the reliability of gaining access to a way of observing. Each invocation costs the same, and the lottery is independent of the fresh world. Write $g=\delta(P,Q)>0$. Since $B$ is linear in the instrument law for a given menu,
+\begin{align*}
+ C_{\mathcal A_z}(t)&= B_P(t)+z[B_Q(t)-B_P(t)]_+,\\
+ \mathcal D(\mathcal A_x,\mathcal A_z)&=(z-x)_+g .
+\end{align*}
+The second identity follows from Theorems~\ref{menu} and~\ref{catalogue}, using the zero menu when $z<x$. In particular the earlier routine survives every increase in $z$. With the graph pair of Section~\ref{cost}, all fixed linear means are constant over the entire course of this development. Even an examiner allowed to optimise the instrument separately for each such examination would find a perfectly flat learning curve.
+
+To ask what it costs to produce $z$, return to the reserve law of AUXESIS~I and II \cite{one,two}. A short episode ends at time zero leaving available reserve $R_0>0$ and rate defect $d_0=|\theta_0|>0$. With subsequent supply set to zero, the equations, renaming the repair coefficient $b$, are
+\begin{equation}
+ \dot d=-bRd,\qquad \dot R=-\lambda R-\eta Rd^2.\label{stock}
+\end{equation}
+For $b,\lambda,\eta>0$, leakage alone ensures that $R_t\le R_0e^{-\lambda t}$. The integral of usable reserve, $I_t=\int_0^t R_s\,ds$, determines how far repair proceeds: $d_t=d_0e^{-bI_t}$.
+
+Suppose that in the course of repair a second observation routine can become available. As a constitutive law for a single subsequent use, take the hazard of establishing it while unavailable to be $\gamma R$ and the hazard of losing it while available to be $\mu$, with $\gamma>0$, $\mu\ge0$. For an initially unavailable routine, its probability of availability obeys
+\begin{equation}
+ \dot z=\gamma R(1-z)-\mu z,\qquad z_0=0.\label{write}
+\end{equation}
+The model treats this acquisition as a joint product of the expenditure in~\eqref{stock}; an independently costly process would require a further debit to $R$. Since neither $\gamma$ nor $\mu$ enters the reserve equation, the two histories below can be identical in every measurement of reserve and repair.
+
+\begin{proposition}[Residual capacity after a pulse]\label{pulse}
+Let $I$ be the unique positive solution of
+\begin{equation}
+ R_0=\lambda I+\frac{\eta d_0^2}{2b}(1-e^{-2bI}).\label{balance}
+\end{equation}
+Under~\eqref{stock}--\eqref{write}, the gain $\mathcal D(\mathcal A_0,\mathcal A_{z_t})$ tends to $g(1-e^{-\gamma I})$ if $\mu=0$, and to zero for every $\mu>0$. In the persistent case, to attain a gain $0<G<g$ in finite time requires and suffices that $R_0$ strictly exceed the right side of~\eqref{balance} at
+\[
+ I_G=\gamma^{-1}\log\frac{g}{g-G}.
+\]
+\end{proposition}
+\begin{proof}
+Integrate~\eqref{stock}, using $Rd^2=-(d^2)'/(2b)$, to obtain the right side of~\eqref{balance} with $I_t$ in place of $I$ and $R_0-R_t$ on the left. Since the right side increases strictly from zero without bound and $R_t\to0$, the equation determines $I=I_\infty$ uniquely. For a stable acquisition ($\mu=0$), integration of the availability equation gives $z_t=1-e^{-\gamma I_t}=1-(d_t/d_0)^{\gamma/b}$. Since $R_t$ stays positive at every finite time, $I_t<I$ and equality of the initial stock with the threshold gives only asymptotic attainment. For $\mu>0$, comparison gives
+\[
+ 0\le z_t\le\gamma\int_0^t e^{-\mu(t-s)}R_s\,ds.
+\]
+The early half of this integral is bounded by $Ie^{-\mu t/2}$ and the late half by $\int_{t/2}^\infty R_s\,ds$, both tending to zero. Multiplication by $g$ proves the claims.
+\end{proof}
+
+A permanent acquisition in this model costs a finite initial stock. Its permanence comes from the stability of the acquired organisation when the excess reserve is gone. So long as that stability is in doubt, a large effect four weeks later can be evidence for either law. Indeed, if $z^0,z^\mu$ start together, their difference solves $\dot e=-\gamma Re+\mu z^\mu$, whence $0\le e(t)\le\mu t$. On any finite observation interval the permanently altered learner can be imitated to arbitrary accuracy by one destined to lose the entire gain. This is the particular difficulty which a claim of metabolic hysteresis must confront.
+
+\subsection{The value of deciding when to look}
+\label{when}
+
+An organism which can decide \emph{when} to use a familiar sense organ may thereby have acquired a new instrument. In the pulse example of AUXESIS~V \cite{five}, a visible event stream has intensity $a+cH_s$ during the intervals $[j,j+1/j)$, $j=1,2,\ldots$, and $a$ elsewhere, with $0<c<a$ and $H$ a hidden symmetrically flipping sign. The rival law has intensity $a$ throughout. Both permit a noisy reading of the hidden sign at a fixed delay after a request, with probability of correct reporting greater than $1/2$. Impose the same hard cap $B(t)=\lfloor\sqrt t\rfloor$ on cumulative requests under every possible history.
+
+For predetermined readings the criterion of Paper~V fails, since $\sum_{j\ge1}\min\{B(j),j\}/j^2$ converges. For readings requested upon visible events, $B(t)\to\infty$ suffices for singularity of the two infinite record laws. A visible event occurring during a pulse preferentially samples the sign which raises its rate. A clock reading made at the same cost misses this selection. The distinction survives deletion of any finite initial segment, and admits a quantitative interpretation in the units used here.
+
+\begin{corollary}[A half unit of enlargement]\label{schedule}
+Restart the two-law comparison at time $s$, discarding the past. Let the old repertoire consist of predetermined designs and the new one retain them and add the successful event-triggered design. Using the supremum and infimum form of~\eqref{def} for general records, the directed error from old to new tends to $1/2$ as $s\to\infty$. The reverse error is zero.
+\end{corollary}
+\begin{proof}
+Paper~V gives a uniform upper bound $e_s\to0$ on the total variation between the two late record laws for any old design. This also bounds random mixtures by conditioning on the seed. The new design separates the two laws by an event of probabilities zero and one. A simulator with worst error $h$ would make their difference at most $e_s+2h$, by contraction and the triangle inequality. Thus $h\ge(1-e_s)/2$. Conversely, ignoring the data and sampling the equal mixture of the two target laws gives error at most $1/2$ for any binary experiment. Retaining the earlier designs gives the reverse assertion.
+\end{proof}
+
+The time allowed for a decision enters here as essentially as the cost of an observation. The corollary uses the whole infinite record, whereas under a deadline Paper~V also exhibits a regime in which too few events arrive and an event-only rule loses to scheduled observation. Learning a trigger and surrendering the clock is exactly the sort of exchange of competencies which a one-directional test would mistake for growth.
+
+\section{Learning which experiment to perform}
+\label{lesson}
+
+\subsection{A lesson with no information about the answer}
+
+In the insurance example of AUXESIS~III \cite{three}, an audit tells the investigator how faithfully losses are reported. Either audit result, taken alone, leaves the optimal reserve at seven units. After one report in a fresh block of a thousand transactions the two results call for reserves of six and eight. The ambiguity is quite literal: a loss probability of $0.001$ with complete reporting and one of $0.004$ with a quarter of losses reported give the very same count law, however long the book. The audit teaches the investigator how to read an observation which has yet to be made.
+
+In the following lesson the complementarity occurs twice. The lesson tells the observer how to read a light which will tell the observer where to look. Even taken together, lesson and light leave the probability of each entry on the board exactly as it was.
+
+On each trial let an independent fair bit $D$ specify the eventual commission: complete any row ($D=0$) or any column ($D=1$). The examiner discloses $D$ only after both observations, although a context $u$ and a light $S$ are visible from the start. With $\theta$ now denoting a stable binary key, the valid convention is
+\begin{equation}
+ S=D+u\cdot\theta\pmod 2.\label{key}
+\end{equation}
+On a control trial the examiner may substitute an unrelated fair bit or the complement of the valid light. All three signals have the same marginal law, and the subject comes to the first trial blind to the substitution. On a fresh board drawn independently of these variables, the learner selects one cell and then a second in the same row or column, thereby fixing a direction $J$.
+
+If the learner has chosen the direction eventually required, one entire eligible line is known. Otherwise all three eligible lines lack one independent bit. The ceiling on this trial, even if the selection depended on the first reading, is therefore
+\begin{equation}
+ b=\tfrac12+\tfrac12\mathbf 1\{J=D\}.\label{ceiling}
+\end{equation}
+Without observations it would be $1/4$, even on being told $D$. With an unrelated light, any selection rule ignorant of $D$ gives mean $3/4$, including an incorrigible preference for rows. Write $q$ for the probability of correct orientation on a valid first trial. The valid light adds $(2q-1)/4$ to the mean. Under reversal the same observable inputs have the same law and the hidden goal is complemented, so the increment changes sign exactly.
+
+How much of this learning could one recover from a complete film of the board alone? With uniform sampling within each direction, a perfect reader and one who has the convention exactly backwards produce the same distribution of ordered locations and answers for every board: half row records, half column records. Reuniting each record with its commission suffices to separate the two populations, whose respective ceilings are $1$ and $1/2$.
+
+\subsection{An exact price for the newly learnt rule}
+\label{quarter}
+
+To price the ability to make use of the light, include the commission in the state of nature $(D,x)$. Each instrument reports the eventual $D$, the line sampled and its two readings with the ordered positions. The instrument uses its calibration internally and draws a uniform line and ordered pair within the chosen direction. The old instruments can choose either direction or any lottery between them independently of $D,x$. They include a fair lottery. Add one routine which applies the valid decoding with probability $z$ and otherwise uses the fair lottery. Write $\mathcal R_0$ for the old repertoire and $\mathcal R_z$ for its convex extension, retaining the notation $\mathcal D(\cdot,\cdot)$ for the error of simulating one repertoire from another.
+
+\begin{proposition}[Price of calibration]\label{price}
+With the timing and reports just specified,
+\[
+ \mathcal D(\mathcal R_0,\mathcal R_z)=z/4,\qquad \mathcal D(\mathcal R_z,\mathcal R_0)=0.
+\]
+\end{proposition}
+\begin{proof}
+Under the uniform prior on commissions and boards every old instrument has value $3/4$ on the required choice of line, whereas the added routine has value $3/4+z/4$. For a decision problem defined on reports one may require the respondent to name the commission too, paying zero for the wrong commission. This proves the lower bound by substitution.
+
+With the old instrument which chooses directions fairly, wait for disclosure of $D$ and keep each correctly directed record. Of the other half, retain a fraction $1-z$ and convert the rest to the required direction. When converting, draw a uniform transverse line and ordered pair. The old observations determine the common entry of the two lines by parity; one fair guess completes the new line, including when the common entry is outside the reported pair. For each $(D,x)$ this construction has the desired distribution of locations and is wrong with probability $z/4$. The same bound extends to mixtures with old instruments by mixing their simulations. In the reverse direction every old instrument remains available.
+\end{proof}
+
+In this experiment a change in the means of acquiring knowledge can precede even the choice of the rule to be learnt. Let the examiner draw the calibration key \emph{after} the episode which is supposed to make the learner more receptive. Suppose the probability of acquiring its decoder from a standard lesson is $z_t$ of~\eqref{write}, with fair fallback on failure and the old routines preserved. Then the expected ceiling on the first valid commission is $3/4+z_t/4$, and the directed gain for this single fresh investigation is exactly $z_t/4$. If the same key is retained through a hundred trials, the hundred acts of observation still embody a single acquisition of the decoder.
+
+\subsection{A learner whose memory can be edited}
+
+With three binary features there are eight candidate keys. Present a labelled light and commission once for each of the three single-feature contexts. Each example eliminates the rules inconsistent with its label; the three together leave a unique key. Remove access to the transcript. Without feedback, test on the three two-feature combinations and the triple, equally weighted. Every board in this examination is generated after instruction. Table~\ref{learned} gives the averages over all keys, training lights, held-out contexts, goals and fair tie breaks.
+
+\begin{table}[ht]
+\centering\small
+\caption{Mean ceiling after altering the selector while preserving a separately stored old answer. The sham manipulation changes an unused bit.}
+\label{learned}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+Memory or policy & Valid & Unrelated & Reversed\\
+\midrule
+Intact, sham or restored & $1$ & $3/4$ & $1/2$\\
+Rule removed & $3/4$ & $3/4$ & $3/4$\\
+One coefficient lost & $13/16$ & $3/4$ & $11/16$\\
+Always a row & $3/4$ & $3/4$ & $3/4$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+To lose one coefficient is to retain both possible values and let the surviving rules vote, breaking ties fairly. Of the four held-out contexts only one omits that coefficient, and on the other three the surviving rules disagree. The valid mean is consequently $(1+3\cdot3/4)/4=13/16$, and reversal changes the first term in the numerator to $1/2$. Erasing the whole rule leaves a tie in every test context; restoring it restores the original selection. Leaving the training record on the desk during erasure would allow the learner to reconstruct the missing rule.
+
+We have supplied the space of hypotheses, the elimination procedure and the ability to complete a line. A table of the three labels with a suitable composition rule would do as well. The interesting fact about this elementary learner is that one can intervene separately on its store of old answers and on its means of procuring new ones. To do the corresponding experiment on a human subject we shall have to make the missing information available from outside.
+
+\section{What to ask of a machine}
+\label{ai}
+
+Consider an examiner who has exhausted the supply of linear questions and is deciding how to spend the next increment of computing power. Let a training objective be any function of the vector of optimal mean exact scores on prescribed linear lists, with the acquisition budget fixed. By Proposition~\ref{collapse} this objective is constant on every collection of instruments with the same inclusion probabilities. However greatly one enlarges the training set within that class, the population objective assigns precisely the same value to every stage of the development described in Section~\ref{reserve}. The indifference persists with an infallible optimiser.
+
+An examiner with more imagination can break the tie on the small board immediately. Ask whether the top row consists entirely of zeros. The row observer knows this one time in three and otherwise says no, scoring $5/6$. The column observer sees a single entry of that row; even a zero merely brings the odds to equality, leaving the score at $3/4$. We must therefore let the examiner range over \emph{all} functions of the world before drawing a conclusion about answer keys.
+
+\subsection{The price of unanimity}
+
+Write $A_E(f)$ for the best probability of reporting $f(X)$ on evidence $E$, and $m$ for the largest prior probability of a label. Let $\rho_E$ be the norm of conditional expectation given $E$ on centred square-integrable functions of $X$. The following relative bound is useful because a question about an exceptionally rare event leaves almost no room for improvement.
+
+\begin{lemma}\label{relative}
+For every finite label,
+\[
+ A_E(f)-m\le \rho_E(1-m).
+\]
+\end{lemma}
+\begin{proof}
+Let $a,b$ be the laws of the label and the optimal guess, and put $d=a\cdot b$. Subtract their respective means from the two vectors of label indicators. Their expected inner product is $A_E(f)-d$. Condition the first vector on the report and apply Cauchy--Schwarz to obtain
+\begin{align*}
+ A_E(f)-d
+ &\le\rho_E\sqrt{(1-\|a\|^2)(1-\|b\|^2)}\\
+ &\le\rho_E(1-d).
+\end{align*}
+The last inequality follows by taking the arithmetic mean and using $\|a-b\|^2\ge0$. Now $d\le m$.
+\end{proof}
+
+\begin{theorem}[Answer keys and discovery]\label{discovery}
+Take the unmodified graph instruments $P^0,Q$ of Theorem~\ref{sharp}, $1\le r<k$. At equal information the difference in optimal score on any prescribed finite label is at most $2^{-k/2}$, and half that for a bit. Replace $P^0$ by complete revelation on an independent fraction $h>2^{-k/2}$ of trials, reporting the branch. This investigator strictly wins on every nonconstant deterministic label. On the menu of $Q$ the rival's advantage is exactly
+\[
+ (1-h)(1-2^{r-k}).
+\]
+For fixed $r$ this can tend to one while the additional information tends to zero.
+\end{theorem}
+\begin{proof}
+Expand a centred function in the orthonormal characters of the uniform world. Given the observed space $V$, averaging on a fibre keeps exactly the frequencies in $V$. Thus the squared norm of the conditional expectation is the sum of squared coefficients weighted by inclusion probabilities. A nonzero vertical frequency never occurs; every frequency with nonzero first coordinate occurs with probability $2^{-k}$ since the first coefficient is uniform. Both norms $\rho_E$ are $2^{-k/2}$. Both accuracies lie between $m$ and the upper bound in Lemma~\ref{relative}, and $m\ge1/2$ for a bit.
+
+The favoured investigator can always guess the prior mode on ordinary trials and so earns at least $m+h(1-m)$. The inequality is decisive whenever $m<1$. On the menu its score is $h+(1-h)2^{r-k}$ by interpolation in Section~\ref{cost}. The ordinary report leaves $k$ unknown bits, so the extra information is $kh$ bits. Take $h=2^{1-k/2}$ for $k>2$ and let $k$ increase.
+\end{proof}
+
+At rank eight, half revelation gives twelve bits against eight and a menu score of $65/128$ against certainty. One extra bit on average already suffices: at $h=1/8$ the score falls to $71/512$ while the strict ordering on every answer key survives. Only the number of acceptable answers per world distinguishes the two kinds of examination; both can be graded exactly.
+
+There is a second way of taking the limit, of some interest when the cost of a measurement is fixed. Keep $k,r$ fixed and restrict the input of the graph maps to a $k$-dimensional binary subspace of the field of order $2^\ell$, $\ell\ge k$, drawing the coefficients in this larger field. Interpolation still fixes all $r$ coefficients and the same root bound applies. The report still contains $k$ bits, but the probability of including a nonvertical frequency is now $2^{-\ell}$. The supremum over single-answer gaps therefore has infimum zero at the \emph{same} menu gap $1-2^{r-k}$. What grew was the world, and with it the description of the instrument.
+
+\subsection{Three bytes for a discovery}
+
+At $k=8,r=2$ identify the uniform world with $(x,y)\in F^2$ under the absolute trace pairing. On the second menu a candidate submits two bytes $a,b$ naming $W(z)=az+bz^2+z^4$, followed by one byte $v$. The examiner accepts precisely when
+\[
+ v=x+ay+(by)^{128}+y^{64}.
+\]
+Indeed $\operatorname{Tr}(zv)=\operatorname{Tr}(zx+W(z)y)$ for every $z$ by invariance of trace under squaring. Nondegeneracy gives the converse. Thus the effort of marking one answer is independent of any search through the $65\,536$ alternatives. A correct guess is payable. If a proof from the observations is required, the candidate must additionally exhibit a matrix taking the observed rows and their readings to the target rows and readings. A row outside the observed span admits a change of world which preserves every observation and flips its answer.
+
+A language model's answer can have negligible conditional entropy because whoever composed the prompt has already found the decisive observation. Give both systems that observation and the same decoder, and the measured difference vanishes. The control isolates the ability to use evidence; the next experiment must leave each system to find its own.
+
+\subsection{Who obtained the evidence?}
+
+Schwartz and Martin \cite{schwartz} detected a difference in instruction by allowing students to learn during the transfer test. In active sensing the planner and the observer can similarly be separated \cite{yang}. AFABench \cite{afa} gives different acquisition policies a common external predictor. A difficulty with this excellent precaution is that the common reader may recognise one investigator's idiom much more readily than another's. ExplorationBench \cite{explore} compares autonomous inquiry with, among other conditions, replay of an agent's own selected exploration. AdaExploreBench \cite{ada} asks what happens when informative evidence is supplied. Here we can put a value on every record before asking anybody to read it.
+
+For unit payments put $b=\max_W c(V,W)$ and $s=c(V,W_{\rm chosen})$. Let $d$ be the posterior probability that the actual submission is correct. Stacking its equations under the observations either produces an inconsistency, giving $d=0$, or leaves the fraction $s$ of compatible worlds, giving $d=s$. With all information available to the solver included in the conditioning, the expected reward is
+\[
+ \E b-\E(b-s)-\E(s-d).
+\]
+These terms price the record, the loss in choosing a target and the loss in completing it. A lucky guess affects the realised payment without improving the last term.
+
+Give the same opportunities to every investigator and deliver each resulting record, in a common notation, to a fresh copy of every reader. The diagonal of this matrix requires a separate experiment. The investigator who made the observation may have kept a train of reasoning which the same investigator, called back tomorrow and handed the record, has to reconstruct. Compare the original answer with that diagonal before attributing a difference between columns to superior use of the evidence. The independent unit for uncertainty is the world with its entire collection of readings and replies.
+
+\subsection{Retaining a route}
+
+A machine permits an experiment which would be difficult with a growing animal: we can preserve a working copy of its former self. For a proposed revision from $\mathcal A$ to $\mathcal B$ write $G=\mathcal D(\mathcal A,\mathcal B)$ and $L=\mathcal D(\mathcal B,\mathcal A)$. Include the incumbent among the candidates and accept only a positive value of
+\[
+ J_{\rm grow}=\begin{cases}G&L=0,\\-L&L>0.\end{cases}
+\]
+By Theorem~\ref{catalogue} this accepts exactly strict enlargement. The old modes remain callable at the old price. Simulators compose, so a succession of such changes preserves the means of performing even the earliest work.
+
+Why insist on a constraint? Let a mode report the second of two independent fair bits with probability $z$ and otherwise the first, identifying which it read. If the available probabilities form an interval $I$, the error of simulating mode $z$ is half its distance from $I$. Couple the choices as often as possible and guess the missing bit on a mismatch. The gain on being asked for the less accessible bit gives the matching lower bound. Starting from $z=0$, a revision offering $[\eta,1]$ gains $1/2$ and loses $\eta/2$. Every finite positive penalty $\lambda$ in $G-\lambda L$ will welcome some such sacrifice.
+
+We searched all 153 unordered pairs of modes, with repetition, on the grid $z=i/16$, $0\le i\le16$, allowing mixtures. Only the pair of pure routes attained $J_{\rm grow}=1/2$. The specialist who always read the second bit did equally well on the examination for that bit. On training cases where the bits happened to agree, copying the first also earned full marks. The distinction emerged on restoring the four possible worlds and asking which of the earlier commissions could still be undertaken. A finite replay matrix on its own cannot certify the preservation of every experiment in a large repertoire.
+
+\section{An experiment on the interval}
+\label{human}
+
+\subsection{Which physiological quantity should return?}
+
+The conjecture that T$_3$ is the hormone of childlike wonder makes an unusually demanding prediction if we take the word \emph{wonder} seriously. On returning to ordinary physiological conditions, a learner should be more inclined to pursue a discrepancy which bears on the matter in hand, and able to leave an irrelevant one alone. In Peat's account of Luria's work, failures of delayed response could disappear simply on removal of distractions \cite[p.~112]{mind}. Greater susceptibility to interruption could make a subject look lively and inquisitive while diminishing the chance of finishing an inquiry.
+
+Two quite different measures of the energetic demands of childhood suggest the scale of the comparison. Pontzer and colleagues put fat-free-mass-adjusted daily energy expenditure near the first birthday at about $50\%$ above adult values \cite{pontzer}. Pontzer described the pace to \emph{Science} as ``like a different species'' \cite{gibbons}. Kuzawa and colleagues estimated that childhood brain glucose demand peaks at roughly $65$--$66\%$ of whole-body resting metabolism expressed in glucose equivalents \cite{kuzawa}. The first comparison follows a whole organism across ages; the second asks how large a claim one developing organ makes on the resources of the whole. To reproduce the first figure in an adult would tell us very little about the second.
+
+If we use the return of circulating thyroid hormone to its former level as a clock for the end of the episode, we run up against the local control of hormone action by tissue deiodinases \cite{deio}. The enzymes can activate T$_4$ to T$_3$ or inactivate T$_4$ to reverse T$_3$ and T$_3$ to T$_2$.\footnote{Peat describes conversion of T$_3$ to reverse T$_3$ in \emph{Generative Energy}, p.~74. The two inactivation reactions are distinct \cite{deio}. His protein argument about CO$_2$ appears in a separate essay \cite{co2}; \emph{Mind and Tissue}, p.~106, mentions CO$_2$ alongside lactic acid in local vasodilation.} In the chick experiments a training-associated difference in brain T$_3$ had no corresponding serum difference \cite[Fig.~3]{chicks}. In fourteen healthy men Kathmann and colleagues reported modest immediate cognitive and mood effects of elevated circulating T$_3$ \cite{adult}. A test of performance in that interval and a test of readiness to learn after it would put quite different demands on the same preparation.
+
+Carbon dioxide presents a particularly interesting version of the problem of the residue. Peat asks how a product of respiration could alter the material conditions of respiration itself, drawing attention to reversible interactions of CO$_2$ with proteins \cite{co2}. Reversible carbamate formation on neutral amines is accessible to chemical measurement \cite{carb}. If a reversible change allowed a new organisation to form during a lesson, we might find the organisation intact long after every carbamate involved had dissociated. The natural time at which to look for the chemical interaction would then be a peculiarly bad time at which to decide whether the learning would last.
+
+Metabolic production of CO$_2$, its elimination by ventilation and its arterial partial pressure enter this argument in different places. In pooled observations on 41 adults, Caldwell and colleagues found lower cerebral oxygen use with higher arterial CO$_2$ pressure and evidence of incomplete glucose oxidation during hypercapnia \cite{caldwell}. An increase in pressure would make a precarious criterion for an increase in oxidative metabolism. Ho's distinction between the storage and mobilisation of energy \cite{ho} would lead us to compare rest with a standard demand. Ling's more specific, disputed account of the resting organisation of proteins, ions and water \cite{ling} would require measurements of those constituents. The choice of a behavioural end point leaves the material explanation open to competition.
+
+\subsection{Two orders of instruction}
+
+Roig and colleagues studied a practical instance of the timing problem in 48 young participants \cite{roig}. The groups did not differ significantly in their rate of acquiring a tracking skill. At 24 hours and seven days both exercise groups showed better retention than the group assigned to rest. This makes a brief exercise episode a reasonable experimental occasion on which to ask how far the benefit of retaining a lesson extends. There is a simple way to put the stronger developmental conjecture at risk: postpone writing the lesson until the episode is over.
+
+In an ethically reviewed adult study we would first teach the mechanics of completing a line to a common criterion, reserving new symbols for the calibration. A separate pilot must establish that the rule is learnable, that delayed control performance exceeds chance and that there is room for improvement. Randomise keys, images and the physical orientation of the apparatus independently of treatment. Nonverbal displays permit subjects to demonstrate the use of a relation they may find difficult to state algebraically.
+
+In the first experiment give everyone the same calibration lesson, record performance and only then randomise a single supervised exercise episode or a quiet period matched for duration and contact. This order equalises the opportunity to inspect the teaching examples before assignment. Allocate independent groups to their first transfer trial one day or four weeks later, with four weeks primary. On that trial randomise the light independently to valid, unrelated or reversed, concealing the convention. Use a withheld combination of features and a fresh board, give everyone the same two looks and the same time, lock both choices before disclosing the commission and score the selected record before the answer. Test recall of the old displays and the three original relations afterwards, retaining all randomised participants in the comparison.
+
+For the second experiment randomise the episode first. At a common prespecified delayed visit, assess physiological recovery, then generate a previously nonexistent key and teach its three relations. Give both arms the same interval between this lesson and the first transfer trial. A four-week interval from episode to lesson tests for a lasting change in readiness; a common one-day interval from lesson to transfer allows a first comparison of what the subjects made of the new instruction. Retain the assigned groups even if recovery is incomplete, since retrospective restriction to recovered subjects could undo the original randomisation. With this order no advantage in the retention of a key available during exercise can explain the result. The ability to learn from a subsequent lesson has itself become the delayed outcome.
+
+\subsection{An observation which can change its object}
+\label{delay}
+
+Peat remarks, in discussing Anokhin, that interrupting an orienting reaction would itself give the subject information about the outside world \cite[p.~64]{mind}. An innocuous inquiry into retention can have much the same effect. Showing the light once and then disclosing the commission gives a further labelled example even if the experimenter withholds all comment on the answer.
+
+To measure this interference, randomise a subsidiary comparison between observation at both $s$ and $t$, $s<t$, and a first observation at $t$. At each visit score the sign $Z=(-1)^{J+D}$ of correct orientation using the same withheld context, fresh independent boards and valid lights. In the paired group retain the identity of the subject, so that we can estimate
+\[
+ u=\E Z_s,\quad w=\E Z_t,\quad c=\E[Z_sZ_t].
+\]
+Let $v$ be the mean at $t$ in the untouched group. The randomised difference $w-v$ measures the effect of an earlier examination on late expression. A modest model shows why the pairing can yield information beyond this contrast.
+
+Let $H$ be the sign of the internal rule at $s$ relative to the correct one, with mean $m$. Ordinary evolution multiplies it by a sign $F$ of mean $d$; a symmetric two-state chain with flip rate $a$ as in Paper~I gives $d=e^{-2a(t-s)}$. Allow the early examination to contribute a multiplier $G$ of mean $j$, and the errors of expression at the two dates to contribute signs $E_s,E_t$ of means $\rho_s,\rho_t$. Take these five signs independent and give the two schedules the same initial and ordinary dynamics and the same late expression law. Then
+\[
+ Z_s=HE_s,\qquad Z_t=\begin{cases}
+ HFGE_t&\text{paired},\\
+ HFE_t&\text{untouched}.
+ \end{cases}
+\]
+The within-person product eliminates $H$ because $H^2=1$. The untouched mean supplies the missing comparison for $G$:
+\begin{align*}
+ u&=m\rho_s, & v&=md\rho_t,\\
+ w&=mdj\rho_t, & c&=dj\rho_s\rho_t.
+\end{align*}
+Where the denominators are nonzero these give
+\begin{equation}
+ m^2=uw/c,\qquad j=w/v.\label{paired}
+\end{equation}
+For instance $u=3/5$, $v=4/15$, $w=16/75$, $c=1/5$ yield $m^2=16/25$ and $j=4/5$ without calibrating either expression error. Separate histograms of the early and late signs would have lost $c$. Even with the pairs the decline in the rule cannot be separated from a change in its expression unless further information is available; equal reliabilities and $u\ne0$ would give $d=v/u$.
+
+Preferential correction of erroneous rules by the first examination, or persistent individual differences in attention, can invalidate the factorisation of these moments. Estimates outside the feasible ranges beyond sampling error count against the model. Near a zero denominator the informative result is the joint uncertainty of the moments themselves. The schedule contrast remains interpretable on the strength of its randomisation.
+
+\subsection{The decisive contrasts}
+
+Let $B_{a,z}$ be the mean first-trial ceiling~\eqref{ceiling} for assignment $a$ (exercise $1$, quiet $0$) and light condition $z$. The principal contrast in the first experiment compares the advantages of valid calibration at four weeks:
+\begin{align*}
+ T={}&(B_{1,\mathrm{valid}}-B_{1,\mathrm{unrelated}})\\
+     &-(B_{0,\mathrm{valid}}-B_{0,\mathrm{unrelated}}).
+\end{align*}
+With complete trials and a successful blind, $T=(q_1-q_0)/2$, so ten percentage points of improvement in orientation would give five points of ceiling. Replacing the valid light by the reversed one predicts $-T$. Estimate the same contrasts separately in the second experiment, with all cell means and the corresponding rewards actually earned. Determine the smallest worthwhile difference and recruitment target in advance using pilot completion rates. Compute uncertainty at the level of the randomised person. Bound the effect of missing choices by assigning each missing ceiling $1/2$ or $1$ according to the sign of its cell in each extremum, and report noncompletion by arm.
+
+In parallel groups supply the three calibration relations at transfer, or impose independently selected pairs balanced between useful and transverse observations. Supplying the relations removes the need to remember them; fixing the pair removes discretion over acquisition. Active control can itself alter encoding \cite{markant}, so the forced comparison deserves to be reported as an experiment in its own right. A gain confined to old displays is a retention effect. Better use of forced pairs with an unchanged $T$ locates a gain downstream of selection. A positive $T$ with the predicted reversal indicates greater use of the learnt relation in selecting evidence. If supplying the three relations abolishes the difference, better memory for them is a sufficient explanation. If subjects still select better records yet finish no more inquiries, the practical benefit remains unrealised.
+
+Rashevsky's distinction between a property of a part and its place in a network \cite{rashevsky} suggests exchanging the visible tokens while preserving their relations. The reversal does the complementary experiment. A further study in the spirit of Thom's structural stability \cite{thom} would vary the conditions of expression and determine over what range the selection rule survives. The position at which the investigator chooses to put a pass mark has no bearing on the existence of a bifurcation in the learner.
+
+\section{Discussion: the duration of a power}
+
+A finding of enlargement requires an account of what was preserved. For the proposed human experiment this means reporting both directions of the commission separately, testing old functions against a prespecified margin and asking whether the new ability improves completed work. A preference for rows bought at the expense of columns fails this test. The exact comparison of repertoires in Theorem~\ref{catalogue} is available when the admissible instruments are specified and their laws known. A finite behavioural battery can witness an advantage and set limits on particular losses; its silence about other losses has the same standing as the 67 ties on the board.
+
+The problem Tromp encountered in interpreting an exceptional meteorological year without adequate preceding physiological records \cite{tromp} applies on the scale of a single lesson. Obtain time-matched histories of sleep, meals, recent exertion and surroundings before assignment. Measure oxygen uptake, expired CO$_2$ output and ventilation at rest, during the episode and at follow-up, distinguishing them from end-tidal CO$_2$ and circulating thyroid measurements. Specify tolerances for recovery before observing the outcomes. The randomisation identifies the effect of the assigned episode, which also changes affect, expectation and arousal. A causal attribution to T$_3$, CO$_2$ or a particular tissue process requires independent leverage on that pathway. In the proposed studies the experimental contrast is between activity and rest, with no hormone or gas administration.
+
+The distinction between four days of priming and a permanent change is a mathematical one as well as an empirical one. Proposition~\ref{pulse} permits arbitrarily close agreement throughout a finite study between two histories with opposite eventual outcomes. A theory of biological permanence must say how the acquired organisation survives ordinary renewal and disturbance. In the model this burden is carried entirely by the persistence law~\eqref{write}; in the animal it calls for a further investigation, much as an ordinary-looking regenerate called for a second occasion to regenerate.
+
+Of the decisions we usually take before an experiment begins, one is worth postponing until the proposed cause of the change has passed. What, exactly, shall we teach? During the four days in the dark the red object was still outside the bird's experience. In the proposed experiment the calibration key can remain outside the investigator's knowledge as well. If the earlier episode makes a difference to the use of that key, we shall have learnt something about the means by which an organism prepares for a future whose particulars are unavailable to it.
+
+\begin{thebibliography}{99}\small\raggedright
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{mind} R. Peat. \emph{Mind and Tissue: Russian Research Perspectives on the Human Brain}. 1994 edition, pp.~31--32, 44, 54--57, 63--64, 106, 112.
+\bibitem{energy} R. Peat. \emph{Generative Energy: Restoring the Wholeness of Life}. 2nd ed., 1994, pp.~25, 36--38, 74, 142.
+\bibitem{chicks} S. Yamaguchi et al. \doi{10.1038/ncomms2088}{Thyroid hormone determines the start of the sensitive period of imprinting and primes later learning}. \emph{Nature Communications} (2012).
+\bibitem{durant} F. Durant et al. \doi{10.1016/j.bpj.2017.04.011}{Long-term, stochastic editing of regenerative anatomy via targeting endogenous bioelectric gradients}. \emph{Biophysical Journal} (2017).
+\bibitem{one} M. Shelley. \href{https://auxesis.feint.cc/papers/capacity/paper.pdf}{The Capacity to Return}. AUXESIS I, \S\S2, 5.
+\bibitem{pontzer} H. Pontzer et al. \doi{10.1126/science.abe5017}{Daily energy expenditure through the human life course}. \emph{Science} (2021).
+\bibitem{gibbons} A. Gibbons. \href{https://www.science.org/content/article/little-kids-burn-so-much-energy-they-re-different-species-study-finds}{Little kids burn so much energy, they're like a different species, study finds}. \emph{Science}, 12 August 2021.
+\bibitem{kuzawa} C. W. Kuzawa et al. \doi{10.1073/pnas.1323099111}{Metabolic costs and evolutionary implications of human brain development}. \emph{PNAS} (2014).
+\bibitem{deio} S. C. Russo, F. Salas-Lucia and A. C. Bianco. \doi{10.1210/endocr/bqab059}{Deiodinases and the metabolic code for thyroid hormone action}. \emph{Endocrinology} (2021).
+\bibitem{adult} N. Kathmann et al. \doi{10.1159/000119076}{Effects of elevated triiodothyronine on cognitive performance and mood in healthy subjects}. \emph{Neuropsychobiology} (1994).
+\bibitem{co2} R. Peat. \href{https://raypeat.com/articles/articles/genes-carbon-dioxide-adaptation.shtml}{Genes, carbon dioxide and adaptation}.
+\bibitem{carb} V. L. Linthwaite et al. \doi{10.1038/s41467-018-05475-z}{The identification of carbon dioxide mediated protein post-translational modifications}. \emph{Nature Communications} (2018).
+\bibitem{caldwell} H. G. Caldwell et al. \doi{10.1111/apha.14197}{Evidence for direct CO$_2$-mediated alterations in cerebral oxidative metabolism in humans}. \emph{Acta Physiologica} (2024).
+\bibitem{rashevsky} N. Rashevsky. \doi{10.1007/BF02477860}{Life, information theory, and topology}. \emph{Bulletin of Mathematical Biophysics} (1955).
+\bibitem{polanyi} M. Polanyi. \doi{10.1126/science.160.3834.1308}{Life's irreducible structure}. \emph{Science} (1968).
+\bibitem{thom} R. Thom. \doi{10.1201/9780429493027}{Structural Stability and Morphogenesis}. CRC Press.
+\bibitem{vernadsky} V. I. Vernadsky. \doi{10.1007/978-1-4612-1750-3_2}{The biosphere as a region of transformation of cosmic energy}. In \emph{The Biosphere}, pp.~47--51.
+\bibitem{tromp} S. W. Tromp. \doi{10.1007/BF01932662}{Physiological effects of the meteorologically abnormal year 1974 observed in healthy males in the Netherlands and southern Norway}. \emph{Experientia} (1976).
+\bibitem{ho} M.-W. Ho. \href{https://www.i-sis.org.uk/negentr.php}{What is (Schrödinger's) negentropy?} \emph{Modern Trends in BioThermoKinetics} 3 (1994).
+\bibitem{ling} G. N. Ling. \href{https://www.gilbertling.org/theories-and-publications.html}{The association--induction hypothesis}. Theories and publications.
+\bibitem{two} M. Shelley. \href{https://auxesis.feint.cc/papers/mathematics/paper.pdf}{Stationary Shielding, Exact Reduction, and Regeneration in Finite Markov Systems}. AUXESIS II, \S\S1, 5--7.
+\bibitem{five} M. Shelley. \href{https://auxesis.feint.cc/papers/observation/paper.pdf}{Equivalence and Singularity of Markov-Modulated Poisson Processes under Scheduled and Event-Triggered Observation}. AUXESIS V, \S\S1--4.
+\bibitem{anokhin} P. K. Anokhin. \href{https://www.evolocus.com/Textbooks/Anokhin1974.pdf}{\emph{Biology and Neurophysiology of the Conditioned Reflex and its Role in Adaptive Behavior}}. S. A. Corson, ed. Pergamon Press (1974), chs.~6, 18.
+\bibitem{shannon} C. E. Shannon. \href{https://moser-isi.ethz.ch/nctu/doc/shannon1948.pdf}{A mathematical theory of communication}. \emph{Bell System Technical Journal} 27 (1948), 379--423, 623--656.
+\bibitem{blackwell} D. Blackwell. \href{https://digicoll.lib.berkeley.edu/record/112749/files/math_s2_article-08.pdf}{Comparison of experiments}. \emph{Proceedings of the Second Berkeley Symposium on Mathematical Statistics and Probability} (1951), 93--102.
+\bibitem{equivalent} D. Blackwell. \doi{10.1214/aoms/1177729032}{Equivalent comparisons of experiments}. \emph{Annals of Mathematical Statistics} 24 (1953), 265--272.
+\bibitem{lecam} L. Le Cam. \doi{10.1214/aoms/1177700372}{Sufficiency and approximate sufficiency}. \emph{Annals of Mathematical Statistics} 35 (1964), 1419--1455.
+\bibitem{transition} L. Le Cam. \href{https://www.stat.berkeley.edu/~rice/LeCam/papers/92ms_an.pdf}{An infinite dimensional convolution theorem}. Berkeley manuscript, \S2.
+\bibitem{raginsky} M. Raginsky. \href{https://maxim.ece.illinois.edu/pubs/raginsky_ISIT11.pdf}{Shannon meets Blackwell and Le Cam: channels, codes, and statistical experiments}. IEEE ISIT (2011), \S III.
+\bibitem{krotov} D. S. Krotov. \href{https://arxiv.org/abs/1512.02592}{The minimum volume of subspace trades}. arXiv:1512.02592.
+\bibitem{etzion} T. Etzion and N. Silberstein. \href{https://arxiv.org/abs/1102.2593}{Codes and designs related to lifted MRD codes}. arXiv:1102.2593, \S II.
+\bibitem{three} M. Shelley. \href{https://auxesis.feint.cc/papers/evidence/paper.pdf}{Conditional Value of Information in Finite Sequential Decision Problems}. AUXESIS III, \S\S1, 3.
+\bibitem{markant} D. B. Markant et al. \href{https://www.markantlab.org/assets/MarkantEtAl_MBE2016.pdf}{Enhanced memory as a common effect of active learning}. \emph{Mind, Brain, and Education} (2016).
+\bibitem{schwartz} D. L. Schwartz and T. Martin. \href{https://aaalab.stanford.edu/assets/papers/2004/Inventing_to_prepare_for_future_learning.pdf}{Inventing to prepare for future learning}. \emph{Cognition and Instruction} 22 (2004).
+\bibitem{yang} S. C.-H. Yang, D. M. Wolpert and M. Lengyel. \doi{10.1016/j.cobeha.2016.06.009}{Theoretical perspectives on active sensing}. \emph{Current Opinion in Behavioral Sciences}.
+\bibitem{ada} R. Wang et al. \href{https://arxiv.org/abs/2610.25950}{AdaExploreBench: Benchmarking LLM agents for proactive exploration and test-time adaptation in evolving environments}. arXiv:2610.25950 (2026).
+\bibitem{roig} M. Roig, K. Skriver, J. Lundbye-Jensen, B. Kiens and J. B. Nielsen. \doi{10.1371/journal.pone.0044594}{A single bout of exercise improves motor memory}. \emph{PLOS ONE} 7, e44594 (2012).
+\bibitem{wangsets} Z. Wang. \href{https://arxiv.org/abs/2609.29066v2}{Complementary information sources}. arXiv:2609.29066v2, Sect.~5 (2026).
+\bibitem{alvim} M. S. Alvim, K. Chatzikokolakis, C. Palamidessi and G. Smith. \doi{10.1109/CSF.2012.26}{Measuring information leakage using generalized gain functions}. IEEE Computer Security Foundations Symposium, 265--279 (2012).
+\bibitem{afa} V. Schütz et al. \href{https://arxiv.org/abs/2508.14734}{AFABench: A generic framework for benchmarking active feature acquisition}. arXiv:2508.14734 (2025).
+\bibitem{explore} M. Zhang et al. \href{https://arxiv.org/abs/2609.30199v2}{ExplorationBench: Measuring AI systems' exploration in verifiable alien worlds}. arXiv:2609.30199v2 (2026).
+\end{thebibliography}
+\end{document}

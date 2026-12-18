@@ -1,0 +1,160 @@
+\documentclass[11pt,a4paper,twocolumn]{article}
+\input{../../shared/auxesis-style.tex}
+\title{Conditional Value of Information\\in Finite Sequential Decision Problems}
+\auxesisauthor
+\hypersetup{pdftitle={Conditional Value of Information in Finite Sequential Decision Problems},pdfsubject={Active sensing, complementary observations, sequential acquisition and verification reliability}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Information gain and decision value can rank observation channels differently, and an observation with zero standalone value can become useful after another measurement. We analyse these distinctions in finite partially observable decision problems and a four-state sequential-verification model. A 297-case active-sensing census includes 12 independent-label cases in which the label reading has positive information gain and zero downstream value. In the verification model, a reporting audit leaves the optimal reserve unchanged in isolation but becomes worth purchasing after selected count outcomes. At an audit cost of 0.002 loss units, unconditional purchase increases expected loss by 0.00019470, whereas conditional purchase reduces it by 0.00013559. Exact dynamic programming over 49 acquisition-cost pairs shows that rolling two-step planning attains at least 97\% of optimal savings in 41 of 45 positive-value cases. For the fixed audit policy, the benefit changes sign below accuracy 0.87844; dependent reference labels can obscure that failure. The calculations identify when observations alter an available decision, when acquisition must be conditional, and which verification assumptions sustain its value.
+\end{abstract}
+
+\section{Information and terminal decision value}
+
+Consider a binary fault with equal prior probabilities. Repairing the correct side gives utility \(+1\), and repairing the wrong side gives \(-1\). The observed repair outcome identifies the fault, but no subsequent repair decision remains. Alternatively, the first of two available actions can be a free instrument reading with accuracy 55\%. Its result can then determine the repair. This example separates the information supplied by an observation from the decisions that can still use it.
+
+The repair gives the more informative reading: \(\log 2=0.6931\) nats about its outcome state. The instrument gives only \(0.0050\) nats about the fault. Yet the repair feedback has zero value for a subsequent choice. The instrument lifts the expected repair payoff from zero to \(0.55-0.45=0.10\). Information and decision value rank the two readings in opposite order. Changing nats to bits cannot fix this disagreement.
+
+The observation's timing is decisive in this example. A second distinction arises when the decision remains open but every possible observation leads to the same optimal action. Such a channel has zero standalone value, yet a preceding observation can change the prior at which its value must be evaluated.
+
+\subsection{Characterization of zero sample-information value}
+Let \(w\) be a row of \(d\) state probabilities. A loss matrix \(J\) has \(d\) rows and \(m\) columns, one column \(J_k\) per available action. The minimum expected loss before sampling is
+\[
+ R(w)=\min_k wJ_k .
+\]
+An observation channel \(B\) has \(d\) rows and \(r\) columns: \(B_{so}=\Pr(O=o\mid s)\), and each row sums to one. Thus \(wB\) gives observation probabilities; after a result \(o\) of positive probability the posterior is \(w^o_s=w_s B_{so}/(wB)_o\). Define the gross expected value of sample information (EVSI) by
+\[
+ D_B(w)=R(w)-\sum_o (wB)_o R(w^o).
+\]
+It is measured in units of loss avoided. Information gain instead averages how much the posterior distribution moves: \(I(S;O)=\sum_o (wB)_o D_{\rm KL}(w^o\|w)\), in nats with natural logarithms. Both are legitimate design criteria; they ask different questions \cite{lindley,chaloner}.
+
+\begin{proposition}
+For a finite terminal decision, \(D_B(w)=0\) if and only if one action is optimal at every positive-probability posterior.
+\end{proposition}
+\begin{proof}
+Choose any prior-optimal action \(k\). The value of the reading is the average of \(w^oJ_k-R(w^o)\): the excess loss of keeping \(k\) instead of using the reading. These gaps are nonnegative. If their average vanishes, \(k\) is optimal on every branch. Conversely, an action optimal on all branches is optimal on average and attains the same loss without the reading.
+\end{proof}
+
+Ties matter: merely switching the names of two equally good actions need not create value. More importantly, zero value is a statement about a \emph{particular} prior and choice set. It need not survive the next observation.
+
+\section{Finite active-sensing benchmark}
+
+A 297-case benchmark \cite{bench} asks when inspection is worth a move in a finite partially observable decision problem. A row belief \(b\) is advanced by an action-specific \(d\times d\) transition matrix \(P_u\). The predicted row \(b'=bP_u\) produces outcomes through the \(d\times r\) channel \(B_u\). The observation has immediate utility \(v(o)\); an agent with another move can also use it to select a continuation.
+
+The benchmark's one-step expected free energy (EFE) scores a reading partly for what it reveals about the predicted state \cite{millidge}. With preferences \(C(o)=\exp(v(o)/T)/Z\) at temperature \(T>0\), its canonical score is
+\[
+ G(u) = \log Z-\mathbb E[v(O)]/T-I(S';O).
+\]
+Smaller is better. The utility term is converted to the score's units by \(T\); that does not convert information gain into downstream utility. With \(h\) moves remaining and discount \(\gamma\), the benchmark instead measures the value of seeing the outcome of the \emph{same} action by
+\[
+ \gamma\{\mathbb E_o[V_{h-1}(b'^o)]-V_{h-1}(b')\},
+\]
+where \(V\) is the optimal expected utility. This isolates feedback from immediate cost and state transitions. With no continuation the difference is zero.
+
+\paragraph{Decision-irrelevant information and terminal feedback.}
+In the opening example it is the \emph{timing} that removes the feedback's value. In another family a machine has a binary fault and a uniformly distributed label with \(M\) possible values. Reading the label reveals it perfectly. When label and fault are independent and repairs pay only for fixing the fault, the label conveys \(\log M\) nats about the joint state without changing either repair's expected payoff. Here it is the \emph{subject} of the reading, not its timing, that rules out a benefit. The identity holds in all 12 independent-label cells (\(M=2,4,8,16\), three costs each).
+
+\paragraph{Optimal sensing advantage.}
+The comparison is between the best sensing and best non-sensing \emph{first actions}, each followed by Bayes-optimal control. Their difference includes sensing cost and any opportunity cost of the move; it is not the EVSI of a single channel. Across ten specified families, 248 cases had a positive sensing advantage (threshold \(10^{-10}\)); 49 did not. These are counts of design points, not estimates of how often real equipment should be inspected.
+
+The historical census contains 1,041 root-action rows and 2,673 policy rows. Its nine policies include canonical EFE, four alternative information weights, a preference-only policy with otherwise identical planning, a raw-observation-entropy control, a myopic utility policy, and closed-loop Bayes planning. EFE scores action sequences open loop and replans after each actual observation; Bayes planning values future choices conditional on their observations \cite{smallwood}. A difference between them therefore need not be due solely to the information bonus.
+
+In the three-move maintenance family the machine may be healthy or have a bearing or electrical fault. Inspect, continue, repair or replace: there is more than one way to respond to uncertainty. Across a \(5\times5\) grid of inspection-cost and failure-loss multipliers, canonical EFE matched the Bayes first action in 15 cells. Its mean normalized regret was \(0.00115\): achieved utility was subtracted from Bayes utility and divided in each cell by the one-step utility range times the discounted horizon. Counting first-action matches does not measure the size of a mistaken choice, and a small normalized gap in this grid is not a guarantee of small losses elsewhere.
+
+\section{Complementary evidence and conditional acquisition}
+
+In the machine example, an independent label cannot tell us which part to repair. Now consider an audit of a reporting system. It does not measure loss frequency directly, but it tells us how to read the report count. A low count could mean few losses, or many losses poorly reported.
+
+There are four possible worlds: loss probability \(p\) is \(0.001\) or \(0.004\); conditional reporting probability \(q\) is \(1\) or \(0.25\). Start with equal weight on the four pairs, then observe 500 transactions with no reported losses. The starting weights for subsequent decisions are therefore \(w_s\propto(1-p_sq_s)^{500}\). In a fresh block of \(n\) transactions the count is \(Y\sim\mathrm{Bin}(n,p_sq_s)\). The audit \(A\) reports whether \(q=1\), correctly with probability \(a=0.90\) in either reporting regime. All fresh observations are independent conditional on the world.
+
+The reserve \(K\) may be any integer from 0 to 20. Each unit costs 0.01 and covers one unit of loss above an initial buffer of one. For an independent future book with \(L\sim\mathrm{Bin}(1000,p_s)\), the \(4\times21\) loss matrix is
+\[
+ J_{sK}=0.01K+\mathbb E_s[(L-1-K)_+] .
+\]
+Going from \(K\) to \(K+1\) saves one unit precisely when \(L\ge K+2\). Buy that extra unit if its posterior probability exceeds 0.01. Thus even a reading that shifts the estimated loss probability may leave the reserve unchanged.
+
+For example, an audit on its own moves the posterior probability of high loss frequency to 0.223 if reporting is declared complete, or 0.395 if it is declared incomplete. Both estimates call for the same reserve, \(K=7\). Its gross standalone value is exactly zero by Proposition 1.1. But \((p,q)=(0.001,1)\) and \((0.004,0.25)\) give \emph{identical} report-count distributions for every sample size. Counts alone cannot resolve this pair; the audit can. This is not an independent, permanently useless label.
+
+\begin{table}[t]
+\centering\small
+\caption{What an audit can change after 1,000 transactions. The two reserve choices are for audit outputs ``complete'' and ``incomplete.'' The last column is the conditional reduction in expected loss \emph{before} the 0.002 audit cost.}
+\label{tab:count}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Reports & No audit: \(K\) & With audit: \(K\) & Gross gain\\
+\midrule
+0 & 7 & 5,\;7 & 0.001680\\
+1 & 7 & 6,\;8 & 0.002202\\
+2 & 8 & 7,\;8 & 0.002663\\
+3 & 8 & 7,\;8 & 0.000302\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Relative to choosing a reserve without either new source, the count from 1,000 transactions saves 0.00058734 loss units (LU); count and audit together save 0.00239264 LU, gross. The audit adds 0.00180530 LU once counts are available, despite adding nothing in isolation. In particular, conditional independence of the channels given the world does \emph{not} mean their decision values add.
+
+\paragraph{Value of conditional purchase.}
+Let \(g(y)=D_A(w^y)\) be the conditional gross audit value. If both readings are bought, their order makes no difference: the joint likelihood is the same product. Order matters because acquisition is optional. With a free count and an audit costing \(c\), the best gain relative to counts alone is
+\[
+ \underbrace{\max(0,\mathbb E[g(Y)]-c)}_{\text{commit before seeing the count}}
+ \quad\text{or}\quad
+ \underbrace{\mathbb E[(g(Y)-c)_+]}_{\text{choose after seeing the count}} .
+\]
+At \(c=0.002\), an unconditional audit \emph{loses} 0.00019470 LU relative to counts alone. Conditional purchase \emph{saves} 0.00013559 LU: buy only after one or two reports, 40.019454\% of cases. Table~\ref{tab:count} explains why a rule based just on whether an audit can change the reserve would also overbuy. It can change the reserve after zero or three reports; those changes are not worth the fee.
+
+\section{Sequential acquisition and planning depth}
+
+Suppose counts are no longer free. There are four interchangeable batches of 250 transactions and one audit. After each purchase one may buy another available source or stop and set the reserve. Only three things in the history matter: the number of batches bought \(b\), their total count \(y\), and the audit status \(z\) (unseen, complete or incomplete). The likelihood of any batch history is a state-independent factor times \((p_sq_s)^y(1-p_sq_s)^{250b-y}\). A permuted or differently partitioned history with the same \((b,y,z)\) therefore has the same posterior, remaining purchases and optimal continuation.
+
+Write \(x=(b,y,z)\), \(R_x=R(w^x)\). If \(j\) is an available source, \(c_j\) its cost and \(x'\) the state after its observation, backward induction gives optimal total expected loss
+\[
+ F(x)=\min\bigl\{R_x,\ \min_j[c_j+\mathbb E(F(x')\mid x,j)]\bigr\}.
+\]
+A one-step planner instead assumes it will stop after its next purchase. A two-step planner allows one further purchase contingent on the next reading. Both implement only the first choice and plan again. A fixed-bundle comparator chooses the number of batches, zero through four, and whether to audit \emph{before} seeing any reading; the terminal reserve still uses every purchased result.
+
+\begin{table}[t]
+\centering\small
+\caption{Planning with four batches and one audit. ``Near'' means at least 97\% of optimal net savings among the 45 cost pairs with positive optimum. Maximum regret is the largest absolute shortfall over all 49 pairs, in LU.}
+\label{tab:grid}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Purchase rule & Near / 45 & Max.\ regret\\
+\midrule
+Best of ten fixed bundles & 10 & 0.00029521\\
+Rolling one-step & 23 & 0.00139029\\
+Rolling two-step & 41 & 0.00004172\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The calculation enumerates all binomial outcomes over seven costs per source (Table~\ref{tab:grid}). At batch cost 0.00030 and audit cost 0.002, two-step lookahead never starts, although the full policy saves 0.00004172 LU. A short horizon may see the cost of beginning an investigation but not enough of the branches on which it pays off. Four cost pairs have zero optimal savings; stopping there is correct but is not a positive-value success.
+
+Two numerical choices affect this comparison. Allowing all ten fixed bundles instead of only zero or four batches with or without an audit improves the fixed baseline in 12 cells; its maximum regret falls from 0.00052400 to 0.00029521 LU. Also, two purchases can tie in their \emph{projected} two-step value while having different longer-run value after replanning. We use the full count support and prefer stopping on a tie, then the audit, with a conditional tolerance of \(10^{-14}\) LU. Giving tied purchases to the batch instead changes seven policy values by more than \(10^{-9}\) LU, but not the 41 of 45 result, the four exceptions, or maximum regret. A sufficient state preserves an optimum; it cannot resolve an unspecified tie between heuristic actions.
+
+\section{Verification reliability and reference dependence}
+
+The preceding choices used a 90\%-accurate audit. Suppose we deploy the resulting policy without changing either the purchase rule or the reserve choices in Table~\ref{tab:count}. Let \(a\) now denote \emph{actual} audit accuracy. On a branch where the audit is bought, expected loss is a mixture of the losses for correct and incorrect audit readings, weighted by \(a\) and \(1-a\). With the rule held fixed, its net saving \(V(a)\) relative to counts alone is therefore affine:
+\[
+ \begin{array}{c|rrr}
+ a & 0.85 & 0.90 & 0.95\\ \hline
+ 10^3 V(a) & -0.17881 & +0.13559 & +0.44998
+ \end{array}
+\]
+The break-even actual accuracy is \(a_*=0.87843678\). This is a property of this policy and price, not a threshold for an audit used by a planner that knows its true accuracy. Such a planner could always decline the purchase.
+
+Consider an accuracy test based on 250 independent trials with known truth. An exact one-sided 5\% binomial test of \(a\le a_*\) requires 229 correct readings. At actual accuracy 0.85 it passes with probability 0.001269. Now let each reference label copy the audit with probability one half, independently across trials, and otherwise report the truth. The observations remain independent across trials, but agreement with the reference now has probability \(0.5+0.5(0.85)=0.925\). Applying the same gate to agreement passes with probability 0.751633, about 592 times as often, while the policy retains negative decision value. Increasing this reference sample estimates agreement more precisely but, unless the copying probability is known, does not identify audit accuracy.
+
+\section{Implications for model oversight}
+
+Taken together, the two studies separate a source that is irrelevant to the open decision from one whose relevance must be unlocked by another reading. Rejecting every zero-value standalone channel would correctly discard the independent machine label and incorrectly discard the reporting audit. Buying every informative channel would make the opposite mistake. Conditional decision value supplies a common question without making machine utility, actuarial loss and nats a common currency.
+
+For a proposed test in model oversight, fix a downstream choice, such as accepting a submitted task or escalating it for review. At a matched review budget, compare a calibrated escalation score and the best feasible fixed bundle with a rule that can buy a second assessment after the first. The policy must see only evidence obtainable before the decision; independent adjudication belongs to evaluation, not to the policy. Held-out violation rates, benign-task acceptance, and the cost and frequency of each review would show whether the extra branching is worth its price. The synthetic results specify what to look for: strata in which a second reading changes the best action \emph{and} pays for itself. They do not establish that such strata exist in deployed systems.
+
+\begin{thebibliography}{9}\small
+\bibitem{lindley} D.\,V. Lindley. \href{https://doi.org/10.1214/aoms/1177728069}{On a measure of the information provided by an experiment}. \emph{Annals of Mathematical Statistics}, 1956.
+\bibitem{chaloner} K. Chaloner and I. Verdinelli. \href{https://doi.org/10.1214/ss/1177009939}{Bayesian experimental design: A review}. \emph{Statistical Science}, 1995.
+\bibitem{millidge} B. Millidge, A. Tschantz and C.\,L. Buckley. \href{https://doi.org/10.1162/neco_a_01354}{Whence the expected free energy?} \emph{Neural Computation}, 2021.
+\bibitem{smallwood} R.\,D. Smallwood and E.\,J. Sondik. \href{https://doi.org/10.1287/opre.21.5.1071}{The optimal control of partially observable Markov processes over a finite horizon}. \emph{Operations Research}, 1973.
+\bibitem{bench} \emph{Useful Information or Just Information? Expected Free Energy for Costly Active Sensing}. Finite-POMDP benchmark v2.0.0, September 2026. Benchmark implementation and calculation of cited quantities accompany this paper.
+\end{thebibliography}
+\end{document}
