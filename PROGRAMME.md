@@ -1,6 +1,6 @@
 # What would count as growth?
 
-**Miles Shelley · FEINT Research** &nbsp; / &nbsp; [Lab](https://hyper-stition.github.io/auxesis-lab/) · [Repository](README.md)
+**Miles Shelley · FEINT Research** &nbsp; / &nbsp; [AUXESIS](https://auxesis.feint.cc/) · [Repository](README.md)
 
 A tissue may recover its old response when the materials that once produced it have disappeared. A learner presents a harder problem. Something it undergoes today might affect its ability to profit from a lesson that nobody has thought of giving it yet. How could we tell whether the change was a gain in competence, an exchange of one specialism for another, or merely a change in how readily an existing competence is expressed?
 
@@ -14,7 +14,7 @@ For the mathematics of inquiry, start with **III → V → VI**. For the biology
 | II · [Stationary Shielding, Exact Reduction, and Regeneration in Finite Markov Systems](papers/mathematics/paper.pdf) | Can stationary agreement conceal different future responses? | [Proof supplement](papers/mathematics/supplement.pdf) · [Checks](papers/mathematics/README.md) |
 | III · [Conditional Value of Information in Finite Sequential Decision Problems](papers/evidence/paper.pdf) | When can an observation with no immediate value justify acquiring a second one? | [Code](papers/evidence/README.md) |
 | IV · [Finite-Sample Audit Threshold Calibration and the Safety of AI-Control Monitoring](papers/monitor/paper.pdf) | What changes if an audit threshold is chosen on an independent sample? | [Data and reproduction](papers/monitor/README.md) |
-| V · [Scheduled and Event-Triggered Observation](papers/observation/paper.pdf) | What becomes observable when the reader can decide when to look? | [Checks](papers/observation/README.md) |
+| V · [Equivalence and Singularity of Markov-Modulated Poisson Processes under Scheduled and Event-Triggered Observation](papers/observation/paper.pdf) | What becomes observable when the reader can decide when to look? | [Checks](papers/observation/README.md) |
 | VI · [From Return to Auxesis](research/paper-vi/paper.pdf) | Can two learners agree on every prescribed linear exam yet differ almost maximally in what they can discover? | [Guide](research/paper-vi/PAPER.md) · [Mathematical companion](research/paper-vi/PHASE2.md) |
 
 ## Intellectual genealogy

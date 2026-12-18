@@ -1,18 +1,19 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AUXESIS — The capacity to acquire capacities</title>
-<meta name="description" content="Can the better investigator lose every exam? Try the theorem, inspect 900 code replays and read the six papers by Miles Shelley.">
+<title>Paper 06 · Calculations and replay data | AUXESIS</title>
+<meta name="description" content="Interactive companions to From Return to Auxesis by Miles Shelley, FEINT Research. Enumerate the parity example and compare paired software investigations.">
+<link rel="icon" href="feint-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css"><script defer src="lab.js"></script>
 </head><body>
-<header><a class="brand" href="#theorem" aria-label="AUXESIS home"><span class="mark" aria-hidden="true">∴</span> AUXESIS</a><span class="credit">Miles Shelley · FEINT Research</span><a class="repo" href="https://github.com/hyper-stition/auxesis-lab">GitHub ↗</a></header>
-<nav aria-label="Experiments"><a href="#theorem">01 &nbsp; The reversal</a><a href="#replay">02 &nbsp; Replay matrix</a><a href="#papers">03 &nbsp; Six papers</a></nav>
+<header><a class="brand" href="https://feint.cc/"><img src="feint-mark.svg" width="62" height="40" alt="">FEINT</a><a class="repo" href="https://auxesis.feint.cc/">AUXESIS</a><a href="https://github.com/hyper-stition/auxesis-lab">GitHub</a></header>
+<nav aria-label="Paper 06"><a href="https://auxesis.feint.cc/#auxesis">Paper 06</a><a href="#theorem">Parity example</a><a href="#replay">Replay Matrix</a></nav>
 <noscript>These experiments require JavaScript. The <a href="research/paper-vi/paper.pdf">paper</a> and <a href="data/RECOVERY.md">results</a> are also available directly.</noscript>
 <main>
 <section id="theorem">
-<div class="intro"><div class="eyebrow">Decision theory &nbsp;/&nbsp; Experiment 01</div>
-<h1>Which investigator<br>would you hire?</h1>
-<p>A beats B on every yes-or-no question you could write about this board. Let them choose which column to complete, and B wins. Change the subsidy below to see where the ranking breaks.</p></div>
+<div class="intro"><div class="eyebrow">From Return to Auxesis · Figure 1</div>
+<h1>The examiner’s prerogative</h1>
+<p>Two observers read the same number of cells. A can complete a row, B a column. How often must we give A the rest of the board to make A the better choice on every nonconstant yes-or-no question? And what happens if we ask for any complete column?</p></div>
 <div class="instrument">
 <div class="left"><div class="label">What each investigator sees</div>
 <div class="boards"><div><strong class="a">A · One row</strong><div class="grid" id="rowboard"></div></div><div><strong class="b">B · One column</strong><div class="grid" id="colboard"></div></div></div>
@@ -28,10 +29,10 @@
 <details class="note"><summary>Where do 65,534 questions come from?</summary><p>Each of 16 possible worlds needs a yes or a no. Remove the two constant answer keys from 2¹⁶. For every remaining key the browser groups worlds by the two bits observed, then counts the minority labels: the fewest mistakes any decoder could make. Revelation erases A’s errors on that fraction of trials. B can always name the column already read; on ordinary trials A still has to guess one independent bit in any column.</p><p>Try zero subsidy. Some nonlinear answer keys distinguish the observers, although all 67 fixed linear target spaces tie. The browser exhausts binary labels on the small board. The proof for arbitrary finite labels uses a different family below.</p></details>
 <div class="scale"><div><div class="eyebrow">The large construction &nbsp;/&nbsp; Paper VI §8</div><h2>How cheaply can A win every answer key?</h2><p>With a uniform 2<i>k</i>-bit world and rank-<i>k</i> observations, revealing the world to A with probability <i>h</i> &gt; 2<sup>−k/2</sup> suffices for every nonconstant deterministic finite label, under optimal exact scoring. Set <i>h</i> = 2<sup>1−k/2</sup>. B’s menu advantage approaches one as A’s extra information approaches zero.</p><a href="research/paper-vi/paper.pdf">Read the proof ↗</a></div>
 <div class="scalecontrol"><div class="slider"><label for="rank">Observation rank k</label><output id="rankvalue" for="rank">8</output></div><input id="rank" type="range" min="4" max="48" step="2" value="8"><label for="regime">Revelation rule</label><select id="regime"><option value="small">Vanishing subsidy</option><option value="zero">Equal information</option><option value="half">Reveal half</option></select><div id="large" aria-live="polite"></div><p class="fine">Graph family, r = 2. A scores h + (1 − h)2<sup>2−k</sup> on B’s menu. B scores 100%. Values here follow the formulas, not a simulation.</p></div></div>
-<a class="next" href="#replay">What happens when models investigate real bugs? →</a>
+<a class="next" href="#replay">Evidence acquisition in software repair →</a>
 </section>
 <section id="replay" hidden>
-<div class="intro"><div class="eyebrow">Empirical study &nbsp;/&nbsp; Experiment 02</div><h1>Who found the fix?</h1><p>One model investigates. A fresh writer sees the issue, the exact source spans and test traces. Hold the writer fixed and switch the evidence. Select a cell to inspect its trials.</p></div>
+<div class="intro"><div class="eyebrow">AUXESIS · Evidence acquisition in software repair</div><h1>Replay Matrix</h1><p>Each row gives three writers the same investigation. Within a column the writer stays fixed and the evidence changes. Select a pair of cells to compare the source spans, proposed patches and test results on the same bug.</p></div>
 <div id="loading" role="status">Opening the archived cases…</div><label id="local" hidden>Open <code>data/cases.json</code> from this checkout: <input type="file" id="json" accept=".json"></label>
 <div id="study" hidden><div class="filters"><label>Repository<select id="repo"><option value="">All repositories</option></select></label><label>Path in issue<select id="mention"><option value="">Both strata</option><option value="false">Not mentioned</option><option value="true">Mentioned</option></select></label><label>Scoring<select id="strict"><option value="normal">As graded</option><option value="patch">Strict patch</option><option value="action">Strict actions</option><option value="both">Strict both</option></select></label></div>
 <div class="matrix-panel"><table id="matrix"><caption>Pytest passes · investigator ↓ &nbsp; writer →</caption></table>
@@ -42,7 +43,5 @@
 <div class="pager"><button id="prev" aria-label="Previous case">←</button><select id="case" aria-label="Issue"></select><button id="next" aria-label="Next case">→</button></div>
 <div id="detail"></div></div>
 </section>
-<section id="papers" hidden><div class="intro"><div class="eyebrow">The programme &nbsp;/&nbsp; Miles Shelley</div><h1>The capacity to<br>acquire capacities.</h1><p>Regeneration asks whether the organism can do again what it once did. Auxesis asks how a passing episode could leave it able to learn something it could never learn before.</p></div>
-<div id="library"></div><a class="next" href="https://github.com/hyper-stition/auxesis-lab/blob/main/PROGRAMME.md">Intellectual genealogy, open problems and proposed experiments ↗</a></section>
 </main><footer>FEINT Research &nbsp; / &nbsp; AUXESIS<span><a href="https://auxesis.feint.cc/">Reading room ↗</a> &nbsp; <a href="https://github.com/hyper-stition/auxesis-lab/blob/main/HARNESS.md">Run a study ↗</a></span></footer>
 </body></html>

@@ -69,18 +69,6 @@ function scale() {
 $('rank').oninput=scale;$('regime').onchange=scale;
 deal();reversal();scale();
 
-const library=[
- ['capacity','The Capacity to Return','What has to survive material renewal for a tissue to recover the ability to recover again?'],
- ['mathematics','Stationary Shielding, Exact Reduction, and Regeneration in Finite Markov Systems','A stationary census can conceal the difference between a repaired system and one with a different future.'],
- ['evidence','Conditional Value of Information in Finite Sequential Decision Problems','When can an observation worth nothing on its own change which observation to buy next?'],
- ['monitor','Finite-Sample Audit Threshold Calibration and the Safety of AI-Control Monitoring','An audit budget fixed in expectation and one enforced on a particular batch give different guarantees.'],
- ['observation','Scheduled and Event-Triggered Observation','Two observers share a hard read budget. One sets a clock; the other can react to an event. Which records distinguish the underlying processes?'],
- ['vi','From Return to Auxesis','How could a temporary episode leave a lasting capacity to acquire further capacities? A decision-theoretic test, a separation theorem and a proposed experiment.']
-];
-library.forEach(([dir,title,description],i)=>{
-  const item=node('div',undefined,'paper'), text=node('div');text.append(node('h2',title),node('p',description));
-  item.append(node('span','0'+(i+1),'eyebrow'),text,link('PDF ↗',(i===5?'research/paper-vi':'papers/'+dir)+'/paper.pdf'));$('library').append(item);
-});
 const names={H:'Haiku',S:'Sonnet',O:'Sol'}, arms=Object.keys(names);
 const label=k=>`${names[k[0]]} → ${names[k[1]]}`;
 const keys=arms.flatMap(a=>arms.map(b=>a+b));
@@ -162,7 +150,7 @@ function detail() {
   text.append(link(`${c.repo} · ${c.commit.slice(0,10)} ↗`,`https://github.com/${c.repo}/tree/${c.commit}`),node('pre',c.issue));
   issue.append(node('div',c.id,'label'),node('h3',c.issue.split('\n')[0]),text);
   const cards=node('div',undefined,'paired');cards.append(card(c,selected,'Selected'),card(c,$('baseline').value,'Comparison'));box.replaceChildren(issue,cards);
-  if(location.protocol.startsWith('http')) history.replaceState(null,'',`#replay/${current}/${selected}/${$('baseline').value}`);
+  if(location.protocol.startsWith('http')&&!$('replay').hidden) history.replaceState(null,'',`#replay/${current}/${selected}/${$('baseline').value}`);
 }
 function ready(data) {
   records=data;$('loading').hidden=true;$('local').hidden=true;$('study').hidden=false;
@@ -186,7 +174,8 @@ $('search').oninput=filterCases;$('result').onchange=filterCases;$('case').oncha
 $('prev').onclick=()=>{$('case').selectedIndex--;detail();};$('next').onclick=()=>{$('case').selectedIndex++;detail();};
 function route() {
   const [page,id,a,b]=location.hash.slice(1).split('/');
-  const name=['replay','papers'].includes(page)?page:'theorem';
+  if(page==='papers') return location.replace('https://auxesis.feint.cc/#papers');
+  const name=page==='replay'?'replay':'theorem';
   for(const tab of document.querySelectorAll('main > section')) tab.hidden=tab.id!==name;
   for(const a of document.querySelectorAll('nav a')) {if(a.hash==='#'+name) a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
   if(name==='replay') {

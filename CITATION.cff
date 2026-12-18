@@ -1,13 +1,13 @@
 cff-version: 1.2.0
 message: "Please cite this research and identify which replay analysis you use."
-title: "AUXESIS: The capacity to acquire capacities"
+title: "AUXESIS: Rediscovering Superintelligence from Biology"
 type: software
 authors:
   - family-names: Shelley
     given-names: Miles
     affiliation: FEINT Research
 repository-code: "https://github.com/hyper-stition/auxesis-lab"
-url: "https://hyper-stition.github.io/auxesis-lab/"
+url: "https://auxesis.feint.cc/"
 keywords:
   - statistical decision theory
   - active sensing
