@@ -1,6 +1,6 @@
 # Replay data and research protocol
 
-[Explore](https://hyper-stition.github.io/auxesis-lab/#replay) · [Recovered report](RECOVERY.md) · [Primary report](PRIMARY.md) · [Run another harness](../HARNESS.md)
+[Explore](https://auxesis.feint.cc/lab/#replay) · [Recovered report](RECOVERY.md) · [Primary report](PRIMARY.md) · [Run another harness](../HARNESS.md)
 
 ## What the files contain
 

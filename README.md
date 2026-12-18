@@ -2,7 +2,7 @@
 
 **AUXESIS is a research programme on how living systems acquire new abilities without losing the ones they already have.** One ability we study is learning where to look for information when faced with an unfamiliar problem.
 
-This repository contains [six papers](#papers), an [interactive grid experiment](https://hyper-stition.github.io/auxesis-lab/#theorem) and [Python code for testing AI models](HARNESS.md). You can [inspect the code, proposed fixes and test results](https://hyper-stition.github.io/auxesis-lab/#replay) for 100 software bugs or [reproduce the results offline](#reproduce-the-calculation).
+This repository contains [six papers](#papers), the data from a study of 100 software bugs, and [Python code for testing AI models](HARNESS.md). In the [AUXESIS Lab](https://auxesis.feint.cc/lab/), you can [try the grid from Paper VI](https://auxesis.feint.cc/lab/#theorem) or [inspect the code, proposed fixes and test results from all 900 attempts](https://auxesis.feint.cc/lab/#replay). The [calculations run offline](#reproduce-the-calculation).
 
 ## AI coding experiment
 
@@ -10,7 +10,7 @@ Fixing a bug involves finding the relevant code and knowing how to change it. To
 
 When Claude Haiku 5.5 did the search, **58 of Sonnet’s fixes passed the tests**. When GPT-6.2 Sol did the search, **77 passed**.
 
-[Compare the two attempts on a bug in SymPy](https://hyper-stition.github.io/auxesis-lab/#replay/sympy__sympy-15017/OS/HS). An array contained one number, but `len()` returned zero.
+[Compare the two attempts on a bug in SymPy](https://auxesis.feint.cc/lab/#replay/sympy__sympy-15017/OS/HS). An array contained one number, but `len()` returned zero.
 
 - **Haiku** found the function that returned the length. Sonnet added a special case to return one. Three of four tests passed.
 - **Sol** also found the code that calculated the length when the array was created. Sonnet changed that calculation. All four tests passed.
@@ -27,7 +27,7 @@ That gave us nine attempts per bug. Each number below is the **number of patches
 | Sonnet | 66 | **72** | 81 |
 | Sol | 71 | **77** | 77 |
 
-[Inspect all 900 attempts](https://hyper-stition.github.io/auxesis-lab/#replay) · [Download the data](data/cases.json) · [Test your own models](HARNESS.md)
+[Inspect all 900 attempts](https://auxesis.feint.cc/lab/#replay) · [Download the data](data/cases.json) · [Test your own models](HARNESS.md)
 
 <details>
 <summary>Which bugs account for the 19 extra passes?</summary>
@@ -44,7 +44,7 @@ We selected 100 [SWE-bench Verified issues](data/README.md) from five Python pro
 
 We assigned the models every bug. If they could inspect a project first and **choose which bug to fix**, would we still prefer the same model? The coding results above leave that question open.
 
-[Try the grid experiment](https://hyper-stition.github.io/auxesis-lab/#theorem). You get one point for reporting all three digits in one column of a hidden grid. We show you a randomly selected column. If you can choose which column to report, you can always score by naming the one you saw. If we ask for column 1, you may have to guess.
+[Try the grid experiment](https://auxesis.feint.cc/lab/#theorem). You get one point for reporting all three digits in one column of a hidden grid. We show you a randomly selected column. If you can choose which column to report, you can always score by naming the one you saw. If we ask for column 1, you may have to guess.
 
 Now suppose we offer you a coin flip instead. Heads, you see the whole grid. Tails, you see one random row. For **any column we assign in advance**, taking the offer improves your odds from 50% to 75%. If you can choose a column after seeing the clue, taking the same offer cuts your odds from 100% to 75%.
 

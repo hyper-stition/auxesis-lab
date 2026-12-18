@@ -2,7 +2,7 @@
 
 [Overview](README.md) · [API source](auxesis.py) · [Complete reference implementation](example.py) · [Tests](test_lab.py)
 
-Use this code to test a model on [the grid puzzle](https://hyper-stition.github.io/auxesis-lab/#theorem), compare models on the same set of [software bugs](https://hyper-stition.github.io/auxesis-lab/#replay), or supply your own tasks. It requires Python 3.10 or later. Run the examples from the repository root.
+Use this code to test a model on [the grid puzzle](https://auxesis.feint.cc/lab/#theorem), compare models on the same set of [software bugs](https://auxesis.feint.cc/lab/#replay), or supply your own tasks. It requires Python 3.10 or later. Run the examples from the repository root.
 
 ## 1. Run the grid experiment offline
 
