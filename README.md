@@ -1,6 +1,6 @@
 [![AUXESIS — Rediscovering Superintelligence from Biology.](auxesis.jpg)](https://auxesis.feint.cc/)
 
-**AUXESIS is a research programme on how living systems acquire new abilities without losing the ones they already have.** One ability we study is learning where to look for information when faced with an unfamiliar problem.
+**AUXESIS is a research programme on how living systems acquire new abilities whilst retaining the ones they already have.** One ability we study is learning where to look for information when faced with an unfamiliar problem.
 
 This repository contains [six papers](#papers), the data from a study of 100 software bugs, and [Python code for testing AI models](HARNESS.md). In the [AUXESIS Lab](https://auxesis.feint.cc/lab/), you can [try the grid from Paper VI](https://auxesis.feint.cc/lab/#theorem) or [inspect the code, proposed fixes and test results from all 900 attempts](https://auxesis.feint.cc/lab/#replay). The [calculations run offline](#reproduce-the-calculation).
 
