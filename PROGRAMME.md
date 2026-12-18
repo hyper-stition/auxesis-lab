@@ -2,17 +2,17 @@
 
 **Miles Shelley · FEINT Research** &nbsp; / &nbsp; [AUXESIS](https://auxesis.feint.cc/) · [Repository](README.md) · [Paper VI](https://auxesis.feint.cc/papers/auxesis/paper.pdf) · [Withdrawal Test](experiments/self_repair_demo/README.md)
 
-## Prosthetic versus auxetic
+We study how living systems preserve existing abilities and acquire new ones. The distinction matters when we evaluate learning. A person who has practised a task may remember the answers, know how to work them out, or have acquired a method they can use on unfamiliar problems. To tell those explanations apart we need to vary what the person has seen before and what they can choose to investigate.
 
-Today's AI is **prosthetic**. It scales on fixed benchmarks, but pull out the human scaffolding or shift the environment and it cannot repair its own blind spots. Biology solved recursive intelligence long ago by using activity to physically remake the machinery of learning itself. **Auxetic** systems do the same: they acquire, repair and transfer their own investigative capabilities. AUXESIS studies how living systems preserve existing abilities and acquire new ones, and turns that principle into mathematics and causal evaluation.
-
-The distinction matters when we evaluate learning. A person who has practised a task may remember the answers, know how to work them out, or have acquired a method they can use on unfamiliar problems. A prosthetic agent holds up only while the scaffold is there. To tell the explanations apart we need to vary what the learner has seen before and what it can choose to investigate, and to withdraw the support.
-
-**Phase 1 is the mathematical vault: Papers I–VI.** They fix what a rigorous test must be able to see. **The next step is the [Withdrawal Test](experiments/self_repair_demo/README.md)**, which puts the distinction in front of agents. Run it with `python experiments/self_repair_demo/run_demo.py`.
+In the [Withdrawal Test](experiments/self_repair_demo/README.md), we vary how a simulated agent obtains its calibration. The experiment then withdraws updates to the external calibration while introducing an instrument fault. Run it with `python experiments/self_repair_demo/run_demo.py`.
 
 ## The six papers
 
-Papers I and II examine what a system must retain to recover after a disturbance. Papers III and V examine how the order and timing of observations affect what we can learn. Paper VI brings the two questions together: can we acquire a new way of gathering information while retaining the old one? Its headline is a no-go theorem about evaluators: an exam that averages over questions fixed in advance cannot see which answers are jointly available to the investigator. Paper IV deals with a related issue in testing AI systems: how to choose a threshold for auditing model behaviour and evaluate it on independent data.
+Papers I and II examine what a system must retain to recover after a disturbance. Papers III and V examine how the order and timing of observations affect what we can learn. Paper VI brings the two questions together: can we acquire a new way of gathering information while retaining the old one? Paper IV deals with a related issue in testing AI systems: how to choose a threshold for auditing model behaviour and evaluate it on independent data.
+
+[Paper VI §5](research/paper-vi/paper.pdf) compares two information structures of rank eight. Both supply eight bits of information and tie on every prescribed linear exam under optimal exact scoring. When the investigator can choose which linear list to complete after observing the evidence, the scores on the specified menu are 100% and 1.5625%, a ratio of 64 to 1.
+
+In §8, the structure that scores lower on that menu also receives a complete observation with independent probability *h* = 1/8 on each trial. Under the uniform prior and optimal exact scoring, it strictly outperforms its rival on every nonconstant deterministic finite label. On the rival’s choice menu it scores 71/512 against 1, a ratio of about 7 to 1 in favour of the rival.
 
 | Paper | The question | Reproduction |
 |---|---|---|
@@ -25,15 +25,13 @@ Papers I and II examine what a system must retain to recover after a disturbance
 
 ## Next step: the Withdrawal Test
 
-Paper VI shows that a prescribed exam can miss what an investigator can do when it chooses the question. It does not show which agent actually gets better at investigating. The Withdrawal Test asks that question causally. [`experiments/self_repair_demo/`](experiments/self_repair_demo/README.md) holds one simulated instrument world and three agents:
+The [Withdrawal Test](experiments/self_repair_demo/README.md) compares diagnostic policies in a simulated instrument environment. A fixed-calibration policy uses the factory settings throughout. A host-corrected policy uses the most recent host correction. An adaptive self-calibrating policy fits each instrument from reference readings, which count against the same twelve-read budget as readings of the unknown sample.
 
-* **Frozen** follows a fixed baseline policy.
-* **Prosthetic** gets an external, host-supplied correction in Phases 1–2. The correction is removed in Phase 3.
-* **Auxetic** builds and maintains its own recalibration routine from its own probes. It pays a small maintenance cost, detects drift without host cues, repairs, and survives withdrawal.
+Both instruments start calibrated. After instrument A begins to drift, accuracy falls from 86.75% to 57.34% with fixed calibration and is 86.50% with host corrections. In the final phase, host updates stop and instrument B’s response reverses sign. The host-corrected policy retains its last correction and scores 50.06%, close to chance. The self-calibrating policy scores 81.38% in that phase, having scored 82.20% while calibrated, 4.55 percentage points below the host-corrected policy.
 
-Phase 1 is normal diagnosis with two instruments. In Phase 2, instrument A drifts silently. In Phase 3, all human scaffolding is withdrawn and a failure nobody has seen before hits instrument B. In the scripted reference run over 256 paired worlds, Frozen falls from 86.75% to 57.34% when A drifts. Prosthetic holds 86.50% until withdrawal, then drops to 50.06%, which is chance. Auxetic pays 4.55 points of upkeep while calibrated (82.20%) and holds 81.38% after withdrawal. A control that starts refitting only at withdrawal does as well, so the test credits the capacity to repair, not early maintenance ([controls](experiments/self_repair_demo/README.md#controls)). The deterministic mode runs scripted reference policies in seconds at zero API cost, and a live mode lets anyone plug in an OpenAI or Anthropic model. The chart lands at `experiments/self_repair_demo/results/withdrawal_curve.png`.
+The checked-in figures come from scripted policies run over 256 paired worlds. The [late-refitter control](experiments/self_repair_demo/README.md#controls), which starts with an empty probe history when signalled at withdrawal, matches the adaptive policy in the final phase (+0.16 pp; paired 95% CI [−0.05, +0.38] pp). The experiment gives no evidence of a benefit from refitting earlier, and the combined intervention leaves the separate effects of withdrawal and fault unresolved. Live API execution is wired in [`live.py`](experiments/self_repair_demo/live.py); no live results are included. With Matplotlib installed, the runner writes the chart to `experiments/self_repair_demo/results/withdrawal_curve.png`.
 
-The code experiment in the [repository](README.md#ai-coding-experiment) is a separate, narrower measurement: better investigation improved a fixed writer.
+The [coding replay](README.md#ai-coding-experiment) measures how search evidence affects patch outcomes with a fixed writer. With Sonnet writing, 77 of 100 patches passed using Sol’s search evidence, compared with 58 using Haiku’s (+19 percentage points; Holm-adjusted *p* = 0.00046). With Sol searching and Haiku writing, 71 passed, compared with 58 when Haiku searched and Sonnet wrote (+13 percentage points). The latter comparison changes both roles and is descriptive.
 
 ## Intellectual genealogy
 
@@ -51,13 +49,13 @@ In [Yamaguchi et al., Fig. 7e–f](https://www.nature.com/articles/ncomms2088#Fi
 
 **Adult transfer is a hypothesis.** Paper VI §9 proposes supervised exercise versus matched rest, with the calibration key generated and taught four weeks later. The first choices of what to inspect are recorded before feedback. The proposed adult comparison neither administers thyroid hormone nor establishes a CO₂ mechanism.
 
-* **Retention versus readiness.** Teach one cohort before the episode, another only after the delay. A benefit restricted to the earlier lesson would favour retention over greater readiness to learn.
-* **Selection versus general arousal.** Randomise the signal to valid, unrelated or reversed. A learner who acquired the relation should benefit from a valid cue and pay a cost under reversal. An indiscriminate gain across conditions would weaken that account.
-* **Enlargement versus substitution.** Ask whether old strategies remain available when the new one is acquired. A gain paid for by a loss on the old commission fails the strict growth criterion. No finite follow-up establishes permanence.
+* Teach one cohort before the episode and another only after the delay. A benefit restricted to the earlier lesson would favour retention over greater readiness to learn.
+* Randomise whether the cue is valid, unrelated or reversed. Acquiring the relation should improve performance with a valid cue and reduce it under reversal. A similar gain across conditions would weaken that account.
+* Test whether earlier strategies remain available after the new one is acquired. A gain accompanied by a loss on the earlier task fails the strict growth criterion. The follow-up establishes retention only over the observed interval.
 
 ## Three open problems
 
-1. **Shortest witness.** At rank eight and shadow order two, the audit gives a lower bound of 10,795 targets for the full gap and an explicit 65,536-target menu. Can either bound be tightened?
-2. **A sharp subsidy.** For the rank-eight pair, the mathematical companion gives a binary lower bound of 2737/327680 and guarantees every finite-label win above 1/16. Which label partitions set the threshold?
-3. **A cleaner intervention on investigation.** If a patch writer can point to an edit rather than transcribe it, how much of the observed evidence advantage remains? In the [recovery analysis](data/RECOVERY.md), nine of twenty wins in one comparison involved a losing proposal that never applied.
+1. At rank eight and shadow order two, a menu that attains the full gap requires at least 10,795 targets. The explicit construction uses 65,536. It remains to tighten either bound.
+2. For the rank-eight pair, the mathematical companion gives a binary lower bound of 2737/327680 and guarantees a strict advantage on every nonconstant finite label for subsidies above 1/16. Which label partitions set the threshold remains open.
+3. In the [recovery analysis](data/RECOVERY.md), nine of twenty wins in one comparison involved a losing proposal that could not be applied. An interface that lets the writer identify an edit without transcribing source text would help separate the effect of the evidence from the cost of exact matching.
 

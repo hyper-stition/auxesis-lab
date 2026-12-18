@@ -1,33 +1,34 @@
-[![AUXESIS: the science of systems that get better at getting better.](auxesis.jpg)](https://auxesis.feint.cc/)
+[![AUXESIS — When incomplete information suffices for decision, control, and learning.](auxesis.jpg)](https://auxesis.feint.cc/)
 
-Today's AI is **prosthetic**. It scales on fixed benchmarks, but pull out the human scaffolding or shift the environment and it cannot repair its own blind spots. Biology solved recursive intelligence long ago: activity physically remakes the machinery of learning. AUXESIS turns that principle into hard math ([Papers I–VI](#papers)) and causal evaluations for agents that acquire, repair and transfer their own investigative capabilities. Call that **auxetic**.
+AUXESIS studies how living systems acquire new abilities while retaining the ones they already have. One question is how a learner comes to recognise where to look for information in an unfamiliar task.
 
-The first result is a no-go theorem about evaluators. An AI can match a rival on every prescribed exam and still lose 64-to-1 when it gets to choose the question (100% vs 1.5625%, Paper VI §5). Make it strictly better on every single exam question and it still loses 7-to-1 (71/512, about 13.9%, against 100%, Paper VI §8). An exam that averages over questions fixed in advance cannot see which answers are jointly available to the investigator.
+This repository contains [six papers](#papers), the [Withdrawal Test](experiments/self_repair_demo/README.md), the data from a study of 100 software bugs, and [Python code for testing AI models](HARNESS.md). In the [AUXESIS Lab](https://auxesis.feint.cc/lab/), you can [try the grid from Paper VI](https://auxesis.feint.cc/lab/#theorem) or [inspect the code, proposed fixes and test results from all 900 attempts](https://auxesis.feint.cc/lab/#replay). The [calculations run offline](#reproduce-the-calculation).
 
-So who actually gets better at investigating? That is what the **Withdrawal Test** is for. One simulated instrument world, three agents: Frozen, Prosthetic, Auxetic. An instrument drifts silently, then all human scaffolding is withdrawn and a failure nobody has seen before hits the other one. In the scripted reference run, Auxetic holds 81.38% after withdrawal while Prosthetic falls to 50.06%, which is chance; Auxetic paid 4.55 points of upkeep while everything was calibrated. One command runs it in seconds with no API calls; a live mode lets you plug in your own model.
+## Results in brief
 
-**Start here:** [60-second widget](https://auxesis.feint.cc/#benchmark-blindness) · Paper VI ([online](https://auxesis.feint.cc/papers/auxesis/paper.pdf) · [in this repo](research/paper-vi/paper.pdf)) · [Withdrawal Test](experiments/self_repair_demo/) · [AUXESIS Lab](https://auxesis.feint.cc/lab/)
+[Interactive example](https://auxesis.feint.cc/#benchmark-blindness) · Paper VI ([online](https://auxesis.feint.cc/papers/auxesis/paper.pdf) · [in this repo](research/paper-vi/paper.pdf)) · [Withdrawal Test](experiments/self_repair_demo/README.md) · [AUXESIS Lab](https://auxesis.feint.cc/lab/)
+
+In Paper VI §5, two rank-eight information structures supply eight bits each and tie on every prescribed linear exam under optimal exact scoring. When the investigator may choose which linear list to complete after seeing the evidence, the scores on the specified menu are 100% and 1.5625%, a ratio of 64 to 1.
+
+In §8 the structure that scores lower on that menu also receives a complete observation with independent probability *h* = 1/8 on each trial. Under the uniform prior and optimal exact scoring, it then strictly outperforms its rival on every nonconstant deterministic finite label. On the rival’s choice menu it scores 71/512 against 1, a ratio of about 7 to 1 in favour of the rival.
+
+In the [coding replay](#ai-coding-experiment), with Claude Sonnet 5.5 writing the patches, 77 of 100 passed using GPT-6.2 Sol’s search evidence, compared with 58 using Claude Haiku 5.5’s (+19 percentage points; Holm-adjusted *p* = 0.00046). With Sol searching and Haiku writing, 71 passed, compared with 58 when Haiku searched and Sonnet wrote (+13 percentage points). The latter comparison changes both roles and is descriptive.
+
+The [Withdrawal Test](experiments/self_repair_demo/README.md) compares diagnostic policies that share a fixed reading budget. The checked-in numbers come from scripted policies run over 256 paired worlds. After the host stops supplying corrections and the response of one instrument reverses, the adaptive self-calibrating policy scores 81.38%, compared with 50.06% for the policy that retains the last host correction. During the calibrated phase the self-calibrating policy scores 82.20%, 4.55 percentage points below the host-corrected policy. The control that starts refitting when signalled at withdrawal matches the adaptive policy in the final phase (+0.16 pp; paired 95% CI [−0.05, +0.38] pp). Live API execution is wired in [`live.py`](experiments/self_repair_demo/live.py); no live results are included.
 
 ```sh
 python experiments/self_repair_demo/run_demo.py
 ```
 
-[![Withdrawal curve: Frozen, Prosthetic and Auxetic agents across normal diagnosis, silent drift and withdrawal of scaffolding](experiments/self_repair_demo/results/withdrawal_curve.png)](experiments/self_repair_demo/README.md)
+With NumPy installed, the command runs offline and writes the results. It also writes the chart if Matplotlib is installed.
 
-**AUXESIS is a research programme on how living systems acquire new abilities whilst retaining the ones they already have.** One ability we study is learning where to look for information when faced with an unfamiliar problem.
+[![Withdrawal Test results: when instrument A drifts, accuracy drops for the fixed-calibration policy. After host updates stop and instrument B’s response reverses, accuracy for the fixed-calibration and host-corrected policies is near 50%, while the self-calibrating policy returns to about 81%.](experiments/self_repair_demo/results/withdrawal_curve.png)](experiments/self_repair_demo/README.md)
 
-This repository contains [six papers](#papers), the [Withdrawal Test](experiments/self_repair_demo/README.md), the data from a study of 100 software bugs, and [Python code for testing AI models](HARNESS.md). In the [AUXESIS Lab](https://auxesis.feint.cc/lab/), you can [try the grid from Paper VI](https://auxesis.feint.cc/lab/#theorem) or [inspect the code, proposed fixes and test results from all 900 attempts](https://auxesis.feint.cc/lab/#replay). The [calculations run offline](#reproduce-the-calculation).
+*Diagnostic accuracy by episode across 256 paired worlds. The line labels correspond to the policy identifiers in the [Withdrawal Test README](experiments/self_repair_demo/README.md#one-world-three-agents).*
 
 ## AI coding experiment
 
-Fixing a bug involves finding the relevant code and knowing how to change it. To measure how much the search mattered, we asked Claude Sonnet 5.5 to fix the same 100 bugs twice, using code that two other models had found.
-
-When Claude Haiku 5.5 did the search, **58 of Sonnet’s fixes passed the tests**. When GPT-6.2 Sol did the search, **77 passed**.
-
-[Compare the two attempts on a bug in SymPy](https://auxesis.feint.cc/lab/#replay/sympy__sympy-15017/OS/HS). An array contained one number, but `len()` returned zero.
-
-- **Haiku** found the function that returned the length. Sonnet added a special case to return one. Three of four tests passed.
-- **Sol** also found the code that calculated the length when the array was created. Sonnet changed that calculation. All four tests passed.
+[One SymPy case](https://auxesis.feint.cc/lab/#replay/sympy__sympy-15017/OS/HS) concerned a one-element array for which `len()` returned zero. With Haiku’s search, Sonnet added a special case to the function that returned the length, passing three of four tests. Sol’s search also found the code that calculated the length at creation. The patch that changed this calculation passed all four tests.
 
 ### Replay the experiment
 
@@ -41,8 +42,7 @@ That gave us nine attempts per bug. Each number below is the **number of patches
 | Sonnet | 66 | **72** | 81 |
 | Sol | 71 | **77** | 77 |
 
-- **Routing trade-off:** Haiku with Sol’s search nearly matched Sonnet’s self-replay (71% vs 72%). With Haiku’s search held fixed, switching the writer from Haiku to Sonnet added zero net passes (58% each).
-- **Formatting confound:** Requiring exact formatting for both search commands and patches (`strict_both`) changes Sonnet’s self-replay from **72% to 5%** and Sonnet search → Sol writer from **81% to 10%**. Sol’s self-replay stays at **77%**. These are the same attempts under a stricter scoring rule.
+With Haiku’s search held fixed, the Haiku and Sonnet writers each produced 58 passing patches out of 100. Requiring exact formatting for both search commands and patches (`strict_both`) reduced Sonnet’s self-replay from 72% to 5% and the Sonnet-search, Sol-writer pairing from 81% to 10%. Sol’s self-replay remained at 77%. These figures rescore the same attempts under a stricter rule.
 
 [Inspect all 900 attempts](https://auxesis.feint.cc/lab/#replay) · [Download the data](data/cases.json) · [Test your own models](HARNESS.md)
 
@@ -65,9 +65,9 @@ We assigned the models every bug. If they could inspect a project first and **ch
 
 [Try the grid experiment](https://auxesis.feint.cc/lab/#theorem). You get one point for reporting all three digits in one column of a hidden grid. We show you a randomly selected column. If you can choose which column to report, you can always score by naming the one you saw. If we ask for column 1, you may have to guess.
 
-Now suppose we offer you a coin flip instead. Heads, you see the whole grid. Tails, you see one random row. For **any column we assign in advance**, taking the offer improves your odds from 50% to 75%. If you can choose a column after seeing the clue, taking the same offer cuts your odds from 100% to 75%.
+An alternative instrument reveals the whole grid with probability 1/2 and otherwise reveals a random row. Its success probability is 75% for either report rule. The column instrument scores 50% on an assigned column and 100% when the column is chosen after observation.
 
-[Paper VI, §8](research/paper-vi/paper.pdf) proves a stronger result. In a larger example, one way of gathering information gives better odds on every question with a single correct answer that varies from case to case. Yet the other can win by nearly 100 percentage points when you may choose which question to answer. The comparison assumes equally likely cases, optimal guesses and credit only for exact answers.
+[Paper VI, §8](research/paper-vi/paper.pdf) proves a stronger result. In a larger example, one way of gathering information gives better odds on every question with a single correct answer that varies from case to case. When you may choose which question to answer, the other way has the advantage on its own menu. The advantage approaches 100 percentage points in the limiting family of examples. The comparison assumes equally likely cases, optimal guesses and credit only for exact answers.
 
 ## Reproduce the calculation
 
