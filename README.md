@@ -2,13 +2,16 @@
 
 **Miles Shelley · [FEINT Research](https://feint.cc/)** &nbsp; · &nbsp; [Read the papers](https://auxesis.feint.cc/#papers) &nbsp; · &nbsp; [Download the dossier](https://auxesis.feint.cc/auxesis-research.zip) &nbsp; · &nbsp; [Cite](CITATION.cff)
 
-A tissue can recover from an injury and lose the capacity to recover from the next one. How would we recognise the converse: an organism that appears to have returned to its former condition, yet has acquired a capacity it never had?
+A tissue that heals once may fail to heal a second time. To find out whether it has recovered the ability to repair itself, we would have to observe its response to another injury. [The first paper](papers/capacity/paper.pdf) asks what has to survive the replacement of the tissue’s original cells for that second repair to succeed.
 
-In a [study of imprinting](https://www.nature.com/articles/ncomms2088#Fig7), chicks given a thyroid hormone on day four could learn a preference on day eight. Giving the hormone just before training on day eight failed. Throughout the intervening four days the birds had been kept in darkness. Whatever the earlier treatment had done for them, it could hardly have improved their memory of an object they had yet to see.
+[The sixth paper](research/paper-vi/paper.pdf) asks whether a temporary change in metabolism could leave a person better able to learn weeks later. There is a simple way to rule out one explanation for an improvement: **wait until those weeks have elapsed before inventing the lesson**. The participant could then have benefited from the earlier experience without having had any opportunity to practise or remember the answer. [The proposed human study](PROGRAMME.md#a-biological-prediction-that-could-fail) measures which clues people choose to inspect when they first put the lesson to use.
 
-[Paper VI](research/paper-vi/paper.pdf) takes that interval seriously. In the proposed human experiment, even the content of the lesson is determined *after* the physiological episode has passed. The mathematical problem is to detect a change in what the learner can find out when the choice of what to investigate is left to the learner.
+The examples below let you change two things usually held fixed in a test: who chooses the question, and who gathers the evidence.
 
-[Biological sources, proposed experiments and open problems](PROGRAMME.md) · [Interactive calculation](https://hyper-stition.github.io/auxesis-lab/#theorem) · [Replay Matrix](https://hyper-stition.github.io/auxesis-lab/#replay) · [Use another harness](HARNESS.md)
+* [Give the first column of a grid, or give any column.](https://hyper-stition.github.io/auxesis-lab/#theorem) The reader who wins 75% to 50% under the first instruction loses 75% to 100% under the second. You can see exactly which digits each reader knows.
+* [Give the same model the same bug report, but change the files it can read.](https://hyper-stition.github.io/auxesis-lab/#replay) Claude Sonnet fixed 58 of 100 bugs with the material Haiku collected and 77 with the material Sol collected. [Compare the two patches for one bug](https://hyper-stition.github.io/auxesis-lab/#replay/sympy__sympy-15017/OS/HS) or [run the comparison with your own models](HARNESS.md).
+
+[Biological sources and open problems](PROGRAMME.md) · [Run the calculations locally](#reproduce-the-calculation) · [Software repair results](#replay-the-experiment)
 
 ## Papers
 
@@ -32,19 +35,34 @@ python demo.py
 python auxesis.py
 ```
 
-**[The board](https://hyper-stition.github.io/auxesis-lab/#theorem).** Every row and column of a three-by-three grid contains an even number of ones. A reads two cells in a random row, B two in a random column. Their optimal exact scores agree on all 67 fixed linear target spaces. Now let A see the entire board on half the trials. For each of the 65,534 nonconstant yes-or-no questions about the grid, A is strictly more likely to be right. Ask instead for *any complete column*, and B wins 100% to 75%. [The program](demo.py) enumerates every question on all 16 boards.
+**`demo.py`** works through every possible grid in [the first example](https://hyper-stition.github.io/auxesis-lab/#theorem). Each row and column contains zero or two ones, so a row beginning `1 0` must end in `1`. One reader sees a random row, the other a random column. On half the rounds the row reader also gets to see the entire grid.
 
-**[The general result](research/paper-vi/paper.pdf#page=1).** Section 8 constructs a family in which A wins on every nonconstant deterministic single-answer test, including nonlinear tests with any finite number of labels. Under a uniform prior, optimal decoding and exact scoring, A’s advantage in information tends to zero bits while B’s advantage on a verifiable choice of questions tends to one. At equal information, the eight-bit example gives 100% against 1.5625% on a choice of 65,536 lists. Two bytes identify the list; a third supplies the answer.
+| What the examiner asks for | Row reader, with the extra look | Column reader |
+|---|---:|---:|
+| Give all three digits of **the first** column | 75% | 50% |
+| Name **any** column and give all three digits | 75% | 100% |
+
+The row reader knows one digit of every column. Whichever column they pick, two equally likely ways of filling it in remain. They get half of those guesses right, plus every round on which they see the whole grid. The column reader knows one column in full. On the first test that happens to be the required column one time in three; otherwise the reader must guess among four possible columns. On the second test the reader can always report the column they saw.
+
+Could the examiner restore the column reader’s advantage by asking a particularly clever yes-or-no question? There are only 16 legal grids, so we can try every way of dividing them into a “yes” set and a “no” set. The row reader does better on **all 65,534** divisions with at least one grid on each side.
+
+[Section 8 of Paper VI](research/paper-vi/paper.pdf) proves a stronger result for a different family of examples. One reader can be more likely to answer correctly on every fixed question with a unique answer, even when there are more than two possible answers. Yet the other reader can win by nearly 100 percentage points when allowed to choose which question to answer. Both readers use the best possible rule for their observations, all hidden states are equally likely, and only exact answers score.
+
+**`auxesis.py`** reads the saved test results for 900 proposed patches and reconstructs the table below. It runs neither the models nor their code.
 
 ## Replay the experiment
 
 [Inspect a single bug](https://hyper-stition.github.io/auxesis-lab/#replay/sympy__sympy-15017/OS/HS) · [All 900 trials](https://hyper-stition.github.io/auxesis-lab/#replay) · [Methods and data](data/README.md)
 
-The usual way to compare two readers is to give them the same text. In software repair that precaution removes a large part of the work: deciding what to read. On 100 selected SWE-bench Verified tasks, each investigator had eight read-only actions. We retained the source spans and test output, removed the investigator’s commentary, and gave each record to a fresh instance of every writer. Each writer could submit one patch.
+In [SymPy issue 15017](https://hyper-stition.github.io/auxesis-lab/#replay/sympy__sympy-15017/OS/HS), `len(sympy.Array(3))` returned zero even though iterating over the array produced one item. Haiku sent Sonnet the 31 lines around `__len__`. Sonnet added a special case there to return one. The patch applied, but a test of array construction still failed.
+
+Sol also retrieved the code that **calculated the length when the array was created**. This time Sonnet changed that calculation in both the dense and sparse array implementations. All four selected tests passed. The two attempts had the same bug report and the same model writing the fix.
+
+This was one of 100 selected SWE-bench Verified bugs. On each bug, three models could each take up to eight actions to search the repository, read files or run tests. We saved the lines read and the test output, then discarded the model’s commentary. Each of the three models got a fresh attempt to write a patch from each of the three records, with no further access to the repository.
 
 **Patches passing the selected regression and control tests, out of 100.**
 
-| Investigator ↓ / Writer → | Claude Haiku 5.5 | Claude Sonnet 5.5 | GPT-6.2 Sol |
+| Searched the repository ↓ / Wrote the patch → | Claude Haiku 5.5 | Claude Sonnet 5.5 | GPT-6.2 Sol |
 |---|---:|---:|---:|
 | Claude Haiku 5.5 | 58 | 58 | 69 |
 | Claude Sonnet 5.5 | 66 | 72 | 81 |
@@ -52,7 +70,7 @@ The usual way to compare two readers is to give them the same text. In software 
 
 With Sonnet writing both patches, switching from Haiku’s evidence to Sol’s turned 20 failures into successes and one success into a failure. The paired difference was **+19 percentage points** (95% CI +10.5 to +27.2; Holm-adjusted *p* = 0.00046). In eleven of those twenty wins, the losing patch applied and failed a regression. In nine, it never applied. The difference therefore includes the writer’s ability to reproduce the exact text of an edit.
 
-These are the [recovery results](data/RECOVERY.md). A quota interruption affected 38 bugs in the [original run](data/PRIMARY.md). The recovery reused 713 of the 900 cells; the two tables share observations. The Windows-native test subset differs from official SWE-bench grading. `python auxesis.py` reconstructs the table and 18 paired comparisons from the archived outcomes without executing generated patches.
+A provider quota interrupted work on 38 bugs in the [original run](data/PRIMARY.md). The [completed analysis](data/RECOVERY.md) retained 713 of the original 900 attempts and filled the gaps, rerunning writers when the material they received changed. The two reports therefore share most of their data. We used a subset of tests that ran on Windows, so these scores cannot be compared directly with the official SWE-bench leaderboard.
 
 ## Use your own models
 

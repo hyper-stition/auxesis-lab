@@ -29,10 +29,18 @@ for (let f=1;f<65535;f++) {
   const key=errors(A,f)*64+errors(B,f);
   histogram.set(key,1+(histogram.get(key)||0));
 }
-let world=9, line=0;
+// The illustration cycles through all 16 grids and all three line positions.
+let world=6, line=1;
+const position=['first','middle','last'];
+const legalColumns=['000','011','101','110'];
 function deal() {
+  const row=rows[line].map(mask=>bit(world,mask)).join('');
+  const col=cols[line].map(mask=>bit(world,mask)).join('');
+  const possible=legalColumns.filter(value=>value[line]===row[0]);
+  $('example').textContent=`The row reader knows the ${position[line]} digit of the first column is ${row[0]}. Both ${possible.join(' and ')} fit. The column reader can give the ${position[line]} column exactly: ${col}.`;
   for (const [id,family] of [['rowboard',rows],['colboard',cols]]) {
     const g=$(id); g.replaceChildren();
+    g.setAttribute('aria-label',family===rows?`The ${position[line]} row is ${row}.`:`The ${position[line]} column is ${col}.`);
     for (const mask of rows.flat()) {
       const i=family[line].indexOf(mask);
       const cell=node('span',i<0?'·':bit(world,mask),i<0?'':i===2?'inferred':'seen');
@@ -48,13 +56,21 @@ function reversal() {
     if(diff>0) wins+=n;
     if(!diff) ties+=n;
   }
-  $('percent').textContent=h+'%';$('wins').textContent=wins.toLocaleString('en-US');
-  $('split').textContent=`B wins ${(65534-wins-ties).toLocaleString('en-US')} · ${ties.toLocaleString('en-US')} tied`;
-  $('bars').replaceChildren();
-  for(const [name,value] of [['A',50+h/2],['B',100]]) {
-    const bar=node('div',undefined,'bar '+name.toLowerCase()), track=node('div'), fill=node('i');
-    fill.style.width=value+'%'; track.append(fill);bar.append(node('b',name),track,node('b',value+'%'));$('bars').append(bar);
-  }
+  const correct=50+h/2;
+  $('percent').textContent=h+'%';
+  $('fixedRow').textContent=$('anyRow').textContent=correct+'%';
+  $('calculation').textContent=h===100
+    ? 'The row reader now sees every digit on every round. Being allowed to choose a column no longer helps either reader beat the other.'
+    : 'With one row visible, every column has two equally likely answers. '+(h===0
+      ? 'Choosing a different column still leaves a 50% chance of guessing correctly.'
+      : `The row reader is always right with the full grid and right half the time without it: ${h}% + ½ × ${100-h}% = ${correct}% on either test.`);
+  const fmt=n=>n.toLocaleString('en-US');
+  const losses=65534-wins-ties;
+  $('binary').textContent=wins===65534
+    ? `At ${h}%, the row reader is more likely to be right on all 65,534 questions. `+(h===100
+        ? 'Both readers can still report a column of their choice without error.'
+        : `Yet when each reader chooses a column, the column reader scores 100% against ${correct}%.`)
+    : `At ${h}%, the row reader does better on ${fmt(wins)} questions, the column reader on ${fmt(losses)}. They tie on ${fmt(ties)}.`;
 }
 $('subsidy').oninput=reversal;
 for(const b of document.querySelectorAll('[data-p]')) b.onclick=()=>{$('subsidy').value=b.dataset.p;reversal();};
@@ -62,7 +78,14 @@ function scale() {
   const k=+$('rank').value, h={small:2**(1-k/2),zero:0,half:0.5}[$('regime').value];
   const a=h+(1-h)*2**(2-k), out=$('large'); out.replaceChildren();$('rankvalue').textContent=k;
   const fmt=x=>Number(x.toPrecision(7)).toString();
-  for(const [key,val] of [['Extra information',fmt(h*k)+' bits'],['A on B’s menu',fmt(a*100)+'%'],['B on its menu','100%'],['All single-answer tests',h>2**(-k/2)?'A wins':'No guarantee']]) {
+  for(const [key,val] of [
+    ['Questions to choose from',(1n<<BigInt(2*k)).toLocaleString('en-US')],
+    ['A sees both numbers',fmt(h*100)+'% of rounds'],
+    ['Extra information for A, on average',fmt(h*k)+(h*k===1?' bit':' bits')],
+    ['A chooses a question',fmt(a*100)+'% correct'],
+    ['B chooses a question','100% correct'],
+    ['A beats B on every fixed nonconstant question',h>2**(-k/2)?'Guaranteed':'Not guaranteed']
+  ]) {
     const div=node('div',undefined,'stat');div.append(node('span',key),node('b',val));out.append(div);
   }
 }
@@ -70,9 +93,10 @@ $('rank').oninput=scale;$('regime').onchange=scale;
 deal();reversal();scale();
 
 const names={H:'Haiku',S:'Sonnet',O:'Sol'}, arms=Object.keys(names);
-const label=k=>`${names[k[0]]} → ${names[k[1]]}`;
+const label=k=>`${names[k[0]]} searched, ${names[k[1]]} wrote`;
 const keys=arms.flatMap(a=>arms.map(b=>a+b));
-let records, visible=[], selected='OS', current='sympy__sympy-15017', loading=false;
+const example={id:'sympy__sympy-15017',selected:'OS',baseline:'HS'};
+let records, visible=[], selected=example.selected, current=example.id, loading=false;
 function score(c,k) {
   const rule=$('strict').value, cell=c.cells[k];
   if(['both','action'].includes(rule)&&!c.readers[k[0]].strict) return 0;
@@ -90,20 +114,40 @@ function subset() {
 function matrix() {
   const base=$('baseline').value, cases=subset(), n=cases.length, table=$('matrix');
   while(table.rows.length) table.deleteRow(0);
-  const head=table.insertRow();head.append(node('th','Source'),...arms.map(i=>node('th',names[i])));
+  const head=table.insertRow();head.append(node('th','Search'),...arms.map(i=>node('th',names[i])));
+  const counts={};
   for(const i of arms) {
     const row=table.insertRow();row.append(node('th',names[i]));
     for(const w of arms) {
-      const k=i+w, count=cases.reduce((v,c)=>v+score(c,k),0), pct=n?Math.round(count*100/n):0;
-      const btn=node('button');btn.setAttribute('aria-pressed',k===selected);btn.setAttribute('aria-label',`${label(k)}: ${count} of ${n}`);
-      btn.append(node('b',n?pct+'%':'—'),node('span',`${count} / ${n}`));btn.style.setProperty('--shade',`hsl(156 28% ${97-pct*.23}%)`);
-      btn.onclick=()=>{selected=k;matrix();};row.insertCell().append(btn);
+      const k=i+w, count=cases.reduce((v,c)=>v+score(c,k),0), pct=n?100*count/n:0;
+      counts[k]=count;
+      const btn=node('button');btn.setAttribute('aria-pressed',k===selected);btn.setAttribute('aria-label',`${label(k)}: ${count} of ${n} passed`);
+      btn.append(node('b',n?`${+pct.toFixed(1)}%`:'—'),node('span',`${count} / ${n}`));btn.style.setProperty('--shade',`hsl(156 28% ${97-pct*.23}%)`);
+      btn.onclick=()=>{
+        selected=k;
+        matrix();
+        table.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+      };
+      row.insertCell().append(btn);
     }
   }
-  const diffs=cases.map(c=>score(c,selected)-score(c,base)), wins=diffs.filter(x=>x>0).length, losses=diffs.filter(x=>x<0).length;
-  const d=n?(wins-losses)*100/n:0;
-  const count=(v,word)=>`${v} ${word}${v===1?'':word==='loss'?'es':'s'}`;
-  $('comparison').replaceChildren(node('b',label(selected)),node('div',n?`${d>0?'+':''}${+d.toFixed(1)} pp`:'—','big'),node('div',`${count(wins,'win')} · ${count(losses,'loss')} · ${count(n-wins-losses,'tie')}`),node('div',n?`p = ${+exact(wins,losses).toPrecision(4)}`:'No matched tasks'));
+  $('selectedPair').textContent=`Selected: ${label(selected)}`;
+  const out=$('comparison');
+  if(!n) {
+    out.textContent='No bugs match these filters. Choose another repository or include all bug reports.';
+  } else if(base===selected) {
+    out.textContent='Both selections refer to the same patches. Choose a different result to compare.';
+  } else {
+    const both=cases.reduce((sum,c)=>sum+(score(c,selected)&&score(c,base)?1:0),0);
+    const wins=counts[selected]-both, losses=counts[base]-both;
+    const diff=+((wins-losses)*100/n).toFixed(1);
+    const difference=diff===0?'Same pass rate':`${diff>0?'+':''}${diff} percentage point${Math.abs(diff)===1?'':'s'}`;
+    out.replaceChildren(node('strong',`${counts[selected]} vs ${counts[base]} passed out of ${n}`),node('div',difference));
+    for(const [desc,value] of [['Only the selected patch passed',wins],['Only the other patch passed',losses],['Both passed',both],['Both failed',n-both-wins-losses]]) {
+      const stat=node('div',undefined,'stat');stat.append(node('span',desc),node('b',value));out.append(stat);
+    }
+    out.append(node('p',`Exact McNemar test, two-sided: p = ${+exact(wins,losses).toPrecision(4)}`,'fine'));
+  }
   filterCases();
 }
 function filterCases() {
@@ -120,13 +164,22 @@ function filterCases() {
 function fold(title,open=false) {
   const d=node('details');d.open=open;d.append(node('summary',title));return d;
 }
+const failureText={
+  pytest_regression_fail:'The patch applied but failed a test for the reported bug.',
+  no_blocks:'The reply contained no edit to apply.',
+  ambiguous_match:'The text to replace appeared in more than one place.',
+  no_match:'The text to replace did not match the file.',
+  malformed_block:'The edit was incomplete or incorrectly formatted.',
+  missing_file:'The proposed edit named a file that was not found.'
+};
 function card(c,k,heading) {
   const info=c.readers[k[0]], x=c.cells[k], ok=score(c,k), cv=info.coverage;
   const section=node('article',undefined,'card'+(ok?'':' lost'));
-  section.append(node('div',heading+' / '+(ok?'Pass':'Fail'),'flag '+(ok?'pass':'fail')),node('h3',label(k)),node('p',`${info.turns} turns · files ${cv.files_hit}/${cv.files_total} · hunks ${cv.hunks_hit}/${cv.hunks_total}`,'fine'));
-  const outcome=x.failure?x.failure.replaceAll('_',' '):!ok?'Passed pytest; excluded by strict scoring':'All selected tests passed';
-  section.append(node('p',outcome),node('p',`Strict actions: ${info.strict?'yes':'no'} · Strict patch: ${x.strict?'yes':'no'}`,'fine'));
-  const packet=fold(`Evidence · ${info.packet.snippets.length} spans, ${info.packet.tests.length} traces`);
+  section.append(node('div',heading+' / '+(ok?'Passed':'Failed'),'flag '+(ok?'pass':'fail')),node('h3',label(k)));
+  const outcome=x.failure?failureText[x.failure]:!ok?'The tests passed, but the reply failed the chosen format requirement.':'All selected tests passed.';
+  section.append(node('p',outcome));
+  const packet=fold('Code and test output the writer received');
+  if(!info.packet.snippets.length&&!info.packet.tests.length) packet.append(node('p','Only the bug report was available to the writer.'));
   for(const s of info.packet.snippets) {
     const url=`https://github.com/${c.repo}/blob/${c.commit}/${s.path}#L${s.start}-L${s.end}`;
     packet.append(link(`${s.path}:${s.start}–${s.end} ↗`,url),node('pre',s.text));
@@ -135,12 +188,15 @@ function card(c,k,heading) {
   const patch=fold(x.applied?'Applied patch':'Unapplied proposal',true), text=x.diff||x.candidate;
   if(text) {
     const pre=node('pre');for(const l of text.split('\n')) pre.append(node('span',l||' ',l.startsWith('+')?'plus':l.startsWith('-')?'minus':''));patch.append(pre);
-  } else patch.append(node('p','No complete edit block returned.','fine'));
+  } else patch.append(node('p','No complete edit was available.','fine'));
   const tests=fold(x.applied?`Test outcomes · pytest exit ${x.code}`:'Tests · not run',true);
   for(const [kind,ids] of [['Regression',c.regressions],['Control',c.controls]]) for(const id of ids) {
     const state=x.states[id]||(x.applied?'no result':'not run');tests.append(node('div',`${kind} · ${state}\n${id}`,'testrow '+(state==='passed'?'pass':'fail')));
   }
-  section.append(packet,patch,tests);return section;
+  const search=fold('What did the search cover?');
+  search.append(node('p',`Search turns: ${info.turns}. Files from the reference fix that ${names[k[0]]} read: ${cv.files_hit} of ${cv.files_total}. Sections of code changed in that fix that the search covered in full: ${cv.hunks_hit} of ${cv.hunks_total}. The tests also accept different solutions.`),
+    node('p',`Exact reply format: search ${info.strict?'yes':'no'}, patch ${x.strict?'yes':'no'}.`,'fine'));
+  section.append(packet,patch,tests,search);return section;
 }
 function detail() {
   current=$('case').value;const index=visible.findIndex(c=>c.id===current),c=visible[index],box=$('detail');
@@ -148,7 +204,7 @@ function detail() {
   if(!c) {box.replaceChildren(node('p','No bugs match. Clear the search or change the filters.'));return;}
   const issue=node('div',undefined,'issue'),text=fold('Full issue and base revision');
   text.append(link(`${c.repo} · ${c.commit.slice(0,10)} ↗`,`https://github.com/${c.repo}/tree/${c.commit}`),node('pre',c.issue));
-  issue.append(node('div',c.id,'label'),node('h3',c.issue.split('\n')[0]),text);
+  issue.append(node('div',c.id,'label'),node('h3',c.issue.split('\n')[0].replaceAll('`','')),text);
   const cards=node('div',undefined,'paired');cards.append(card(c,selected,'Selected'),card(c,$('baseline').value,'Comparison'));box.replaceChildren(issue,cards);
   if(location.protocol.startsWith('http')&&!$('replay').hidden) history.replaceState(null,'',`#replay/${current}/${selected}/${$('baseline').value}`);
 }
@@ -168,7 +224,12 @@ async function load() {
 }
 $('json').onchange=async e=>{if(e.target.files[0]) ready(JSON.parse(await e.target.files[0].text()));};
 for(const k of keys) $('baseline').append(option(k,label(k)));
-$('baseline').value='HS';
+$('baseline').value=example.baseline;
+$('worked').onclick=()=>{
+  for(const id of ['repo','mention','strict','result']) $(id).selectedIndex=0;
+  $('search').value='';current=example.id;selected=example.selected;$('baseline').value=example.baseline;
+  matrix();$('detail').scrollIntoView({block:'start'});
+};
 for(const id of ['repo','mention','strict','baseline']) $(id).onchange=matrix;
 $('search').oninput=filterCases;$('result').onchange=filterCases;$('case').onchange=detail;
 $('prev').onclick=()=>{$('case').selectedIndex--;detail();};$('next').onclick=()=>{$('case').selectedIndex++;detail();};
@@ -176,6 +237,7 @@ function route() {
   const [page,id,a,b]=location.hash.slice(1).split('/');
   if(page==='papers') return location.replace('https://auxesis.feint.cc/#papers');
   const name=page==='replay'?'replay':'theorem';
+  document.title=(name==='replay'?'Software repairs':'Choosing a column')+' · AUXESIS Paper 06';
   for(const tab of document.querySelectorAll('main > section')) tab.hidden=tab.id!==name;
   for(const a of document.querySelectorAll('nav a')) {if(a.hash==='#'+name) a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
   if(name==='replay') {

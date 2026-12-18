@@ -24,13 +24,15 @@ nav a { padding: 12px 0 }
 nav a[aria-current], nav a:hover, header a:hover { text-decoration: underline }
 footer { justify-content: space-between; flex-wrap: wrap; border-top: 1px solid #111; padding: 22px 0 44px; margin-top: 40px; font-size: 15px }
 h1, h2, h3, p { margin: 0; font-weight: 400 }
-h1 { font-size: clamp(42px, 6vw, 72px); line-height: 1.04; letter-spacing: -.035em; margin: 12px 0 20px }
+h1 { font-size: clamp(39px, 5.6vw, 64px); line-height: 1.04; letter-spacing: -.035em; margin: 0 0 20px; text-wrap: balance }
+main > section { scroll-margin-top: 140px }
 h2 { font-size: 32px; letter-spacing: -.015em; line-height: 1.15 }
 h3 { font-size: 24px; line-height: 1.16 }
 .intro { padding: 42px 0 26px }
 .intro p { max-width: 36em; font-size: clamp(19px, 2vw, 23px) }
-.eyebrow, .label, caption, .flag { font-size: 15px; line-height: 1.45; letter-spacing: .07em; text-transform: uppercase }
-.fine, .line { font-size: 16px; color: #444 }
+.intro p + p, .instrument p, .questions p, #study h2 + p, .casehead + p { margin-top: 12px }
+.label, .flag { font-size: 15px; letter-spacing: .06em; overflow-wrap: anywhere }
+.fine, .legend { font-size: 16px; color: #444 }
 .fine { margin-top: 12px }
 .instrument, .scale, .matrix-panel, .paired { display: grid; grid-template-columns: 1fr 1.15fr; gap: 32px; margin: 10px 0 18px }
 .instrument { border-block: 1px solid #111; gap: 0 }
@@ -47,30 +49,36 @@ h3 { font-size: 24px; line-height: 1.16 }
 .grid .inferred { background: white; box-shadow: inset 0 0 0 2px currentColor; color: var(--a) }
 #colboard .inferred { color: var(--b) }
 .small, .presets button { padding: 5px 9px; font-size: 15px }
-.small { display: block; margin: auto }
+.small { display: block; margin: 16px auto 0 }
+#worked { margin-left: 0 }
 .slider, .casehead { justify-content: space-between }
+.slider { margin-top: 14px }
 .slider output { font-size: 24px }
 input[type=range] { width: 100%; accent-color: #222; padding: 0; margin: 14px 0 }
 .presets { display: flex; flex-wrap: wrap; gap: 7px }
-.big { font-size: 58px; line-height: 1; letter-spacing: -.03em; margin: 22px 0 0 }
-.rule { border-top: 1px solid var(--line); margin: 20px 0 }
-.bar { display: grid; grid-template-columns: 16px auto 65px; align-items: center; gap: 10px; margin-top: 10px }
-.bar div { height: 12px; background: #eee }
-.bar i { display: block; height: 100%; background: currentColor }
-.bar b { text-align: right }
-.note { padding-bottom: 20px; border-bottom: 1px solid var(--line) }
+.scores { margin: 20px 0; border-collapse: collapse; line-height: 1.25 }
+.scores th, .scores td { text-align: center; padding: 9px 4px; border-bottom: 1px solid var(--line) }
+.scores th:first-child { text-align: left; width: 44%; padding-left: 0 }
+.scores td { font-size: 23px }
+.scores thead { background: #f3f5f1 }
+.scores thead th:first-child { padding-left: 6px }
+.questions { margin-top: 40px }
+.questions p, .casehead + p { max-width: 43em }
+.result { font-size: 21px }
+.note { margin-top: 18px; padding-bottom: 16px; border-bottom: 1px solid var(--line) }
 summary { text-decoration: underline; text-underline-offset: .17em }
 .note p, .scale p { margin: 14px 0 }
 .scale { align-items: center; margin: 40px 0 }
 .scalecontrol, .contrast { background: #f3f5f1 }
-.scale h2 { margin-top: 12px }
+.scalecontrol .slider { margin-top: 0 }
+.scalecontrol .note { padding: 0; border: 0 }
 .scalecontrol select, .contrast select { width: 100%; margin: 6px 0 12px }
-.stat { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: 6px; border-top: 1px solid var(--line); padding: 9px 0; font-size: 17px }
+.stat { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: 6px; border-top: 1px solid var(--line); padding: 9px 0; font-size: 17px; overflow-wrap: anywhere }
 .next { display: block; border-top: 1px solid var(--line); padding-top: 24px; font-size: 22px }
 .filters { display: flex; gap: 14px; margin: 16px 0 }
 .filters label { flex: 1; min-width: 0 }
 .filters select, .filters input { display: block; width: 100%; margin-top: 6px; font-size: 16px }
-.matrix-panel { grid-template-columns: 1.5fr 1fr; gap: 23px }
+.matrix-panel { grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); gap: 23px; margin-top: 22px }
 table { width: 100%; border-spacing: 4px; table-layout: fixed }
 caption { text-align: left; margin: 9px 0 }
 th { font-weight: 400; font-size: 17px }
@@ -81,8 +89,9 @@ td button[aria-pressed=true] { color: white; background: var(--b) }
 td button:hover { box-shadow: inset 0 0 0 2px #111 }
 td b { font-size: clamp(23px, 3vw, 36px); font-weight: 400; line-height: 1.1; display: block }
 td span { font-size: 14px }
-.contrast .label { margin-bottom: 12px }
-.contrast .big { margin: 0 0 8px; font-size: 44px }
+#selectedPair { margin-bottom: 12px; font-weight: 600 }
+#comparison strong + div { margin-bottom: 12px }
+#comparison .stat { font-size: 16px; padding: 6px 0 }
 .casehead { border-top: 1px solid #111; margin-top: 38px; padding-top: 22px }
 .pager { gap: 8px }
 .pager select { flex: 1 }
@@ -108,6 +117,9 @@ pre span { display: block }
   nav { gap: 12px; justify-content: space-between; font-size: 15px }
   .intro { padding: 30px 0 22px }
   .instrument, .scale, .matrix-panel, .paired { grid-template-columns: minmax(0,1fr); gap: 12px }
+  .scores td { font-size: 19px }
+  .scores th { font-size: 16px }
+  .matrix-panel { margin-top: 10px }
   .grid { width: min(32vw, 136px) }
   .left, .right { padding: 18px 0 }
   .scalecontrol, .contrast { padding: 16px }
