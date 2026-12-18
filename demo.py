@@ -48,23 +48,26 @@ def main():
     row, col = map(posteriors, (ROWS, COLS))
     tests = {span(b) for d in range(5) for b in combinations(range(1, 16), d)}
     assert len(tests) == 67 and all(best(row,[w]) == best(col,[w]) for w in tests)
-    print('On 16 grids, the two readers tie on all 67 sets of fixed parity tests.')
+    print('Report one column of a hidden grid, from top to bottom.')
+    print('Each row and column is 000, 011, 101 or 110. There are 16 possible grids.')
     assert best(row,ROWS) == best(col,COLS) == 1
     assert best(col,ROWS) == best(row,COLS) == F(1,2)
-    print('Without extra help, the row reader can always report a row,')
-    print('and the column reader can always report a column.')
-    print('Now show the row reader the whole grid on half the rounds.')
-    print('Question                      Row reader  Column reader')
-    for task, menu in [('Give the first column', COLS[:1]), ('Name and give any column', COLS)]:
-        row_rate = (1 + best(row, menu)) / 2
-        col_rate = best(col, menu)
-        assert row_rate == F(3,4) and col_rate == (F(1,2) if len(menu)==1 else 1)
-        print(f'{task:<28}{float(row_rate):>12.0%}{float(col_rate):>15.0%}')
+    print('The first clue shows a random row. The second shows a random column.')
+    print('The third shows a row half the time and the full grid the other half.')
+    print()
+    print('Test                     One row   One column   Row or full grid')
+    for task, menu in [('Report column 1', COLS[:1]), ('Choose a column', COLS)]:
+        row_only, col_only = best(row, menu), best(col, menu)
+        mixed = (1 + row_only) / 2
+        assert mixed == F(3,4) and col_only == (F(1,2) if len(menu)==1 else 1)
+        print(f'{task:<22}{float(row_only):>10.0%}{float(col_only):>13.0%}{float(mixed):>19.0%}')
     # Count errors out of 48 rather than rounding probabilities.
     x, y = binary_errors(row), binary_errors(col)
     assert len(x) == 65534 and all(u < 2*v for u,v in zip(x,y))
-    print('The row reader also wins on every yes-or-no question whose answer')
-    print(f'varies from grid to grid. The program checked all {len(x):,} questions.')
+    print()
+    print(f'With the third clue you also do better than with one column on all {len(x):,}')
+    print('yes-or-no questions whose answers vary across the grids.')
+    print(f'With just a row or just a column the scores tie on all {len(tests)} fixed parity tests.')
 
 
 if __name__ == '__main__':

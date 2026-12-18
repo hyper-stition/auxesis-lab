@@ -1,10 +1,10 @@
-# Bring your own investigator, writer or grader
+# Testing your own models
 
 [Overview](README.md) · [API source](auxesis.py) · [Complete reference implementation](example.py) · [Tests](test_lab.py)
 
-Python 3.10 or later. No package installation, account or network access for the offline path. The engine takes callables; the command and HTTP adapters are conveniences. The examples work from the repository root.
+Use this code to test a model on [the grid puzzle](https://hyper-stition.github.io/auxesis-lab/#theorem), compare models on the same set of [software bugs](https://hyper-stition.github.io/auxesis-lab/#replay), or supply your own tasks. It requires Python 3.10 or later. Run the examples from the repository root.
 
-## 1. Run the live protocol on a tiny world
+## 1. Run the grid experiment offline
 
 ```sh
 python example.py
@@ -12,7 +12,9 @@ python example.py --jsonl > trials.jsonl
 python auxesis.py score --file trials.jsonl
 ```
 
-The parity solver gets 24/48 on row evidence and 48/48 on column evidence. A writer that always returns `1 000` gets 12/48 on either. Each of the 16 worlds is visited with all three line indices. The grader checks the selected column against the hidden board. No reference answer is handed to the writer.
+Each program chooses one column and gives its three digits. We try each of the 16 possible grids with each of the three possible rows or columns as the clue. The first two digits determine the third, so the input contains only those two digits and their location.
+
+The `parity` solver gets 24 of 48 answers right with a row and 48 of 48 with a column. The `constant` solver always answers `1 000` (column 1 contains three zeros) and scores 12 of 48 with either clue. These commands need no packages, account or network access.
 
 Add a writer with any of the following. A limit of 1 makes **two** external calls, one per investigator. The complete example makes 96. Only run live providers when you accept their costs. The model name must be installed or available to you.
 
@@ -51,7 +53,7 @@ The four interfaces are independent:
 
 The engine merges adjacent and overlapping spans, rejects inconsistent source text, sorts paths and test targets, and drops extraneous fields. The investigator must populate observations from trusted reads; no serializer can identify commentary smuggled into the source text itself. Keep costs, action budgets, task snapshots and instructions matched. Do not share hidden state across callbacks. The engine takes any rectangular matrix, including fresh self-replay on the diagonal.
 
-## 3. Use the 300 archived packets with another runner
+## 3. Test a model on the 300 saved searches
 
 ```sh
 python auxesis.py export --id sympy__sympy-15017 --file example-prompts.jsonl

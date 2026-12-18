@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Choosing a column · AUXESIS Paper 06</title>
-  <meta name="description" content="Compare two ways of reading a grid, then inspect the files and patches behind 900 software repair attempts. A companion to From Return to Auxesis by Miles Shelley, FEINT Research.">
+  <title>The grid experiment · AUXESIS</title>
+  <meta name="description" content="Try a puzzle where you can choose which question to answer, or compare how three AI models searched for and fixed 100 software bugs.">
   <link rel="icon" href="feint-mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="lab.js"></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="lab.js?v=2"></script>
 </head>
 <body>
 <header>
@@ -15,91 +15,148 @@
   <a class="repo" href="https://auxesis.feint.cc/">AUXESIS</a>
   <a href="https://github.com/hyper-stition/auxesis-lab">GitHub</a>
 </header>
-<nav aria-label="Paper 06">
-  <a href="https://auxesis.feint.cc/#auxesis">Paper 06</a>
-  <a href="#theorem">Grid example</a>
-  <a href="#replay">Software repairs</a>
+<nav aria-label="AUXESIS experiments">
+  <a href="#theorem">Grid experiment</a>
+  <a href="#replay">AI coding experiment</a>
+  <a href="research/paper-vi/paper.pdf">Paper VI</a>
 </nav>
-<noscript>These calculations require JavaScript. Read the <a href="research/paper-vi/paper.pdf">paper</a> or the <a href="https://github.com/hyper-stition/auxesis-lab/blob/main/data/RECOVERY.md">software repair results</a>.</noscript>
+<noscript>To try a round, enable JavaScript. You can also <a href="https://github.com/hyper-stition/auxesis-lab">read the explanation and results on GitHub</a>.</noscript>
 <main>
 <section id="theorem">
   <div class="intro">
-    <h1>“First column” or “any column”?</h1>
-    <p>One reader sees a random row of a hidden grid, the other a random column. First ask both readers to give the three digits of the <em>first</em> column, from top to bottom. Then let each reader name <em>any</em> column and give its digits. Only exact answers count.</p>
+    <h1>The grid experiment</h1>
+    <p>In our <a href="#replay">AI coding experiment</a>, we told the models which bug to fix. We could have let them inspect the code first and pick one. This puzzle shows how that choice can change which information is most useful.</p>
   </div>
-  <div class="instrument">
-    <div class="left">
-      <h2>What each reader sees</h2>
-      <p>Every row and column contains either zero or two ones. If the first two digits are 1 and 0, the last must be 1.</p>
-      <div class="boards">
-        <div><strong class="a">Row reader</strong><div class="grid" id="rowboard" role="img"></div></div>
-        <div><strong class="b">Column reader</strong><div class="grid" id="colboard" role="img"></div></div>
-      </div>
-      <p class="legend">Solid squares are shown. The outline marks the digit the reader can work out. Dots are unknown.</p>
-      <p id="example" aria-live="polite"></p>
-      <button id="deal" class="small">Show another grid</button>
+  <div class="walkthrough">
+    <p>We fill a 3 × 3 grid with zeros and ones. Each row and column must have either zero or two ones, so each must read <code>000</code>, <code>011</code>, <code>101</code> or <code>110</code>. We pick one of the 16 grids that satisfy this rule at random.</p>
+    <p>You get one point for giving all three digits of <strong>one column</strong>, from top to bottom. <span id="example"></span></p>
+    <div class="boards">
+      <div>Complete grid<div class="grid" id="fullboard" role="img"></div></div>
+      <div class="a">Row clue<div class="grid" id="rowboard" role="img"></div></div>
+      <div class="b">Column clue<div class="grid" id="colboard" role="img"></div></div>
     </div>
-    <div class="right">
-      <h2>How often each reader is right</h2>
-      <p>Give the row reader an advantage: on some rounds, let them see all nine digits. The column reader still sees just one column.</p>
-      <div class="slider"><label for="subsidy">Rounds with the whole grid shown to the row reader</label><output id="percent" for="subsidy">50%</output></div>
-      <input type="range" min="0" max="100" value="50" step="1" id="subsidy">
-      <div class="presets"><button data-p="0">Never</button><button data-p="50">Half the time</button><button data-p="100">Always</button></div>
-      <table class="scores" aria-label="Chance of reporting all three digits correctly">
-        <thead><tr><th>Give all three digits of…</th><th class="a">Row reader</th><th class="b">Column reader</th></tr></thead>
+    <p>These are three views of the same grid. When you play, you see <strong>one clue</strong>: either a row chosen at random or a column chosen at random. The dots mark hidden digits.</p>
+    <div class="clues">
+      <div><h2 class="a">One row</h2><p id="rowExplanation"></p></div>
+      <div><h2 class="b">One column</h2><p id="colExplanation"></p></div>
+    </div>
+    <div class="example-actions">
+      <button id="deal" class="small">Show another example</button>
+      <button id="possibilities" aria-expanded="false" aria-controls="matches" class="small">Show all grids that fit each clue</button>
+    </div>
+    <div id="matches" hidden>
+      <p>These are the four equally likely grids for each clue. Compare the first column in each set.</p>
+      <div class="clues">
+        <div><h3 class="a">With the row shown</h3><div class="alternatives" id="rowMatches"></div></div>
+        <div><h3 class="b">With the column shown</h3><div class="alternatives" id="colMatches"></div></div>
+      </div>
+    </div>
+  </div>
+  <section class="practice">
+    <h2>Try a round</h2>
+    <p>Try both rules with the same clue before you submit one answer. Changing the type of clue starts a new round.</p>
+    <div class="play">
+      <div class="grid" id="puzzle" role="img"></div>
+      <div>
+        <div class="play-controls">
+          <label>Clue<select id="clue"><option value="col">One column</option><option value="row">One row</option></select></label>
+          <label>Rule<select id="rule"><option value="fixed">Report column 1</option><option value="free">Choose a column</option></select></label>
+          <label id="targetLabel" hidden>Your column<select id="target"><option value="0">Column 1</option><option value="1">Column 2</option><option value="2">Column 3</option></select></label>
+        </div>
+        <p id="ask"></p>
+        <div id="answers"></div>
+        <p id="feedback" role="status"></p>
+        <button id="nextRound" class="small">New grid</button>
+      </div>
+    </div>
+  </section>
+  <section class="odds">
+    <h2>How often each clue works</h2>
+    <div class="instrument">
+      <div>
+        <p><strong>With one row</strong>, you know one digit in each column. Whichever column you pick, two answers are equally likely. Your best guess is right half the time.</p>
+        <p><strong>With one column</strong>, you can always report the one you saw if you get to choose. If we ask for column 1, only one of the three possible clues shows it. The other two leave you guessing among four answers.</p>
+      </div>
+      <table class="scores">
+        <caption>Chance of a correct answer</caption>
+        <thead><tr><th>Test</th><th class="a">One row</th><th class="b">One column</th></tr></thead>
         <tbody>
-          <tr><th scope="row">the first column</th><td id="fixedRow"></td><td>50%</td></tr>
-          <tr><th scope="row">any column you name</th><td id="anyRow"></td><td>100%</td></tr>
+          <tr><th scope="row">We assign a column</th><td>50%</td><td>50%</td></tr>
+          <tr><th scope="row">You choose a column</th><td>50%</td><td>100%</td></tr>
         </tbody>
       </table>
-      <p id="calculation" aria-live="polite"></p>
-      <p>The column reader sees the first column one time in three. Otherwise they have to guess which of 000, 011, 101 or 110 it is. That gives ⅓ + ⅔ × ¼ = ½. When allowed to choose, they can always report the column they saw.</p>
     </div>
-  </div>
-  <p class="fine">The grids show one round before any extra information is given. The percentages average over all 16 equally likely grids and all three possible positions. Changing the example leaves those averages unchanged.</p>
+    <p>For example, suppose we ask for column 1 on 12 rounds and show you each column four times. You get all four answers right when you see column 1. On the other eight rounds, guessing one of four possibilities earns you two more points on average. That’s six out of twelve.</p>
+    <h2>Why the ranking can reverse</h2>
+    <p>So far the clues tie when we assign the column. Now give one of them an advantage. When you ask for a row, we flip a fair coin. Heads, we show you the whole grid. Tails, you get the usual row. If you ask for a column, you still get one column every time.</p>
+    <div class="instrument">
+      <div>
+        <div class="slider"><label for="subsidy">Chance of seeing the whole grid instead of a row</label><output id="percent" for="subsidy">50%</output></div>
+        <input type="range" min="0" max="100" value="50" step="1" id="subsidy">
+        <div class="presets"><button data-p="0">Never</button><button data-p="50">Fair coin</button><button data-p="100">Always</button></div>
+        <p id="calculation" aria-live="polite"></p>
+      </div>
+      <table class="scores">
+        <caption>Chance of a correct answer</caption>
+        <thead><tr><th>Test</th><th class="a">Row or full grid</th><th class="b">One column</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">We assign a column</th><td id="fixedRow"></td><td>50%</td></tr>
+          <tr><th scope="row">You choose a column</th><td id="anyRow"></td><td>100%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="result" id="verdict"></p>
+  </section>
   <section class="questions">
-    <h2>What if the examiner asks a yes-or-no question?</h2>
-    <p>For example, “Is the top row all zeros?” has one right answer for each grid. Asking for <em>any</em> column allows three correct replies, since a reply gives both the column number and its contents.</p>
-    <p>There are only 16 possible grids: the four digits in the upper left determine the other five. To make a yes-or-no question, assign “yes” or “no” to each grid. Excluding the two questions whose answers never change leaves 2<sup>16</sup> − 2 = 65,534 questions.</p>
-    <p class="result" id="binary" aria-live="polite"></p>
+    <h2>Other questions about the grid</h2>
+    <p>Instead of asking for a column, we could ask whether the top row is all zeros, or whether the two bottom corners match. Each question has one correct answer for each grid. Can we find a yes-or-no question where the column clue works better?</p>
+    <p id="binary" aria-live="polite"></p>
     <details class="note">
-      <summary>How the browser checks every question</summary>
-      <p>For each possible view, the browser lists the four grids that agree with it. If three of those grids have the answer “yes” and one has “no”, the best guess is “yes” and it is right three times in four. The browser counts correct guesses across all views for each reader. On rounds with the full grid, the row reader always knows the answer.</p>
-      <p>At 0%, each reader wins on some yes-or-no questions. They still tie on all 67 distinct sets of fixed parity tests: for each specified group of cells, say whether it contains an odd number of ones, scoring only entirely correct lists. <a href="https://github.com/hyper-stition/auxesis-lab/blob/main/demo.py">See the enumeration in Python</a>.</p>
+      <summary>How to check every yes-or-no question</summary>
+      <p>Fill the four squares in the top left with any combination of zeros and ones. The rule for rows and columns then determines the five remaining digits. This gives 16 different grids. It also means that seeing the first two digits of a row or column gives you the third for free.</p>
+      <p>For each grid, write down whether the answer to your question is yes or no. Two questions with the same list of answers are equivalent for scoring. There are 2<sup>16</sup> lists. Exclude the two where the answer never changes and 65,534 remain.</p>
+      <p>For each clue, count the yes and no answers among the four possible grids. If three say yes, guessing yes earns a point three times in four. We repeat the count for every possible clue, including the rounds when the full grid is visible.</p>
+      <p>With no extra information, the two clues tie on all 67 distinct tests of this form: specify groups of cells in advance, ask whether each group contains an odd number of ones, and award a point only if every answer is correct. <a href="https://github.com/hyper-stition/auxesis-lab/blob/main/demo.py">Python calculation</a></p>
+    </details>
+    <details class="note">
+      <summary>Paper VI: a larger example with 65,536 questions</summary>
+      <div class="scale">
+        <div>
+          <p>In a separate example we pick two secret numbers. Each question asks for a calculation using those numbers. At the initial setting, two bytes identify the question and a third byte gives the answer. We can check a submission by doing just the calculation you chose.</p>
+          <p>We compare two clues, A and B. With B, you can always find a question you can answer exactly. With eight bits of information from A, your best chance of answering a question of your choice is 1 in 64, unless we also tell you the two numbers.</p>
+          <p>Suppose we disclose both numbers with clue A once in eight rounds. A now gives a better chance of success on <em>every</em> question set in advance that has one correct answer and whose answer varies. When you choose the question, B still gives you 100% against less than 14% with A.</p>
+          <a href="research/paper-vi/paper.pdf">Construction and proof in Paper VI, §8</a>
+        </div>
+        <div class="scalecontrol">
+          <div class="slider"><label for="rank">Bits in each clue before disclosure</label><output id="rankvalue" for="rank">8</output></div>
+          <input id="rank" type="range" min="4" max="48" step="2" value="8">
+          <label for="regime">How often do we disclose both numbers with A?</label>
+          <select id="regime"><option value="small">Less often as the list grows</option><option value="zero">Never</option><option value="half">Half the time</option></select>
+          <div id="large" aria-live="polite"></div>
+          <details class="note"><summary>Formula and assumptions</summary><p>For <i>k</i> bits per clue there are 2<sup>2<i>k</i></sup> questions. With A we disclose both numbers with probability <i>h</i>. Otherwise the best chance of answering a question of your choice is 2<sup>2−<i>k</i></sup>. The first setting uses <i>h</i> = 2<sup>1−<i>k</i>/2</sup>. For <i>h</i> &gt; 2<sup>−<i>k</i>/2</sup>, A gives a strictly higher score on every fixed question with a single correct answer that varies across inputs. We assume equally likely inputs, optimal use of each clue and credit only for exact answers.</p></details>
+        </div>
+      </div>
     </details>
   </section>
-  <section class="scale">
-    <div>
-      <h2>How large can the difference get?</h2>
-      <p>In a second example, the examiner publishes 65,536 questions about a hidden pair of numbers. Each question has a single correct answer between 0 and 255. A reader can submit any one question number and its answer. The examiner can check those three bytes directly.</p>
-      <p>Each reader initially gets eight bits about the hidden numbers. Reader B can always identify a question they can answer. Even with the best choice of question, reader A succeeds only once in 64 attempts. Now give A an occasional look at both hidden numbers.</p>
-      <p>At the starting setting, A sees everything one time in eight. That is enough for A to outperform B on every fixed question whose answer varies, even with more than two possible answers. Yet when they choose their own questions, A succeeds less than 14% of the time.</p>
-      <a href="research/paper-vi/paper.pdf">Read the construction and proof in §8</a>
-    </div>
-    <div class="scalecontrol">
-      <div class="slider"><label for="rank">Bits each reader gets before A’s extra look</label><output id="rankvalue" for="rank">8</output></div>
-      <input id="rank" type="range" min="4" max="48" step="2" value="8">
-      <label for="regime">When does A see both numbers?</label>
-      <select id="regime"><option value="small">Less often as the example grows</option><option value="zero">Never</option><option value="half">Half the time</option></select>
-      <div id="large" aria-live="polite"></div>
-      <details class="note"><summary>How these figures are calculated</summary><p>With <i>k</i> bits per reader, there are 2<sup>2<i>k</i></sup> questions on the list. A sees the full pair with probability <i>h</i> and otherwise answers a chosen question correctly with probability 2<sup>2−<i>k</i></sup>. The first setting uses <i>h</i> = 2<sup>1−<i>k</i>/2</sup>. The proof guarantees a strict advantage on all fixed nonconstant questions when <i>h</i> &gt; 2<sup>−<i>k</i>/2</sup>, assuming equally likely hidden states, optimal answers and credit only for exact matches.</p></details>
-    </div>
-  </section>
-  <a class="next" href="#replay">Compare software fixes written from different files →</a>
+  <a class="next" href="#replay">AI coding experiment: finding and fixing bugs</a>
 </section>
 <section id="replay" hidden>
   <div class="intro">
-    <h1>How file selection affected bug fixes</h1>
-    <p>For each of 100 bugs, we asked Haiku and Sol to find the code that another model would need to write a fix. We gave Sonnet the bug report with Haiku’s findings in one session and Sol’s in another. Sonnet’s patches passed all the required tests on <strong>58 bugs with Haiku’s files</strong> and <strong>77 with Sol’s</strong>.</p>
-    <p>We tried all nine pairings of Claude Haiku 5.5, Claude Sonnet 5.5 and GPT-6.2 Sol. Each model writing a patch could see the lines of code and test output the search had turned up, but had no way to open another file.</p>
+    <h1>AI coding experiment</h1>
+    <p>When an AI model fails to fix a bug, did it miss the relevant code or did it find the code and write the wrong fix? We separated the search from the programming and tested different models at each job.</p>
   </div>
-  <div id="loading" role="status">Loading the 100 bug reports and 900 patch attempts…</div>
-  <label id="local" hidden>Choose <code>data/cases.json</code> from the downloaded repository: <input type="file" id="json" accept=".json"></label>
+  <div class="protocol">
+    <p>We gave Claude Haiku 5.5, Claude Sonnet 5.5 and GPT-6.2 Sol the same 100 bug reports. For each bug, each model had up to eight opportunities to search the repository, open files or run tests.</p>
+    <p>We saved the lines of code each model read and the output of any tests it ran. We gave those results and the bug report to all three models in separate, fresh sessions. Each had one attempt to write a fix and could open no more files. That gave us nine attempts per bug.</p>
+    <p>With Sonnet writing the fix, <strong>58 patches passed when Haiku searched, 72 when Sonnet searched and 77 when Sol searched.</strong> Comparing just Sol and Haiku, we found 20 bugs where Sonnet succeeded only with Sol’s results and one where it succeeded only with Haiku’s.</p>
+  </div>
+  <div id="loading" role="status">Loading 100 bug reports and 900 attempts…</div>
+  <label id="local" hidden>Choose <code>data/cases.json</code> from your copy of the repository: <input type="file" id="json" accept=".json"></label>
   <div id="study" hidden>
-    <h2>Compare two results</h2>
-    <p>Read down the Sonnet column to see how Sonnet fared with each set of files. Read across a row to compare three models working from the same files. Select a result, then choose another under “Compare with”.</p>
+    <h2>Results by model</h2>
+    <p>A fix passed if we could apply the edits exactly and all the selected tests passed. Read across a row to compare models working from the same code. Select a pass rate to compare two attempts on each bug.</p>
     <div class="matrix-panel">
-      <table id="matrix"><caption>Rows: who searched. Columns: who wrote the patch.</caption></table>
+      <table id="matrix"><caption>Who searched ↓ &nbsp; Who wrote the fix →</caption></table>
       <div class="contrast">
         <div id="selectedPair"></div>
         <label for="baseline">Compare with</label><select id="baseline"></select>
@@ -107,28 +164,28 @@
       </div>
     </div>
     <details class="note">
-      <summary>Filter the table or change how replies are graded</summary>
+      <summary>Filter by project, bug report or answer format</summary>
       <div class="filters">
-        <label>Repository<select id="repo"><option value="">All repositories</option></select></label>
-        <label>Reference file or module named in the bug report<select id="mention"><option value="">All reports</option><option value="false">Not named</option><option value="true">Named</option></select></label>
-        <label>Required reply format<select id="strict"><option value="normal">Accept usable replies</option><option value="patch">Exact patch format</option><option value="action">Exact search format</option><option value="both">Both formats exact</option></select></label>
+        <label>Project<select id="repo"><option value="">All projects</option></select></label>
+        <label>Did the report name a file or module in the original fix?<select id="mention"><option value="">All reports</option><option value="false">No</option><option value="true">Yes</option></select></label>
+        <label>Require exact formatting for<select id="strict"><option value="normal">Neither step</option><option value="patch">The patch</option><option value="action">The search commands</option><option value="both">Both steps</option></select></label>
       </div>
-      <p>By default, a patch must apply exactly and pass all selected tests. Extra prose is allowed if the commands and edits can be read. Requiring exact formatting counts any departure from the specified format as a failure, even if the tests passed. The number of attempts stays the same.</p>
-      <p>The comparison uses the same bugs for both attempts. The exact two-sided McNemar test counts only bugs where one attempt passed and the other failed. The displayed p-value is for this comparison alone. See the <a href="https://github.com/hyper-stition/auxesis-lab/blob/main/data/RECOVERY.md">full analysis</a> for confidence intervals and adjustments for multiple comparisons.</p>
+      <p>To pass, a proposed edit must match the source code exactly and pass every selected test. By default, we allow extra text around an otherwise usable command or edit. The stricter options count formatting errors as failures even when the code passed the tests.</p>
+      <p>We compare the two attempts on each bug. The two-sided McNemar test uses only bugs where one attempt passed and the other failed. The p-value applies to this comparison alone. The <a href="https://github.com/hyper-stition/auxesis-lab/blob/main/data/RECOVERY.md">full analysis</a> includes confidence intervals and adjustments for multiple comparisons.</p>
     </details>
-    <div class="casehead"><h2>Compare the attempts on one bug</h2><span id="found"></span></div>
-    <p>For example, SymPy reported that an array containing a single number had length zero. With Haiku’s 31 lines of code, Sonnet changed the function that returned the length. With Sol’s files, it changed how the length was calculated when the array was created. Only the second patch passed all four tests.</p>
-    <button id="worked" class="small">Show these two SymPy patches</button>
+    <div class="casehead"><h2>Individual bugs</h2><span id="found"></span></div>
+    <p>In SymPy, an array containing one number reported its length as zero. Haiku found the function that returned the length. Sol also found the code that calculated it. Sonnet changed the first function in one attempt and the calculation in the other.</p>
+    <button id="worked" class="small">Compare Sonnet’s two SymPy fixes</button>
     <div class="filters">
-      <label>Find a bug by text or ID<input id="search" type="search" placeholder="e.g. rank-0 arrays"></label>
-      <label>Show bugs where<select id="result"><option value="">Any outcome</option><option value="win">Only the selected attempt passed</option><option value="loss">Only the other attempt passed</option><option value="tie">Both passed or both failed</option><option value="fail">The selected attempt failed</option></select></label>
+      <label>Find a bug by text or ID<input id="search" type="search" placeholder="e.g. 15017"></label>
+      <label>Test result<select id="result"><option value="">All outcomes</option><option value="win">Only the first attempt passed</option><option value="loss">Only the second attempt passed</option><option value="tie">Both passed or both failed</option><option value="fail">The first attempt failed</option></select></label>
     </div>
     <div class="pager"><button id="prev" aria-label="Previous bug">←</button><select id="case" aria-label="Bug report"></select><button id="next" aria-label="Next bug">→</button></div>
     <div id="detail"></div>
-    <p class="fine">The study used 100 SWE-bench Verified bugs whose tests ran on Windows. Each patch had to pass the tests for the reported bug and up to three checks of existing behaviour. A provider quota interrupted the <a href="https://github.com/hyper-stition/auxesis-lab/blob/main/data/PRIMARY.md">original run</a> on 38 bugs. This table uses the <a href="https://github.com/hyper-stition/auxesis-lab/blob/main/data/RECOVERY.md">completed run</a>, which kept 713 of the original 900 attempts.</p>
+    <p class="fine">We selected 100 SWE-bench Verified bugs from five Python projects whose tests ran on Windows. Each fix had to pass the tests for the reported bug and up to three checks of existing behaviour. A quota interrupted the <a href="https://github.com/hyper-stition/auxesis-lab/blob/main/data/PRIMARY.md">original run</a> on 38 bugs. The <a href="https://github.com/hyper-stition/auxesis-lab/blob/main/data/RECOVERY.md">completed analysis</a> retained 713 of the original 900 attempts.</p>
   </div>
 </section>
 </main>
-<footer>FEINT Research · AUXESIS<span><a href="https://auxesis.feint.cc/">Read the papers</a> · <a href="https://github.com/hyper-stition/auxesis-lab/blob/main/HARNESS.md">Test your own models</a></span></footer>
+<footer>AUXESIS · FEINT Research programme on learning and regeneration<span><a href="https://auxesis.feint.cc/">Read the papers</a> · <a href="https://github.com/hyper-stition/auxesis-lab/blob/main/HARNESS.md">Test your own models</a></span></footer>
 </body>
 </html>

@@ -28,49 +28,66 @@ h1 { font-size: clamp(39px, 5.6vw, 64px); line-height: 1.04; letter-spacing: -.0
 main > section { scroll-margin-top: 140px }
 h2 { font-size: 32px; letter-spacing: -.015em; line-height: 1.15 }
 h3 { font-size: 24px; line-height: 1.16 }
-.intro { padding: 42px 0 26px }
-.intro p { max-width: 36em; font-size: clamp(19px, 2vw, 23px) }
-.intro p + p, .instrument p, .questions p, #study h2 + p, .casehead + p { margin-top: 12px }
+.intro { padding: 32px 0 22px }
+.intro p { max-width: 37em; font-size: clamp(19px, 2vw, 23px) }
+.walkthrough > p, .practice > p, .odds > p, .questions > p, .protocol p, #study h2 + p, .casehead + p, .note > p { max-width: 43em }
+p + p, h2 + p, .clues p, #calculation { margin-top: 12px }
 .label, .flag { font-size: 15px; letter-spacing: .06em; overflow-wrap: anywhere }
-.fine, .legend { font-size: 16px; color: #444 }
-.fine { margin-top: 12px }
-.instrument, .scale, .matrix-panel, .paired { display: grid; grid-template-columns: 1fr 1.15fr; gap: 32px; margin: 10px 0 18px }
-.instrument { border-block: 1px solid #111; gap: 0 }
-.left, .right, .scalecontrol, .contrast { padding: 26px; min-width: 0 }
-.left { padding-left: 0; border-right: 1px solid var(--line) }
-.right { padding-right: 0 }
-.boards { display: flex; justify-content: space-evenly; gap: 12px; text-align: center; margin: 24px 0 }
-.a, .fail { color: var(--a) }
-.b, .pass { color: var(--b) }
-.grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 3px; margin: 10px auto 0; width: clamp(100px, 14vw, 150px) }
-.grid span { display: grid; place-items: center; aspect-ratio: 1; font-size: 24px; background: #f3f3f1; color: #999 }
-.grid .seen { color: white; background: var(--a) }
-#colboard .seen { background: var(--b) }
-.grid .inferred { background: white; box-shadow: inset 0 0 0 2px currentColor; color: var(--a) }
-#colboard .inferred { color: var(--b) }
-.small, .presets button { padding: 5px 9px; font-size: 15px }
-.small { display: block; margin: 16px auto 0 }
-#worked { margin-left: 0 }
+.fine { font-size: 16px; color: #444; margin-top: 12px }
+code, #answers button { font: .92em var(--mono) }
+.clues, .instrument, .scale, .matrix-panel, .paired { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 32px; margin: 20px 0 18px }
+.clues { border-top: 1px solid var(--line); padding-top: 18px }
+.clues h2 { font-size: 26px }
+.instrument { border-block: 1px solid var(--line); padding: 18px 0; align-items: start }
+.scalecontrol, .contrast { padding: 24px; min-width: 0 }
+.boards, .alternatives { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; text-align: center; margin: 24px 0 }
+.boards { border-block: 1px solid var(--line); padding: 15px 0 22px }
+.alternatives { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; margin: 12px 0 }
+.a, .fail, #rowMatches { color: var(--a) }
+.b, .pass, #colMatches { color: var(--b) }
+.grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 3px; margin: 10px auto 0; width: 100%; max-width: 142px }
+.grid span { display: grid; place-items: center; aspect-ratio: 1; font-size: 24px; background: #f3f3f1; color: #111 }
+.grid .hidden-digit { color: #777 }
+.grid .seen { color: white; background: #333 }
+.a .seen, #rowMatches .seen { background: var(--a) }
+.b .seen, #colMatches .seen { background: var(--b) }
+.alternatives .grid { gap: 1px; margin: 0; max-width: 95px }
+.alternatives span { font-size: 16px }
+.small, .presets button { padding: 6px 10px; font-size: 16px }
+.example-actions, #answers, .play-controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 }
+#matches { margin-top: 24px }
+.practice, .odds, .questions, #study { border-top: 1px solid #111; margin-top: 32px; padding-top: 24px }
+.practice { border: none; background: #f3f5f1; padding: 24px }
+.play { display: grid; grid-template-columns: 24% 1fr; gap: 32px; margin-top: 18px; align-items: start }
+.play-controls { margin-top: 0 }
+.play-controls label { min-width: 0; font-size: 16px }
+.play-controls select { display: block; margin-top: 4px }
+.play .grid { margin-top: 0; max-width: 170px }
+.play .grid span { background: white }
+.play .grid .seen { background: #223e30 }
+#answers button { padding: 9px 16px }
+#feedback:not(:empty), .protocol { margin-bottom: 14px }
+#worked { margin-top: 12px }
+.odds h2:not(:first-child) { margin-top: 26px }
+#detail { scroll-margin-top: 12px }
 .slider, .casehead { justify-content: space-between }
-.slider { margin-top: 14px }
+.slider { gap: 10px }
 .slider output { font-size: 24px }
 input[type=range] { width: 100%; accent-color: #222; padding: 0; margin: 14px 0 }
 .presets { display: flex; flex-wrap: wrap; gap: 7px }
-.scores { margin: 20px 0; border-collapse: collapse; line-height: 1.25 }
+.scores { border-collapse: collapse; line-height: 1.25 }
+.scores caption { margin: 3px 0 12px }
 .scores th, .scores td { text-align: center; padding: 9px 4px; border-bottom: 1px solid var(--line) }
 .scores th:first-child { text-align: left; width: 44%; padding-left: 0 }
 .scores td { font-size: 23px }
 .scores thead { background: #f3f5f1 }
 .scores thead th:first-child { padding-left: 6px }
-.questions { margin-top: 40px }
-.questions p, .casehead + p { max-width: 43em }
 .result { font-size: 21px }
 .note { margin-top: 18px; padding-bottom: 16px; border-bottom: 1px solid var(--line) }
 summary { text-decoration: underline; text-underline-offset: .17em }
 .note p, .scale p { margin: 14px 0 }
 .scale { align-items: center; margin: 40px 0 }
 .scalecontrol, .contrast { background: #f3f5f1 }
-.scalecontrol .slider { margin-top: 0 }
 .scalecontrol .note { padding: 0; border: 0 }
 .scalecontrol select, .contrast select { width: 100%; margin: 6px 0 12px }
 .stat { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: 6px; border-top: 1px solid var(--line); padding: 9px 0; font-size: 17px; overflow-wrap: anywhere }
@@ -114,17 +131,22 @@ pre span { display: block }
   header { min-height: 65px; gap: 14px; font-size: 15px }
   .brand { gap: 7px; font-size: 22px }
   .brand img { width: 45px; height: auto }
-  nav { gap: 12px; justify-content: space-between; font-size: 15px }
-  .intro { padding: 30px 0 22px }
-  .instrument, .scale, .matrix-panel, .paired { grid-template-columns: minmax(0,1fr); gap: 12px }
+  nav { gap: 6px; justify-content: space-between; font-size: clamp(14px,3.7vw,16px) }
+  .intro { padding: 24px 0 18px }
+  .instrument, .scale, .matrix-panel, .paired, .clues, .play { grid-template-columns: minmax(0,1fr); gap: 18px }
   .scores td { font-size: 19px }
   .scores th { font-size: 16px }
   .matrix-panel { margin-top: 10px }
-  .grid { width: min(32vw, 136px) }
-  .left, .right { padding: 18px 0 }
-  .scalecontrol, .contrast { padding: 16px }
-  .left { border-right: 0; border-bottom: 1px solid var(--line) }
-  .boards { font-size: 16px }
+  .scalecontrol, .contrast, .practice { padding: 16px }
+  .boards { font-size: clamp(14px,3.8vw,17px); gap: 8px; margin: 16px 0; padding: 12px 0 }
+  .grid { gap: 2px }
+  .grid span { font-size: 20px }
+  .alternatives span { font-size: 15px }
+  .play .grid { max-width: 126px }
+  .play-controls { gap: 6px }
+  .play-controls select { padding: 6px 4px }
+  #answers { gap: 6px }
+  #answers button { flex: 1; padding: 11px 4px }
   .filters { flex-wrap: wrap; gap: 8px }
   .filters label { flex: 1 1 120px }
   .casehead { flex-wrap: wrap; gap: 6px }

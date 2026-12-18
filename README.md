@@ -1,19 +1,84 @@
 [![AUXESIS — Rediscovering Superintelligence from Biology.](auxesis.jpg)](https://auxesis.feint.cc/)
 
-**Miles Shelley · [FEINT Research](https://feint.cc/)** &nbsp; · &nbsp; [Read the papers](https://auxesis.feint.cc/#papers) &nbsp; · &nbsp; [Download the dossier](https://auxesis.feint.cc/auxesis-research.zip) &nbsp; · &nbsp; [Cite](CITATION.cff)
+**AUXESIS is a research programme on how living systems acquire new abilities without losing the ones they already have.** One ability we study is learning where to look for information when faced with an unfamiliar problem.
 
-A tissue that heals once may fail to heal a second time. To find out whether it has recovered the ability to repair itself, we would have to observe its response to another injury. [The first paper](papers/capacity/paper.pdf) asks what has to survive the replacement of the tissue’s original cells for that second repair to succeed.
+This repository contains [six papers](#papers), an [interactive grid experiment](https://hyper-stition.github.io/auxesis-lab/#theorem) and [Python code for testing AI models](HARNESS.md). You can [inspect the code, proposed fixes and test results](https://hyper-stition.github.io/auxesis-lab/#replay) for 100 software bugs or [reproduce the results offline](#reproduce-the-calculation).
 
-[The sixth paper](research/paper-vi/paper.pdf) asks whether a temporary change in metabolism could leave a person better able to learn weeks later. There is a simple way to rule out one explanation for an improvement: **wait until those weeks have elapsed before inventing the lesson**. The participant could then have benefited from the earlier experience without having had any opportunity to practise or remember the answer. [The proposed human study](PROGRAMME.md#a-biological-prediction-that-could-fail) measures which clues people choose to inspect when they first put the lesson to use.
+## AI coding experiment
 
-The examples below let you change two things usually held fixed in a test: who chooses the question, and who gathers the evidence.
+Fixing a bug involves finding the relevant code and knowing how to change it. To measure how much the search mattered, we asked Claude Sonnet 5.5 to fix the same 100 bugs twice, using code that two other models had found.
 
-* [Give the first column of a grid, or give any column.](https://hyper-stition.github.io/auxesis-lab/#theorem) The reader who wins 75% to 50% under the first instruction loses 75% to 100% under the second. You can see exactly which digits each reader knows.
-* [Give the same model the same bug report, but change the files it can read.](https://hyper-stition.github.io/auxesis-lab/#replay) Claude Sonnet fixed 58 of 100 bugs with the material Haiku collected and 77 with the material Sol collected. [Compare the two patches for one bug](https://hyper-stition.github.io/auxesis-lab/#replay/sympy__sympy-15017/OS/HS) or [run the comparison with your own models](HARNESS.md).
+When Claude Haiku 5.5 did the search, **58 of Sonnet’s fixes passed the tests**. When GPT-6.2 Sol did the search, **77 passed**.
 
-[Biological sources and open problems](PROGRAMME.md) · [Run the calculations locally](#reproduce-the-calculation) · [Software repair results](#replay-the-experiment)
+[Compare the two attempts on a bug in SymPy](https://hyper-stition.github.io/auxesis-lab/#replay/sympy__sympy-15017/OS/HS). An array contained one number, but `len()` returned zero.
+
+- **Haiku** found the function that returned the length. Sonnet added a special case to return one. Three of four tests passed.
+- **Sol** also found the code that calculated the length when the array was created. Sonnet changed that calculation. All four tests passed.
+
+### Replay the experiment
+
+For each bug we asked three models to search the repository independently. We saved the lines of code each model read and any test output, then gave those materials and the bug report to each of the three models in turn. Each started a fresh session and had one attempt to write a patch, with no further access to the repository.
+
+That gave us nine attempts per bug. Each number below is the **number of patches that applied and passed all selected tests out of 100**. Read down a column to keep the model writing the patch the same. Read across a row to give different models exactly the same information.
+
+| Searched the codebase | Haiku wrote the patch | Sonnet wrote the patch | Sol wrote the patch |
+|---|---:|---:|---:|
+| Haiku | 58 | **58** | 69 |
+| Sonnet | 66 | **72** | 81 |
+| Sol | 71 | **77** | 77 |
+
+[Inspect all 900 attempts](https://hyper-stition.github.io/auxesis-lab/#replay) · [Download the data](data/cases.json) · [Test your own models](HARNESS.md)
+
+<details>
+<summary>Which bugs account for the 19 extra passes?</summary>
+
+With Sonnet writing the patch, 57 bugs passed both ways and 22 failed both ways. On 20 bugs only the attempt using Sol’s search passed. On one bug only the attempt using Haiku’s search passed. The difference was 19 percentage points (paired 95% confidence interval: 10.5 to 27.2; Holm-adjusted *p* = 0.00046).
+
+Of those 20 gains, 11 involved a patch that applied but failed a test with Haiku’s input. The other nine attempts with Haiku’s input failed before testing: the proposed edit could not be applied. The comparison includes the ability to reproduce source text exactly.
+
+We selected 100 [SWE-bench Verified issues](data/README.md) from five Python projects and used a subset of tests that ran on Windows. These scores use a different grading procedure from the official leaderboard. A provider quota interrupted the [original run](data/PRIMARY.md) on 38 bugs. The [completed analysis](data/RECOVERY.md) kept 713 of the original 900 attempts and filled the gaps, repeating a completed attempt only if its input changed.
+
+</details>
+
+## Grid experiment
+
+We assigned the models every bug. If they could inspect a project first and **choose which bug to fix**, would we still prefer the same model? The coding results above leave that question open.
+
+[Try the grid experiment](https://hyper-stition.github.io/auxesis-lab/#theorem). You get one point for reporting all three digits in one column of a hidden grid. We show you a randomly selected column. If you can choose which column to report, you can always score by naming the one you saw. If we ask for column 1, you may have to guess.
+
+Now suppose we offer you a coin flip instead. Heads, you see the whole grid. Tails, you see one random row. For **any column we assign in advance**, taking the offer improves your odds from 50% to 75%. If you can choose a column after seeing the clue, taking the same offer cuts your odds from 100% to 75%.
+
+[Paper VI, §8](research/paper-vi/paper.pdf) proves a stronger result. In a larger example, one way of gathering information gives better odds on every question with a single correct answer that varies from case to case. Yet the other can win by nearly 100 percentage points when you may choose which question to answer. The comparison assumes equally likely cases, optimal guesses and credit only for exact answers.
+
+## Reproduce the calculation
+
+Python 3.10 or later. After cloning, both commands run offline with no packages to install.
+
+```sh
+git clone https://github.com/hyper-stition/auxesis-lab.git
+cd auxesis-lab
+python auxesis.py
+python demo.py
+```
+
+- `auxesis.py` checks the 900 saved test results and recalculates the table and 18 paired comparisons. It uses the recorded outcomes without calling a model or running generated code.
+- `demo.py` calculates the best possible scores on all 16 grids and checks all 65,534 yes-or-no questions whose answers vary across those grids.
+
+### Use your own models
+
+The [integration guide](HARNESS.md) covers Python functions, command-line programs and OpenAI-compatible chat endpoints. You can reuse the searches from the coding experiment to compare new models without paying to search the repositories again.
+
+```sh
+python example.py
+python auxesis.py export --id sympy__sympy-15017 --file prompts.jsonl
+python -m unittest -v
+```
+
+`example.py` runs the grid task with two local solvers. The export command saves the three inputs for the SymPy bug. Give your model the [writing instructions](data/writer.txt) and only the `prompt` field of each record. Keep the model names and outcomes out of its input.
 
 ## Papers
+
+The biological question behind the series is whether a temporary change in a person’s metabolism could have a lasting effect on how they learn. [The proposed study](PROGRAMME.md#a-biological-prediction-that-could-fail) introduces a new task four weeks later and records which clues participants choose before they receive any feedback.
 
 | | Manuscript | Proofs and reproduction |
 |---|---|---|
@@ -24,65 +89,12 @@ The examples below let you change two things usually held fixed in a test: who c
 | 05 | [Equivalence and Singularity of Markov-Modulated Poisson Processes under Scheduled and Event-Triggered Observation](papers/observation/paper.pdf) | [Numerical checks](papers/observation/README.md) |
 | 06 | [From Return to Auxesis: How a living system acquires the means of learning again](research/paper-vi/paper.pdf) | [Guide](research/paper-vi/PAPER.md) · [Proofs](research/paper-vi/PHASE2.md) · [Prior work](research/paper-vi/NOVELTY.md) |
 
-## Reproduce the calculation
+[Research background and open problems](PROGRAMME.md) · [Read the series online](https://auxesis.feint.cc/#papers) · [Download all six papers and supporting files](https://auxesis.feint.cc/auxesis-research.zip)
 
-Python 3.10 or later. Both commands run offline with the standard library.
+<details>
+<summary>Run the mathematical checks for Paper VI</summary>
 
-```sh
-git clone https://github.com/hyper-stition/auxesis-lab.git
-cd auxesis-lab
-python demo.py
-python auxesis.py
-```
-
-**`demo.py`** works through every possible grid in [the first example](https://hyper-stition.github.io/auxesis-lab/#theorem). Each row and column contains zero or two ones, so a row beginning `1 0` must end in `1`. One reader sees a random row, the other a random column. On half the rounds the row reader also gets to see the entire grid.
-
-| What the examiner asks for | Row reader, with the extra look | Column reader |
-|---|---:|---:|
-| Give all three digits of **the first** column | 75% | 50% |
-| Name **any** column and give all three digits | 75% | 100% |
-
-The row reader knows one digit of every column. Whichever column they pick, two equally likely ways of filling it in remain. They get half of those guesses right, plus every round on which they see the whole grid. The column reader knows one column in full. On the first test that happens to be the required column one time in three; otherwise the reader must guess among four possible columns. On the second test the reader can always report the column they saw.
-
-Could the examiner restore the column reader’s advantage by asking a particularly clever yes-or-no question? There are only 16 legal grids, so we can try every way of dividing them into a “yes” set and a “no” set. The row reader does better on **all 65,534** divisions with at least one grid on each side.
-
-[Section 8 of Paper VI](research/paper-vi/paper.pdf) proves a stronger result for a different family of examples. One reader can be more likely to answer correctly on every fixed question with a unique answer, even when there are more than two possible answers. Yet the other reader can win by nearly 100 percentage points when allowed to choose which question to answer. Both readers use the best possible rule for their observations, all hidden states are equally likely, and only exact answers score.
-
-**`auxesis.py`** reads the saved test results for 900 proposed patches and reconstructs the table below. It runs neither the models nor their code.
-
-## Replay the experiment
-
-[Inspect a single bug](https://hyper-stition.github.io/auxesis-lab/#replay/sympy__sympy-15017/OS/HS) · [All 900 trials](https://hyper-stition.github.io/auxesis-lab/#replay) · [Methods and data](data/README.md)
-
-In [SymPy issue 15017](https://hyper-stition.github.io/auxesis-lab/#replay/sympy__sympy-15017/OS/HS), `len(sympy.Array(3))` returned zero even though iterating over the array produced one item. Haiku sent Sonnet the 31 lines around `__len__`. Sonnet added a special case there to return one. The patch applied, but a test of array construction still failed.
-
-Sol also retrieved the code that **calculated the length when the array was created**. This time Sonnet changed that calculation in both the dense and sparse array implementations. All four selected tests passed. The two attempts had the same bug report and the same model writing the fix.
-
-This was one of 100 selected SWE-bench Verified bugs. On each bug, three models could each take up to eight actions to search the repository, read files or run tests. We saved the lines read and the test output, then discarded the model’s commentary. Each of the three models got a fresh attempt to write a patch from each of the three records, with no further access to the repository.
-
-**Patches passing the selected regression and control tests, out of 100.**
-
-| Searched the repository ↓ / Wrote the patch → | Claude Haiku 5.5 | Claude Sonnet 5.5 | GPT-6.2 Sol |
-|---|---:|---:|---:|
-| Claude Haiku 5.5 | 58 | 58 | 69 |
-| Claude Sonnet 5.5 | 66 | 72 | 81 |
-| GPT-6.2 Sol | 71 | 77 | 77 |
-
-With Sonnet writing both patches, switching from Haiku’s evidence to Sol’s turned 20 failures into successes and one success into a failure. The paired difference was **+19 percentage points** (95% CI +10.5 to +27.2; Holm-adjusted *p* = 0.00046). In eleven of those twenty wins, the losing patch applied and failed a regression. In nine, it never applied. The difference therefore includes the writer’s ability to reproduce the exact text of an edit.
-
-A provider quota interrupted work on 38 bugs in the [original run](data/PRIMARY.md). The [completed analysis](data/RECOVERY.md) retained 713 of the original 900 attempts and filled the gaps, rerunning writers when the material they received changed. The two reports therefore share most of their data. We used a subset of tests that ran on Windows, so these scores cannot be compared directly with the official SWE-bench leaderboard.
-
-## Use your own models
-
-[The replay interface](HARNESS.md) accepts Python callbacks, a command reading standard input, or a chat-completions endpoint. Investigators, writers and the grader can come from different harnesses. The small [worked example](example.py) runs locally. To test a writer on an archived issue, pass only the exported `prompt` and the common [writer instruction](data/writer.txt); the investigator label is for the scorer.
-
-```sh
-python example.py
-python auxesis.py export --id sympy__sympy-15017 --file prompts.jsonl
-python -m unittest -v
-```
-
-For the numerical companions to Paper VI, including the seven independent optimisation comparisons:
+These checks include seven independent optimisation comparisons. They require NumPy and SciPy.
 
 ```sh
 python -m pip install numpy scipy
@@ -90,4 +102,6 @@ python research/paper-vi/check.py
 python research/paper-vi/check_phase2.py
 ```
 
-[Source notices](data/README.md#sources-and-rights) · [Contact Miles Shelley](mailto:miles@feint.cc)
+</details>
+
+[Miles Shelley](mailto:miles@feint.cc) · [FEINT Research](https://feint.cc/) · [Citation](CITATION.cff) · [Source notices](data/README.md#sources-and-rights)

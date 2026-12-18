@@ -1,12 +1,12 @@
-# What would count as growth?
+# AUXESIS research programme
 
 **Miles Shelley · FEINT Research** &nbsp; / &nbsp; [AUXESIS](https://auxesis.feint.cc/) · [Repository](README.md)
 
-A tissue may recover its old response when the materials that once produced it have disappeared. A learner presents a harder problem. Something it undergoes today might affect its ability to profit from a lesson that nobody has thought of giving it yet. How could we tell whether the change was a gain in competence, an exchange of one specialism for another, or merely a change in how readily an existing competence is expressed?
+We study how living systems preserve existing abilities and acquire new ones. The distinction matters when we evaluate learning. A person who has practised a task may remember the answers, know how to work them out, or have acquired a method they can use on unfamiliar problems. To tell those explanations apart we need to vary what the person has seen before and what they can choose to investigate.
 
-## Six papers, two routes through them
+## The six papers
 
-For the mathematics of inquiry, start with **III → V → VI**. For the biology, start with **I → II → VI**. Paper IV takes up a separate experimental danger: an examiner can inadvertently give a procedure access to the very sample supposed to test it.
+Papers I and II examine what a system must retain to recover after a disturbance. Papers III and V examine how the order and timing of observations affect what we can learn. Paper VI brings the two questions together: can we acquire a new way of gathering information while retaining the old one? Paper IV deals with a related issue in testing AI systems: how to choose a threshold for auditing model behaviour and evaluate it on independent data.
 
 | Paper | The question | Reproduction |
 |---|---|---|
@@ -14,7 +14,7 @@ For the mathematics of inquiry, start with **III → V → VI**. For the biology
 | II · [Stationary Shielding, Exact Reduction, and Regeneration in Finite Markov Systems](papers/mathematics/paper.pdf) | Can stationary agreement conceal different future responses? | [Proof supplement](papers/mathematics/supplement.pdf) · [Checks](papers/mathematics/README.md) |
 | III · [Conditional Value of Information in Finite Sequential Decision Problems](papers/evidence/paper.pdf) | When can an observation with no immediate value justify acquiring a second one? | [Code](papers/evidence/README.md) |
 | IV · [Finite-Sample Audit Threshold Calibration and the Safety of AI-Control Monitoring](papers/monitor/paper.pdf) | What changes if an audit threshold is chosen on an independent sample? | [Data and reproduction](papers/monitor/README.md) |
-| V · [Equivalence and Singularity of Markov-Modulated Poisson Processes under Scheduled and Event-Triggered Observation](papers/observation/paper.pdf) | What becomes observable when the reader can decide when to look? | [Checks](papers/observation/README.md) |
+| V · [Equivalence and Singularity of Markov-Modulated Poisson Processes under Scheduled and Event-Triggered Observation](papers/observation/paper.pdf) | What can we detect by recording events as they occur that we would miss by checking at regular intervals? | [Checks](papers/observation/README.md) |
 | VI · [From Return to Auxesis](research/paper-vi/paper.pdf) | Can two learners agree on every prescribed linear exam yet differ almost maximally in what they can discover? | [Guide](research/paper-vi/PAPER.md) · [Mathematical companion](research/paper-vi/PHASE2.md) |
 
 ## Intellectual genealogy
@@ -43,4 +43,3 @@ In [Yamaguchi et al., Fig. 7e–f](https://www.nature.com/articles/ncomms2088#Fi
 2. **A sharp subsidy.** For the rank-eight pair, the mathematical companion gives a binary lower bound of 2737/327680 and guarantees every finite-label win above 1/16. Which label partitions set the threshold?
 3. **A cleaner intervention on investigation.** If a patch writer can point to an edit rather than transcribe it, how much of the observed evidence advantage remains? In the [recovery analysis](data/RECOVERY.md), nine of twenty wins in one comparison involved a losing proposal that never applied.
 
-The finite comparisons admit exact answers. The animal and software experiments ask which of those distinctions survive contact with real learners.
