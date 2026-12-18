@@ -6,19 +6,22 @@
   <title>The grid experiment · AUXESIS</title>
   <meta name="description" content="Try a puzzle where you can choose which question to answer, or compare how three AI models searched for and fixed 100 software bugs.">
   <link rel="icon" href="feint-mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=2">
-  <script defer src="lab.js?v=2"></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script defer src="lab.js?v=3"></script>
 </head>
 <body>
-<header>
-  <a class="brand" href="https://feint.cc/"><img src="feint-mark.svg" width="62" height="40" alt="">FEINT</a>
-  <a class="repo" href="https://auxesis.feint.cc/">AUXESIS</a>
-  <a href="https://github.com/hyper-stition/auxesis-lab">GitHub</a>
-</header>
-<nav aria-label="AUXESIS experiments">
-  <a href="#theorem">Grid experiment</a>
-  <a href="#replay">AI coding experiment</a>
-  <a href="research/paper-vi/paper.pdf">Paper VI</a>
+<nav class="masthead" aria-label="Primary">
+  <a class="brand" href="https://feint.cc/" aria-label="FEINT home"><img src="feint-mark.svg" alt="" width="72" height="46"><span>FEINT</span></a>
+  <div class="site-nav">
+    <a href="#theorem">Grid</a>
+    <a href="#questions">65,536 questions</a>
+    <a href="#replay">AI coding</a>
+    <a href="research/paper-vi/paper.pdf">Paper VI</a>
+  </div>
+  <div class="site-links">
+    <a href="https://auxesis.feint.cc/">AUXESIS</a>
+    <a href="https://github.com/hyper-stition/auxesis-lab">GitHub</a>
+  </div>
 </nav>
 <noscript>To try a round, enable JavaScript. You can also <a href="https://github.com/hyper-stition/auxesis-lab">read the explanation and results on GitHub</a>.</noscript>
 <main>
@@ -118,24 +121,101 @@
       <p>For each clue, count the yes and no answers among the four possible grids. If three say yes, guessing yes earns a point three times in four. We repeat the count for every possible clue, including the rounds when the full grid is visible.</p>
       <p>With no extra information, the two clues tie on all 67 distinct tests of this form: specify groups of cells in advance, ask whether each group contains an odd number of ones, and award a point only if every answer is correct. <a href="https://github.com/hyper-stition/auxesis-lab/blob/main/demo.py">Python calculation</a></p>
     </details>
-    <details class="note">
-      <summary>Paper VI: a larger example with 65,536 questions</summary>
-      <div class="scale">
-        <div>
-          <p>In a separate example we pick two secret numbers. Each question asks for a calculation using those numbers. At the initial setting, two bytes identify the question and a third byte gives the answer. We can check a submission by doing just the calculation you chose.</p>
-          <p>We compare two clues, A and B. With B, you can always find a question you can answer exactly. With eight bits of information from A, your best chance of answering a question of your choice is 1 in 64, unless we also tell you the two numbers.</p>
-          <p>Suppose we disclose both numbers with clue A once in eight rounds. A now gives a better chance of success on <em>every</em> question set in advance that has one correct answer and whose answer varies. When you choose the question, B still gives you 100% against less than 14% with A.</p>
-          <a href="research/paper-vi/paper.pdf">Construction and proof in Paper VI, §8</a>
-        </div>
-        <div class="scalecontrol">
-          <div class="slider"><label for="rank">Bits in each clue before disclosure</label><output id="rankvalue" for="rank">8</output></div>
-          <input id="rank" type="range" min="4" max="48" step="2" value="8">
-          <label for="regime">How often do we disclose both numbers with A?</label>
-          <select id="regime"><option value="small">Less often as the list grows</option><option value="zero">Never</option><option value="half">Half the time</option></select>
-          <div id="large" aria-live="polite"></div>
-          <details class="note"><summary>Formula and assumptions</summary><p>For <i>k</i> bits per clue there are 2<sup>2<i>k</i></sup> questions. With A we disclose both numbers with probability <i>h</i>. Otherwise the best chance of answering a question of your choice is 2<sup>2−<i>k</i></sup>. The first setting uses <i>h</i> = 2<sup>1−<i>k</i>/2</sup>. For <i>h</i> &gt; 2<sup>−<i>k</i>/2</sup>, A gives a strictly higher score on every fixed question with a single correct answer that varies across inputs. We assume equally likely inputs, optimal use of each clue and credit only for exact answers.</p></details>
-        </div>
+  </section>
+
+  <section id="questions" aria-labelledby="sheetTitle">
+    <p class="section-heading">Paper VI · Sections 5 and 8</p>
+    <h2 id="sheetTitle">65,536 questions</h2>
+    <p class="lead">A random column was enough to guarantee you a point when you could pick the question. When we picked it, you had a one-in-three chance of seeing the column we wanted. What happens if we replace three questions with 65,536?</p>
+
+    <h3>Two spreadsheets</h3>
+    <p>Imagine two spreadsheets, A and B. Each has 256 rows and 256 columns, numbered 0 to 255. Each cell contains a number between 0 and 255.</p>
+    <p>We fill both sheets using just two secret numbers. We draw them independently at random from 0 to 255, with every pair equally likely. You know the formulas, so if you knew both numbers you could fill in every cell yourself.</p>
+    <p><strong>You choose the sheet. We choose a cell on it at random</strong> and show you its address and value. To score a point you must give the row, column and value of one cell <strong>on sheet B</strong>. You get one attempt.</p>
+    <p>Suppose you choose B and we show you this:</p>
+    <figure class="receipt">
+      <figcaption>Clue from sheet B</figcaption>
+      <dl><div><dt>Row</dt><dd>1</dd></div><div><dt>Column</dt><dd>0</dd></div><div><dt>Value</dt><dd>37</dd></div></dl>
+    </figure>
+    <p>If you can choose which cell to report, hand in <code>1, 0, 37</code>. You’ll score every time by copying the clue.</p>
+    <p>Now suppose we’d asked for row 1, column 0 <em>before</em> the draw. There’s only a <strong>1 in 65,536</strong> chance we’ll show you that cell. Your chance of getting it right is higher, about <strong>1 in 128</strong>, because even a different cell can help you guess.</p>
+
+    <h3>What can you work out from sheet A?</h3>
+    <p>Suppose you choose A instead, and see <strong>row 0, column 0: 37</strong>. In that particular cell we always put the first secret number. So you know the first number is 37. All 256 values of the second number are still equally likely.</p>
+    <p>Try to predict the value in B at row 1, column 0. You can do this by making a list. Put 37 and 0 into the formula for that cell, then 37 and 1, then 37 and 2, and so on. Count how often each answer comes up.</p>
+    <div class="worksheet">
+      <h4>Try a prediction for sheet B</h4>
+      <p>Keep the first secret number at 37. Change the cell or your guess to recalculate all 256 cases.</p>
+      <div class="sheet-fields">
+        <label>Row<input type="number" id="cellRow" min="0" max="255" required value="1"></label>
+        <label>Column<input type="number" id="cellCol" min="0" max="255" required value="0"></label>
+        <label>Your guess<input type="number" id="cellGuess" min="0" max="255" required value="37"></label>
       </div>
+      <div id="cellResult" role="status" aria-atomic="true"></div>
+      <div class="presets"><button data-cell="1,0">Original example</button><button data-cell="0,1">Row 0, column 1</button><button data-cell="0,0">Row 0, column 0</button></div>
+      <details class="note">
+        <summary>How to fill the two sheets</summary>
+        <p>Call the two secret numbers <i>x</i> and <i>y</i>. For row <i>a</i> and column <i>b</i>, the two entries are</p>
+        <p class="equation">A(<i>a</i>, <i>b</i>) = <i>x</i> + <i>ay</i> + (<i>by</i>)<sup>128</sup><br>B(<i>a</i>, <i>b</i>) = A(<i>a</i>, <i>b</i>) + <i>y</i><sup>64</sup>.</p>
+        <p>These are operations on bytes in the finite field GF(256). Addition is bitwise XOR. For multiplication we multiply binary polynomials and take the remainder modulo <i>t</i><sup>8</sup> + <i>t</i><sup>4</sup> + <i>t</i><sup>3</sup> + <i>t</i> + 1. For example, B(1, 0) = <i>x</i> + <i>y</i> + <i>y</i><sup>64</sup>. If <i>x</i> = 37 and <i>y</i> = 1, the two ones cancel and the answer is 37.</p>
+        <p><a href="https://github.com/hyper-stition/auxesis-lab/blob/main/research/paper-vi/check_phase2.py">Independent calculation in Python</a></p>
+      </details>
+    </div>
+    <p>In the original example, 37 appears four times. So do 63 other answers. Even the best guess earns a point only <strong>4 times in 256, or once in 64</strong>.</p>
+    <p>Could you improve your odds by searching the whole sheet for an easier question? <a href="research/paper-vi/paper.pdf">Section 5 of Paper VI</a> proves that for <em>any</em> clue from A, even the best choice of cell and answer in B gets exactly four of the 256 remaining cases right.</p>
+    <p>Either clue narrows the original 65,536 possible pairs of secret numbers down to 256. The difference is <em>which</em> 256. With a clue from B, all 256 pairs agree on at least one entry in B: the one you saw. With a clue from A, you can’t find a single entry in B where even five pairs agree.</p>
+
+    <h3>When would you prefer A?</h3>
+    <p>Let’s improve the offer. If you choose A, we roll an eight-sided die. On a 1, we give you both secret numbers instead of a cell. You can then calculate every entry in both sheets. On the other seven rolls you get the usual clue from A.</p>
+    <p>Over 512 rounds in which you choose the question, here’s what you’d expect:</p>
+    <dl class="tally">
+      <div><dt>Both numbers on 64 rounds, all correct</dt><dd>64 points</dd></div>
+      <div><dt>One cell on 448 rounds, one correct in 64</dt><dd>7 points</dd></div>
+      <div><dt>Total with A</dt><dd>71 / 512 = 13.87%</dd></div>
+      <div><dt>Total with B, copying the cell you see</dt><dd>512 / 512 = 100%</dd></div>
+    </dl>
+    <p>Now let’s change the question. Before the draw we ask, <strong>“Is the second secret number even?”</strong> With a single cell from either sheet, every possible second number still fits. For each one there’s exactly one first number that would give you the value you saw.</p>
+    <p>With B, you’re back to a coin flip. With A, you’d expect to get all 64 rounds with both numbers right, plus half the other 448. That’s 288 out of 512, or <strong>56.25% against 50%</strong>.</p>
+    <p>Even if we ask for a particular cell in B, you should choose A. In fact, <a href="research/paper-vi/paper.pdf">Section 8</a> proves that <strong>A now gives you better odds on every question we can set in advance</strong>, provided there’s one right answer for each pair of numbers and it isn’t always the same.</p>
+    <p>So we could test you on all 65,536 cells separately and recommend A every time. If your actual job is to find one cell you can report correctly, that recommendation would cost you more than 86 points per 100 rounds.</p>
+    <details class="note">
+      <summary>Why this holds for every assigned question</summary>
+      <p>Start with no clue and always guess the most common answer. For these sheets the proof bounds how many of your mistakes you could avoid, on average, with one random cell from B. Even with the best strategy, you can eliminate at most one mistake in sixteen.</p>
+      <p>With A you could ignore the cell entirely and change your guess only when you get both numbers. That alone eliminates one mistake in eight on average. The die roll is independent of the secret numbers, so the argument works even for a question on which you almost never make a mistake.</p>
+    </details>
+
+    <h3>Change the size of the experiment</h3>
+    <p>Eight bits give us 256 possible values per cell. Move the slider to change that number, or choose “Never” to take away the extra help with A. The first two questions below are assigned in advance. Only the last lets you choose.</p>
+    <div class="scalecontrol">
+      <div class="sheet-settings">
+        <div>
+          <div class="slider"><label for="rank">Bits per cell</label><output id="rankvalue" for="rank">8</output></div>
+          <input id="rank" type="range" min="4" max="48" step="2" value="8">
+        </div>
+        <label>How often do you get both numbers with A?
+          <select id="regime"><option value="small">Once in 8 rounds</option><option value="zero">Never</option><option value="half">Half the time</option></select>
+        </label>
+      </div>
+      <div id="large" aria-live="polite" aria-atomic="true">
+        <p id="dimensions"></p>
+        <table class="scores">
+          <caption>Best chance of a correct answer</caption>
+          <thead><tr><th>Question</th><th class="a">With A</th><th class="b">With B</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Is the second number even?</th><td id="evenA"></td><td>50%</td></tr>
+            <tr><th scope="row">What’s in B at row 1, column 0?</th><td id="fixedA"></td><td id="fixedB"></td></tr>
+            <tr><th scope="row">Report any cell in B</th><td id="choiceA"></td><td>100%</td></tr>
+          </tbody>
+        </table>
+        <p id="comparisonRule"></p>
+      </div>
+      <button type="button" id="resetScale" class="small">Reset to the eight-bit example</button>
+    </div>
+    <details class="note">
+      <summary>How to calculate the scores</summary>
+      <p>For a cell with <i>k</i> bits there are <i>q</i> = 2<sup><i>k</i></sup> rows and as many columns. The first setting gives you both numbers with probability <i>h</i> = 2/√<i>q</i>. That’s an extra <i>kh</i> bits on average. The guarantee for all assigned questions holds when <i>h</i> &gt; 1/√<i>q</i>.</p>
+      <p>Without the extra help, your best chance on a specific cell is (2<i>q</i> − 1)/<i>q</i>² with either sheet. To see why, draw two possible secret pairs independently given the same clue. The second numbers agree with probability 1/<i>q</i>, in which case the first numbers agree too. Otherwise the random row of the clue gives exactly one chance in <i>q</i> that the two pairs yield the same answer for the assigned cell. These probabilities add up to 1/<i>q</i> + (1 − 1/<i>q</i>)/<i>q</i>.</p>
+      <p>For each clue the possible answers are equally likely because the formula is linear in the bits of the two numbers. So the chance that two answers agree is also the chance that the best guess is right. When you choose the cell, the best rates are 4/<i>q</i> with A and 1 with B. For any ordinary score <i>s</i> with A, giving both numbers on a fraction <i>h</i> of rounds changes it to <i>h</i> + (1 − <i>h</i>)<i>s</i>.</p>
     </details>
   </section>
   <a class="next" href="#replay">AI coding experiment: finding and fixing bugs</a>

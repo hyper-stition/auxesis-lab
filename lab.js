@@ -146,23 +146,78 @@ function reversal() {
 }
 $('subsidy').oninput=reversal;
 for(const b of document.querySelectorAll('[data-p]')) b.onclick=()=>{$('subsidy').value=b.dataset.p;reversal();};
-function scale() {
-  const k=+$('rank').value, h={small:2**(1-k/2),zero:0,half:0.5}[$('regime').value];
-  const a=h+(1-h)*2**(2-k), out=$('large'); out.replaceChildren();$('rankvalue').textContent=k;
-  const fmt=x=>Number(x.toPrecision(7)).toString();
-  for(const [key,val] of [
-    ['Questions to choose from',(1n<<BigInt(2*k)).toLocaleString('en-US')],
-    ['Both numbers disclosed with A',fmt(h*100)+'% of rounds'],
-    ['Extra information with A, on average',fmt(h*k)+(h*k===1?' bit':' bits')],
-    ['You choose with A',fmt(a*100)+'% correct'],
-    ['You choose with B','100% correct'],
-    ['Higher score with A on every assigned question that varies',h>2**(-k/2)?'Guaranteed':'Not guaranteed']
-  ]) {
-    const div=node('div',undefined,'stat');div.append(node('span',key),node('b',val));out.append(div);
+// Paper VI §8: arithmetic on bytes in the same polynomial basis as check_phase2.py.
+function multiply(a,b) {
+  let value=0;
+  while(b) {
+    if(b&1) value^=a;
+    b>>=1;
+    a=(a<<1)^((a&128)?0x11b:0);
   }
+  return value;
+}
+const powers64=new Uint8Array(256);
+const powers128=new Uint8Array(256);
+for(let y=0;y<256;y++) {
+  let power=y;
+  for(let i=0;i<6;i++) power=multiply(power,power);
+  powers64[y]=power;
+  powers128[y]=multiply(power,power);
+}
+const fields=[$('cellRow'),$('cellCol'),$('cellGuess')];
+function predictCell() {
+  const out=$('cellResult');
+  if(fields.some(f=>!f.validity.valid)) {
+    out.textContent='Use a whole number from 0 to 255 in each box.';
+    return;
+  }
+  const [a,b,guess]=fields.map(f=>f.valueAsNumber);
+  const matches=[], counts=new Uint16Array(256);
+  let distinct=0;
+  for(let y=0;y<256;y++) {
+    const v=37^multiply(a,y)^powers128[multiply(b,y)]^powers64[y];
+    if(counts[v]===0) distinct++;
+    counts[v]++;
+    if(v===guess) matches.push(y);
+  }
+  const list=matches.length?' Matching second numbers: '+matches.join(', ')+'.':'';
+  out.replaceChildren(node('strong',`${matches.length} of 256 cases ${matches.length===1?'matches':'match'} your guess.`),
+    node('span',`${list} There are ${distinct} possible answers, each equally likely. Your best chance is 1 in ${distinct}.`));
+}
+for(const field of fields) field.oninput=predictCell;
+for(const button of document.querySelectorAll('[data-cell]')) {
+  button.onclick=()=>{
+    const values=button.dataset.cell.split(',');
+    fields[0].value=values[0];fields[1].value=values[1];fields[2].value=37;
+    predictCell();
+  };
+}
+const numberFormat=new Intl.NumberFormat('en-US');
+function percent(p) {
+  const value=100*p;
+  return Number(value>=0.1&&value<10?value.toFixed(4):value.toPrecision(4))+'%';
+}
+function scale() {
+  const k=Number($('rank').value), q=2**k, interval=Math.sqrt(q)/2;
+  const h={small:1/interval,zero:0,half:0.5}[$('regime').value];
+  const fixed=(2*q-1)/(q*q);
+  const withHelp=p=>h+(1-h)*p;
+  $('rankvalue').textContent=k;
+  $('regime').options[0].textContent=`Once in ${numberFormat.format(interval)} rounds`;
+  const side=numberFormat.format(q), cells=numberFormat.format(BigInt(q)**2n);
+  $('dimensions').textContent=`Each sheet has ${side} rows and ${side} columns: ${cells} questions.`;
+  const even=percent(withHelp(0.5));
+  $('evenA').textContent=h>0&&even==='50%'?'>50%':even;
+  $('fixedA').textContent=percent(withHelp(fixed));
+  $('fixedB').textContent=percent(fixed);
+  $('choiceA').textContent=percent(withHelp(4/q));
+  $('comparisonRule').textContent=h===0
+    ? 'Both clues give the same amount of information. The scores tie on these two assigned questions. When you choose, you can always score with B.'
+    : `With A you get both numbers on ${percent(h)} of rounds, an extra ${Number((h*k).toPrecision(6))} ${h*k===1?'bit':'bits'} on average. That’s enough to do better on every assigned question whose answer varies. With free choice, B is still better.`;
 }
 $('rank').oninput=scale;$('regime').onchange=scale;
-deal();reversal();scale();
+$('resetScale').onclick=()=>{$('rank').value=8;$('regime').value='small';scale();};
+deal();reversal();predictCell();scale();
 
 const names={H:'Haiku',S:'Sonnet',O:'Sol'}, arms=Object.keys(names);
 const label=k=>`${names[k[0]]} searched, ${names[k[1]]} wrote the fix`;
@@ -324,10 +379,15 @@ function route() {
   const [page]=location.hash.slice(1).split('/');
   if(page==='papers') return location.replace('https://auxesis.feint.cc/#papers');
   const name=page==='replay'?'replay':'theorem';
-  document.title=$(name).querySelector('h1').textContent+' · AUXESIS';
+  const chapter=page==='questions'?'questions':name;
+  document.title=(chapter==='questions'?$('sheetTitle'):$(name).querySelector('h1')).textContent+' · AUXESIS';
   for(const tab of document.querySelectorAll('main > section')) tab.hidden=tab.id!==name;
-  for(const a of document.querySelectorAll('nav a')) {if(a.hash==='#'+name) a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
-  scrollTo(0,0);
+  for(const a of document.querySelectorAll('.site-nav a')) {
+    if(a.hash==='#'+chapter) a.setAttribute('aria-current','location');
+    else a.removeAttribute('aria-current');
+  }
+  if(chapter==='questions') $('questions').scrollIntoView({block:'start'});
+  else scrollTo(0,0);
   if(name==='replay') {
     if(records) showStudy();else load();
   }
