@@ -1,4 +1,4 @@
-[![AUXESIS — Rediscovering Superintelligence from Biology.](auxesis.jpg)](https://auxesis.feint.cc/)
+[![AUXESIS — When incomplete information suffices for decision, control, and learning.](auxesis.jpg)](https://auxesis.feint.cc/)
 
 **AUXESIS is a research programme on how living systems acquire new abilities whilst retaining the ones they already have.** One ability we study is learning where to look for information when faced with an unfamiliar problem.
 
@@ -27,6 +27,9 @@ That gave us nine attempts per bug. Each number below is the **number of patches
 | Sonnet | 66 | **72** | 81 |
 | Sol | 71 | **77** | 77 |
 
+- **Routing trade-off:** Haiku with Sol’s search nearly matched Sonnet’s self-replay (71% vs 72%). With Haiku’s search held fixed, switching the writer from Haiku to Sonnet added zero net passes (58% each).
+- **Formatting confound:** Requiring exact formatting for both search commands and patches (`strict_both`) changes Sonnet’s self-replay from **72% to 5%** and Sonnet search → Sol writer from **81% to 10%**. Sol’s self-replay stays at **77%**. These are the same attempts under a stricter scoring rule.
+
 [Inspect all 900 attempts](https://auxesis.feint.cc/lab/#replay) · [Download the data](data/cases.json) · [Test your own models](HARNESS.md)
 
 <details>
@@ -36,7 +39,9 @@ With Sonnet writing the patch, 57 bugs passed both ways and 22 failed both ways.
 
 Of those 20 gains, 11 involved a patch that applied but failed a test with Haiku’s input. The other nine attempts with Haiku’s input failed before testing: the proposed edit could not be applied. The comparison includes the ability to reproduce source text exactly.
 
-We selected 100 [SWE-bench Verified issues](data/README.md) from five Python projects and used a subset of tests that ran on Windows. These scores use a different grading procedure from the official leaderboard. A provider quota interrupted the [original run](data/PRIMARY.md) on 38 bugs. The [completed analysis](data/RECOVERY.md) kept 713 of the original 900 attempts and filled the gaps, repeating a completed attempt only if its input changed.
+We selected 100 [SWE-bench Verified issues](data/README.md) from five Python projects and used a subset of tests that ran on Windows. A provider quota interrupted the [original run](data/PRIMARY.md) on 38 bugs. The [completed analysis](data/RECOVERY.md) kept 713 of the original 900 attempts and filled the gaps, repeating a completed attempt only if its input changed.
+
+We use Verified to test the Replay Matrix method; [OpenAI’s February 2026 audit](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/) found flawed tests and evidence of training contamination, so these scores should not be read as a frontier ranking. None of the 629 passing patches (out of 900 attempts) edited a file absent from the writer’s evidence packet. That includes 16 passes whose packets missed at least one file from the original fix, and it does not rule out memorisation.
 
 </details>
 
@@ -61,7 +66,7 @@ python auxesis.py
 python demo.py
 ```
 
-- `auxesis.py` checks the 900 saved test results and recalculates the table and 18 paired comparisons. It uses the recorded outcomes without calling a model or running generated code.
+- `auxesis.py` checks the 900 saved test results and recalculates the table and 18 single-role switches. The [full report](data/RECOVERY.md) adjusts for 22 tests using Holm’s method. The script uses recorded outcomes without calling a model or running generated code.
 - `demo.py` calculates the best possible scores on all 16 grids and checks all 65,534 yes-or-no questions whose answers vary across those grids.
 
 ### Use your own models
