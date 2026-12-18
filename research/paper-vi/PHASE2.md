@@ -2,7 +2,7 @@
 
 [Proof checks](check_phase2.py) · [Phase 1 and priority review](NOVELTY.md) · [Paper VI](paper.tex)
 
-An examiner may be perfectly willing to accept any true answer and still insist that all successful candidates give the same one. Relaxing the second requirement changes the comparison of investigators. In the example developed below, an investigator who loses on every nonconstant question with a unique correct answer can nevertheless earn almost the entire available reward more than the winner when either may choose a true statement to certify. The extra information given to the winner can tend to zero **in bits**.
+An examiner may be perfectly willing to accept any true answer and still insist that all successful candidates give the same one. Relaxing the second requirement changes the comparison of investigators. In the example developed below, an investigator who loses on every nonconstant question with a unique correct answer can nevertheless earn almost the entire available reward more than the winner when each may select a question from the menu after observation. We compare information channels with optimal decoders. A correct answer earns the stated reward even if the decoder had to guess. The extra information given to the winner can tend to zero **in bits**.
 
 Two prices enter this result. The price of a guarantee over all channels is revelation of the whole world on half the trials. The price for the particular instruments in Paper VI falls exponentially with the number of bits observed. Confusing the two would turn a worst-case theorem into a very expensive prescription for an experiment.
 
@@ -46,7 +46,7 @@ $$h>\max_{f:e_P(f)>0}\left(1-\frac{e_Q(f)}{e_P(f)}\right). \tag{2}$$
 
 An empty maximum is $-\infty$; intersect the answer with $[0,1]$. The endpoints follow by multiplying $e_P$ by $1-h$. With matching laws on a connected finite space the maximum is strictly below $1/2$. Over **all** such pairs no smaller universal number works: in the sharp example with $\epsilon=0$ the threshold for the identity label is $1-1/(2-t/u)$, approaching $1/2$ as $t\downarrow0$. This holds for each fixed $M$, including two. A very small absolute error can determine a large relative subsidy.
 
-Equation (2) is computable without representing every answer string. For a partition into label cells $A$, accuracy is $\sum_y\max_A\sum_{x\in A}\pi_x E(y\mid x)$. Enumerating unlabelled partitions with at most $M$ cells gives an exact finite test, usually an expensive one. On the 16-state board with either direction subsidised the binary threshold can be read directly from the exhaustive calculation in [the verifier](check_phase2.py). The large-family bounds below avoid this enumeration.
+Equation (2) is computable without representing every answer string. For a partition into label cells $A$, accuracy is $\sum_y\max_A\sum_{x\in A}\pi_x E(y\mid x)$. Enumerating unlabelled partitions with at most $M$ cells gives an exact finite test, usually an expensive one. The 3 × 3 board has 16 equally likely states: four independent fair bits fill the top left 2 × 2 square, and even parity in every row and column fixes the remaining cells. With either direction subsidised, [the verifier](check_phase2.py) computes the binary threshold exhaustively. The large-family bounds below avoid this enumeration.
 
 ### Theorem 2. Which losses travel with the copy law?
 

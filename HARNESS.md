@@ -12,7 +12,7 @@ python example.py --jsonl > trials.jsonl
 python auxesis.py score --file trials.jsonl
 ```
 
-Each program chooses one column and gives its three digits. We try each of the 16 possible grids with each of the three possible rows or columns as the clue. The first two digits determine the third, so the input contains only those two digits and their location.
+Four independent fair bits fill the upper left 2 × 2 block of a 3 × 3 grid. Even parity in every row and column fixes the other five cells, giving 16 equally likely worlds. Each program chooses a column and gives its three digits. We pair every grid with each possible row or column clue. The first two digits determine the third, so the input contains only those two digits and their location.
 
 The `parity` solver gets 24 of 48 answers right with a row and 48 of 48 with a column. The `constant` solver always answers `1 000` (column 1 contains three zeros) and scores 12 of 48 with either clue. These commands need no packages, account or network access.
 

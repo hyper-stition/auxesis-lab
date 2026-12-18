@@ -78,7 +78,8 @@ def board():
             assert results == {F(1) if d == j else F(1, 2)}
             pay[j, d] = results.pop()
     assert mean([posterior_score(line[:2], [ROWS[0]]) for line in ROWS]) == F(1, 2)
-    print('16 boards, 67 fixed target spaces: equal means. Menu scores (choice, goal):',
+    print('Four independent fair bits and even parity in every row and column give 16 equally likely 3 by 3 boards.')
+    print('67 fixed target spaces: equal means. Menu scores (choice, goal):',
           {pair: str(score) for pair, score in pay.items()})
     return pay
 

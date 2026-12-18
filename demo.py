@@ -49,7 +49,8 @@ def main():
     tests = {span(b) for d in range(5) for b in combinations(range(1, 16), d)}
     assert len(tests) == 67 and all(best(row,[w]) == best(col,[w]) for w in tests)
     print('Report one column of a hidden grid, from top to bottom.')
-    print('Each row and column is 000, 011, 101 or 110. There are 16 possible grids.')
+    print('Four independent fair bits fill the upper-left 2 by 2 block of a 3 by 3 grid.')
+    print('Even parity in every row and column determines the rest: 16 equally likely grids.')
     assert best(row,ROWS) == best(col,COLS) == 1
     assert best(col,ROWS) == best(row,COLS) == F(1,2)
     print('The first clue shows a random row. The second shows a random column.')

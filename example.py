@@ -7,7 +7,8 @@ from itertools import product
 from auxesis import chat, command, matrix, replay
 from demo import ROWS, COLS, answers
 
-INSTRUCTION = '''Each row and column of a binary 3 by 3 grid has even parity. Indices are 1, 2, 3.
+INSTRUCTION = '''Four independent fair bits fill the top left 2 by 2 block of a binary 3 by 3 grid.
+Every row and column has even parity, giving 16 equally likely grids. Indices are 1, 2, 3.
 The observation gives two readings in order, starting from the left of a row or top of a column.
 Name and complete ANY one column. Output exactly its index, a space and three bits from top to bottom.
 For example, 2 101 means column two is 101. Never explain your answer.\n'''

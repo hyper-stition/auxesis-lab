@@ -40,7 +40,17 @@ Both `.dat` files are produced by `reproduce.py` and read directly by PGFPlots; 
 
 ## What to compare
 
-At a nominal 2% benign budget, five-shift BigCodeBench recall was 50.17% with a test-tuned cutoff, 49.81% with the eighth-largest held-out calibration score, and 21.30% with the third-largest (the 95% population rule). Of the 28.87-point mean gap, 0.36 points came from changing samples at the same rank (and switching to strict exceedance); 28.51 came from tightening the rank on the same calibration scores. Neither published protocol was replayed and none of these differences measures deployment safety.
+The five-shift ranking was held fixed within each partition. At a nominal 2% benign audit budget, the cutoff determines how much of that budget the monitor can use. The figures below measure retrospective per-output recall on BigCodeBench. No live control protocol was replayed.
+
+| Cutoff rule | Rank from the top of 380 benign calibration scores | Recall |
+|---|---:|---:|
+| Test-tuned reference | Set on test scores | 50.17% |
+| Same rank on independent calibration data | 8 | 49.81% |
+| Mean-valid (budget respected in expectation) | 7 | 44.29% |
+| 95% population guarantee | 3 | 21.30% |
+| At most 5% risk of overrun in a fresh batch of 380 | 2 | 14.76% |
+
+Moving the cutoff to an independent sample and switching to strict exceedance cost 0.36 percentage points. Tightening the rank from eight to three on the same sample cost a further 28.51 points. Conditional on the separately fitted ranking, independent and identically distributed continuous benign scores give an expected flag rate of 3/381 = 0.787% at rank three. The population guarantee therefore uses only 39.4% of the nominal budget in expectation.
 
 With 380 calibration and 380 benign test records, the empirical, mean-valid and 95% population rules exceeded 2% in 52, 38 and 8 of 100 test partitions. Under the IID continuous model the corresponding fresh-batch probabilities are 50.0%, 39.4% and 5.4%; the population overrun probabilities are 50.9%, 36.2% and 1.8%. For a 5% *batch* overrun criterion the largest admissible deterministic rank is two, with 14.76% measured five-shift recall. The batch probability follows from exchangeable ranks without a population-rate model; strict exceedance is conservative with ties.
 

@@ -8,11 +8,11 @@ This repository contains [six papers](#papers), the [Withdrawal Test](experiment
 
 [Interactive example](https://auxesis.feint.cc/#benchmark-blindness) · Paper VI ([online](https://auxesis.feint.cc/papers/auxesis/paper.pdf) · [in this repo](research/paper-vi/paper.pdf)) · [Withdrawal Test](experiments/self_repair_demo/README.md) · [AUXESIS Lab](https://auxesis.feint.cc/lab/)
 
-In Paper VI §5, two rank-eight information structures supply eight bits each and tie on every prescribed linear exam under optimal exact scoring. When the investigator may choose which linear list to complete after seeing the evidence, the scores on the specified menu are 100% and 1.5625%, a ratio of 64 to 1.
+Paper VI §5 compares two rank-eight information channels with optimal decoders. Each supplies eight bits about a uniform sixteen-bit world, and the channels tie on every prescribed linear exam. On the second channel’s menu of 65,536 targets, its decoder can repeat the reading and scores 100%. The first decoder’s best choice leaves six independent fair bits to guess. Even with full credit for a correct guess, its expected score is 1/64 (1.5625%), a ratio of 64 to 1.
 
 In §8 the structure that scores lower on that menu also receives a complete observation with independent probability *h* = 1/8 on each trial. Under the uniform prior and optimal exact scoring, it then strictly outperforms its rival on every nonconstant deterministic finite label. On the rival’s choice menu it scores 71/512 against 1, a ratio of about 7 to 1 in favour of the rival.
 
-In the [coding replay](#ai-coding-experiment), with Claude Sonnet 5.5 writing the patches, 77 of 100 passed using GPT-6.2 Sol’s search evidence, compared with 58 using Claude Haiku 5.5’s (+19 percentage points; Holm-adjusted *p* = 0.00046). With Sol searching and Haiku writing, 71 passed, compared with 58 when Haiku searched and Sonnet wrote (+13 percentage points). The latter comparison changes both roles and is descriptive.
+In the separate [coding replay](#ai-coding-experiment), each of 100 SWE-bench Verified bugs was assigned in advance. With Claude Sonnet 5.5 writing, changing the searcher from Claude Haiku 5.5 to GPT-6.2 Sol increased the pass rate from 58% to 77% (+19 percentage points; Holm-adjusted *p* = 0.00046). With Sonnet searching, changing the writer from Haiku to Sol increased it from 66% to 81% (+15 points; Holm-adjusted *p* = 0.00577). The replay measures how evidence and writing affect repairs on assigned bugs. It does not test open choice.
 
 The [Withdrawal Test](experiments/self_repair_demo/README.md) compares diagnostic policies that share a fixed reading budget. The checked-in numbers come from scripted policies run over 256 paired worlds. After the host stops supplying corrections and the response of one instrument reverses, the adaptive self-calibrating policy scores 81.38%, compared with 50.06% for the policy that retains the last host correction. During the calibrated phase the self-calibrating policy scores 82.20%, 4.55 percentage points below the host-corrected policy. The control that starts refitting when signalled at withdrawal matches the adaptive policy in the final phase (+0.16 pp; paired 95% CI [−0.05, +0.38] pp). Live API execution is wired in [`live.py`](experiments/self_repair_demo/live.py); no live results are included.
 
@@ -42,16 +42,22 @@ That gave us nine attempts per bug. Each number below is the **number of patches
 | Sonnet | 66 | **72** | 81 |
 | Sol | 71 | **77** | 77 |
 
+Sol searching with Haiku writing scored 71%, compared with 58% for Haiku searching with Sonnet writing. This 13-point difference is descriptive because both roles changed. Mean pass rates ranked Sol above Sonnet above Haiku in both roles.
+
+With Sol writing, the 81% pass rate for Sonnet’s search versus 77% for Sol’s own search was statistically inconclusive (six wins, two losses; exact two-sided McNemar *p* = 0.289). The paired 95% interval spans −2.0 to +10.2 percentage points and leaves the direction of the difference unresolved.
+
 With Haiku’s search held fixed, the Haiku and Sonnet writers each produced 58 passing patches out of 100. Requiring exact formatting for both search commands and patches (`strict_both`) reduced Sonnet’s self-replay from 72% to 5% and the Sonnet-search, Sol-writer pairing from 81% to 10%. Sol’s self-replay remained at 77%. These figures rescore the same attempts under a stricter rule.
 
 [Inspect all 900 attempts](https://auxesis.feint.cc/lab/#replay) · [Download the data](data/cases.json) · [Test your own models](HARNESS.md)
 
 <details>
-<summary>Which bugs account for the 19 extra passes?</summary>
+<summary>Which bugs account for the two significant differences?</summary>
 
 With Sonnet writing the patch, 57 bugs passed both ways and 22 failed both ways. On 20 bugs only the attempt using Sol’s search passed. On one bug only the attempt using Haiku’s search passed. The difference was 19 percentage points (paired 95% confidence interval: 10.5 to 27.2; Holm-adjusted *p* = 0.00046).
 
 Of those 20 gains, 11 involved a patch that applied but failed a test with Haiku’s input. The other nine attempts with Haiku’s input failed before testing: the proposed edit could not be applied. The comparison includes the ability to reproduce source text exactly.
+
+With Sonnet searching, Sol alone wrote a passing patch on 16 bugs and Haiku alone on one (+15 percentage points; paired 95% confidence interval: 7.2 to 22.9; Holm-adjusted *p* = 0.00577). On 15 of the 16 wins, Haiku’s patch applied but failed the regression test. Both fixed-role comparisons survived adjustment over the [22 tests](data/RECOVERY.md).
 
 We selected 100 [SWE-bench Verified issues](data/README.md) from five Python projects and used a subset of tests that ran on Windows. A provider quota interrupted the [original run](data/PRIMARY.md) on 38 bugs. The [completed analysis](data/RECOVERY.md) kept 713 of the original 900 attempts and filled the gaps, repeating a completed attempt only if its input changed.
 
@@ -61,11 +67,11 @@ We use Verified to test the Replay Matrix method; [OpenAI’s February 2026 audi
 
 ## Grid experiment
 
-We assigned the models every bug. If they could inspect a project first and **choose which bug to fix**, would we still prefer the same model? The coding results above leave that question open.
+The grid lets us change the question while keeping the observation fixed. Four independent fair bits fill the upper left 2 × 2 block of a 3 × 3 grid. Even parity in every row and column fixes the other five cells, giving 16 equally likely worlds.
 
 [Try the grid experiment](https://auxesis.feint.cc/lab/#theorem). You get one point for reporting all three digits in one column of a hidden grid. We show you a randomly selected column. If you can choose which column to report, you can always score by naming the one you saw. If we ask for column 1, you may have to guess.
 
-An alternative instrument reveals the whole grid with probability 1/2 and otherwise reveals a random row. Its success probability is 75% for either report rule. The column instrument scores 50% on an assigned column and 100% when the column is chosen after observation.
+A row reveals one bit of each column. Parity leaves two possible completions, so a best guess succeeds half the time. If the row instrument reveals the whole grid on an independent half of trials, its score becomes 1/2 + (1/2)(1/2) = 75% under either rule. The column instrument sees the assigned column one time in three and otherwise has four possible answers. Its assigned score is 1/3 + (2/3)(1/4) = 50%; by choosing the column it saw, it scores 100%.
 
 [Paper VI, §8](research/paper-vi/paper.pdf) proves a stronger result. In a larger example, one way of gathering information gives better odds on every question with a single correct answer that varies from case to case. When you may choose which question to answer, the other way has the advantage on its own menu. The advantage approaches 100 percentage points in the limiting family of examples. The comparison assumes equally likely cases, optimal guesses and credit only for exact answers.
 
@@ -96,6 +102,8 @@ python -m unittest -v
 `example.py` runs the grid task with two local solvers. The export command saves the three inputs for the SymPy bug. Give your model the [writing instructions](data/writer.txt) and only the `prompt` field of each record. Keep the model names and outcomes out of its input.
 
 ## Papers
+
+Paper IV compares retrospective per-output recall on BigCodeBench at a nominal 2% benign audit budget. With the five-shift ranking, recall was 50.17% with a test-tuned cutoff, 49.81% at the same rank on independent calibration data and 44.29% under the mean-valid rule. The 95% population guarantee required the third-highest of 380 calibration scores, reducing recall to 21.30%. Under independent, identically distributed continuous benign scores, this cutoff flags 3/381 = 0.787% in expectation, using 39.4% of the budget. Separately, limiting the chance of overrun in a fresh batch of 380 benign outputs to 5% gave 14.76% recall. No live control protocol was replayed.
 
 The biological question behind the series is whether a temporary change in a person’s metabolism could have a lasting effect on how they learn. [The proposed study](PROGRAMME.md#a-biological-prediction-that-could-fail) introduces a new task four weeks later and records which clues participants choose before they receive any feedback.
 

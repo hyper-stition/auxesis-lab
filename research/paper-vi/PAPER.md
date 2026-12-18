@@ -3,7 +3,7 @@
 **AUXESIS VI · Miles Shelley · FEINT Research**  
 [Read the paper](paper.pdf) · [TeX](paper.tex) · [Calculations](check.py) · [The series](https://auxesis.feint.cc/)
 
-Suppose you have two investigators and a theorem to settle. Whichever theorem you name, the first investigator has the better chance of getting the answer right. You should nevertheless employ the second if you have a list of conjectures and will pay for a correct resolution of any one of them. In §8 the cost of hiring the wrong investigator on the second contract approaches the whole fee, even as the first investigator’s advantage in information dwindles to a vanishing fraction of a bit.
+Which instrument should a laboratory choose if it pays for one correct answer? In §8 the first information channel gives higher accuracy on every nonconstant deterministic finite label fixed in advance. If the decoder may choose a question from the second channel’s menu after observing the evidence, the second channel wins by a margin approaching the entire fee. Both decoders are optimal and the first channel’s advantage in information tends to zero in bits.
 
 The question in Paper VI is whether a brief change in the conditions of life can leave an organism with a new means of finding things out. The severest version of the test postpones the invention of the lesson itself until those conditions have passed. A person who subsequently makes more of the lesson could hardly have spent the interval rehearsing its contents.
 
@@ -15,7 +15,7 @@ The proposed adult work in §9 separates those dates in two ways. Teaching a cal
 
 ## A calculation to try before reading the proofs
 
-On the board in Fig. 1 the upper left four bits are fair and independent, and every row and column has even parity. A learner who reads two cells in a random row will know the top row outright one time in three and have to guess among four patterns the other two times. A learner who reads two cells in a random column always knows one entry of the top row, leaving one bit to guess. The examiner can obtain three verdicts from these same observations.
+In Fig. 1 four independent fair bits fill the upper left 2 × 2 square of a 3 × 3 board. Even parity in every row and column determines the other five cells, giving 16 equally likely worlds. A learner who reads two cells in a random row will know the top row outright one time in three and have to guess among four patterns the other two times. A learner who reads two cells in a random column always knows one entry of the top row, leaving one bit to guess. The examiner can obtain three verdicts from these same observations.
 
 | Commission | Row sampling | Column sampling |
 |---|---:|---:|
@@ -26,7 +26,7 @@ On the board in Fig. 1 the upper left four bits are fair and independent, and ev
 
 The two specialists can each do something the other cannot. **Enlargement** begins when the second way of looking becomes available without surrendering the first. In §4 the error of reproducing the old experiments with the new repertoire must be zero; the error of going the other way must be positive. The largest gain on a suitably priced choice of questions measures this second error exactly.
 
-The small board has **16 possible states and 67 linear target spaces**. Section 5 constructs a much larger pair of instruments on a sixteen-bit world. Each supplies eight bits of information; their mean optimal exact scores agree on every prescribed linear list. Even changing the scoring rule cannot distinguish them on decisions confined to any specified two parities. On a choice of 65,536 whole lists one scores **100%**, the other **1.5625%**. By allowing the learner to name the list after seeing the evidence, the examiner recovers the entire directed Le Cam deficiency of **63/64**.
+The two sampling rules tie on all 67 linear target spaces of the board. Section 5 constructs a much larger pair of instruments on a sixteen-bit world. Each supplies eight bits of information; their mean optimal exact scores agree on every prescribed linear list. Even changing the scoring rule cannot distinguish them on decisions confined to any specified two parities. On the second channel’s menu of 65,536 lists its decoder can repeat its reading and scores 100%. The first decoder’s best choice leaves six independent fair bits to guess, so its expected score is 1/64 (1.5625%). By allowing the learner to name the list after seeing the evidence, the examiner recovers the entire directed Le Cam deficiency of **63/64**.
 
 ## Reading across AUXESIS
 
@@ -48,7 +48,7 @@ Section 8 gives the first investigator the entire world on a randomly chosen fra
 
 There is an even sharper equal-budget comparison if we can enlarge the world while keeping the observation rank and the shadow order fixed. In a field of order $2^\ell$ restrict the graph input to a $k$-dimensional binary subspace. The largest single-answer gap is then at most $2^{-\ell/2}$, with **infimum zero at the same discovery gap**. The [mathematical companion](PHASE2.md) develops the matching exponential rate for the square family at fixed $r$, the price of a guarantee over arbitrary channels and a counterexample for log loss.
 
-[Alvim et al. (2012)](https://doi.org/10.1109/CSF.2012.26) illustrate the freedom to report a component one knows. [Wang (2026), Theorem 4](https://arxiv.org/html/2609.29066v2#S5) gives the general decision comparison for sets of sources. What makes the calculation in §4 useful for an examiner is how little freedom the examiner needs: one uniform prior, a price for each target and a check on the submitted answer suffice for the full directed error.
+[Alvim et al. (2012)](https://doi.org/10.1109/CSF.2012.26) illustrate the freedom to report a component one knows. [Wang (2026), Theorem 4](https://arxiv.org/html/2609.29066v2#S5) gives the general decision comparison for sets of sources. Theorem 4.1 identifies a restricted sufficient class for the random linear channels of §4. Under the uniform prior, maximising the gap over priced menus of exact completions recovers the directed Le Cam deficiency. Whether a smaller class suffices is a separate question.
 
 ## Who did the investigating?
 

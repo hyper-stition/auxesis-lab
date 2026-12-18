@@ -130,6 +130,7 @@ def board_checks():
     idx = np.argmax((p-q)/p)
     infimum = F(int(p[idx] - q[idx]), int(p[idx]))
     assert np.all(infimum.denominator * (p-q) <= infimum.numerator*p)
+    print('Four independent fair bits and even parity in every row and column give 16 equally likely 3 by 3 boards.')
     print(f'Board: 65,534 binary tests; exact strict subsidy infimum {infimum}, witness {idx+1:#06x}')
 
 
