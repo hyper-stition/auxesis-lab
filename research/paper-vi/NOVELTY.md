@@ -7,7 +7,7 @@
 
 An investigator who could choose the question after seeing the evidence was already a familiar figure in information theory in 2012. A general theorem comparing whole sets of experiments by their directed Le Cam deficiency was public by September 2026. Both precedents matter. Neither supplies the particular examination in §4 of Paper VI, nor have I located the sharp loss calculation in §5 in either literature.
 
-**The strongest claim to develop concerns the form of a correct answer.** In the example of §8 the better equipped investigator can beat its rival on *every nonconstant deterministic question with a single correct answer*, including nonlinear questions, yet score only 65/128 against 1 on a question admitting several correct answers. Both examinations may be published in advance. The second lets the investigator select which true statement to certify. The extension beyond linear questions is derived below; it is not a claim already made by the manuscript.
+**The strongest claim to develop concerns the form of a correct answer.** In the example of §8 the better equipped investigator can beat its rival on *every nonconstant deterministic question with a single correct answer*, including nonlinear questions, yet score only 65/128 against 1 on a question admitting several correct answers. Both examinations may be published in advance. The second lets the investigator select which true statement to certify. The extension beyond linear questions is derived below and is now in the manuscript: §8, Theorem “Answer keys and discovery” (“The price of unanimity” in `paper.tex`) proves the strict win on every nonconstant deterministic label for any revelation fraction $h>2^{-k/2}$, with menu loss $(1-h)(1-2^{r-k})$.
 
 This suggests a narrower research contribution than a general theory of intelligence and a considerably stronger test than an ordinary comparison of active and passive agents. One can ask how much of the cost of replacing one investigation by another is recoverable with a prescribed class of examinations. For the instruments of Paper VI, the right class recovers the entire cost.
 
@@ -71,7 +71,7 @@ Descending from the largest spaces and subtracting the masses of strict superspa
 
 ### A stronger reading of §8 survives the attack
 
-**Audit deduction, not in the manuscript.** Let $P,Q$ be the input-independent linear instruments with equal one-vector inclusion probabilities, and $X$ uniform. Let $P_+$ publicly substitute a complete reading for $P$ on an independent fair coin. For any fixed deterministic map $f$ from worlds to a finite label set, write $e_P(f)$ for the minimum probability of mislabelling $f(X)$ from $P$. Then
+**Audit deduction, now in the manuscript** as §8, Theorem “Answer keys and discovery”, which states it for any revelation fraction $h>2^{-k/2}$; the fair coin here is $h=1/2$. Let $P,Q$ be the input-independent linear instruments with equal one-vector inclusion probabilities, and $X$ uniform. Let $P_+$ publicly substitute a complete reading for $P$ on an independent fair coin. For any fixed deterministic map $f$ from worlds to a finite label set, write $e_P(f)$ for the minimum probability of mislabelling $f(X)$ from $P$. Then
 
 $$
 e_{P_+}(f)=\tfrac12 e_P(f)\le e_Q(f),

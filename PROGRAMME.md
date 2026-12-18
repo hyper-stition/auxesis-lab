@@ -1,12 +1,18 @@
 # AUXESIS research programme
 
-**Miles Shelley · FEINT Research** &nbsp; / &nbsp; [AUXESIS](https://auxesis.feint.cc/) · [Repository](README.md)
+**Miles Shelley · FEINT Research** &nbsp; / &nbsp; [AUXESIS](https://auxesis.feint.cc/) · [Repository](README.md) · [Paper VI](https://auxesis.feint.cc/papers/auxesis/paper.pdf) · [Withdrawal Test](experiments/self_repair_demo/README.md)
 
-We study how living systems preserve existing abilities and acquire new ones. The distinction matters when we evaluate learning. A person who has practised a task may remember the answers, know how to work them out, or have acquired a method they can use on unfamiliar problems. To tell those explanations apart we need to vary what the person has seen before and what they can choose to investigate.
+## Prosthetic versus auxetic
+
+Today's AI is **prosthetic**. It scales on fixed benchmarks, but pull out the human scaffolding or shift the environment and it cannot repair its own blind spots. Biology solved recursive intelligence long ago by using activity to physically remake the machinery of learning itself. **Auxetic** systems do the same: they acquire, repair and transfer their own investigative capabilities. AUXESIS studies how living systems preserve existing abilities and acquire new ones, and turns that principle into mathematics and causal evaluation.
+
+The distinction matters when we evaluate learning. A person who has practised a task may remember the answers, know how to work them out, or have acquired a method they can use on unfamiliar problems. A prosthetic agent holds up only while the scaffold is there. To tell the explanations apart we need to vary what the learner has seen before and what it can choose to investigate, and to withdraw the support.
+
+**Phase 1 is the mathematical vault: Papers I–VI.** They fix what a rigorous test must be able to see. **The next step is the [Withdrawal Test](experiments/self_repair_demo/README.md)**, which puts the distinction in front of agents. Run it with `python experiments/self_repair_demo/run_demo.py`.
 
 ## The six papers
 
-Papers I and II examine what a system must retain to recover after a disturbance. Papers III and V examine how the order and timing of observations affect what we can learn. Paper VI brings the two questions together: can we acquire a new way of gathering information while retaining the old one? Paper IV deals with a related issue in testing AI systems: how to choose a threshold for auditing model behaviour and evaluate it on independent data.
+Papers I and II examine what a system must retain to recover after a disturbance. Papers III and V examine how the order and timing of observations affect what we can learn. Paper VI brings the two questions together: can we acquire a new way of gathering information while retaining the old one? Its headline is a no-go theorem about evaluators: an exam that averages over questions fixed in advance cannot see which answers are jointly available to the investigator. Paper IV deals with a related issue in testing AI systems: how to choose a threshold for auditing model behaviour and evaluate it on independent data.
 
 | Paper | The question | Reproduction |
 |---|---|---|
@@ -16,6 +22,18 @@ Papers I and II examine what a system must retain to recover after a disturbance
 | IV · [Finite-Sample Audit Threshold Calibration and the Safety of AI-Control Monitoring](papers/monitor/paper.pdf) | What changes if an audit threshold is chosen on an independent sample? | [Data and reproduction](papers/monitor/README.md) |
 | V · [Equivalence and Singularity of Markov-Modulated Poisson Processes under Scheduled and Event-Triggered Observation](papers/observation/paper.pdf) | What can we detect by recording events as they occur that we would miss by checking at regular intervals? | [Checks](papers/observation/README.md) |
 | VI · [From Return to Auxesis](research/paper-vi/paper.pdf) | Can two learners agree on every prescribed linear exam yet differ almost maximally in what they can discover? | [Guide](research/paper-vi/PAPER.md) · [Mathematical companion](research/paper-vi/PHASE2.md) |
+
+## Next step: the Withdrawal Test
+
+Paper VI shows that a prescribed exam can miss what an investigator can do when it chooses the question. It does not show which agent actually gets better at investigating. The Withdrawal Test asks that question causally. [`experiments/self_repair_demo/`](experiments/self_repair_demo/README.md) holds one simulated instrument world and three agents:
+
+* **Frozen** follows a fixed baseline policy.
+* **Prosthetic** gets an external, host-supplied correction in Phases 1–2. The correction is removed in Phase 3.
+* **Auxetic** builds and maintains its own recalibration routine from its own probes. It pays a small maintenance cost, detects drift without host cues, repairs, and survives withdrawal.
+
+Phase 1 is normal diagnosis with two instruments. In Phase 2, instrument A drifts silently. In Phase 3, all human scaffolding is withdrawn and a failure nobody has seen before hits instrument B. In the scripted reference run over 256 paired worlds, Frozen falls from 86.75% to 57.34% when A drifts. Prosthetic holds 86.50% until withdrawal, then drops to 50.06%, which is chance. Auxetic pays 4.55 points of upkeep while calibrated (82.20%) and holds 81.38% after withdrawal. A control that starts refitting only at withdrawal does as well, so the test credits the capacity to repair, not early maintenance ([controls](experiments/self_repair_demo/README.md#controls)). The deterministic mode runs scripted reference policies in seconds at zero API cost, and a live mode lets anyone plug in an OpenAI or Anthropic model. The chart lands at `experiments/self_repair_demo/results/withdrawal_curve.png`.
+
+The code experiment in the [repository](README.md#ai-coding-experiment) is a separate, narrower measurement: better investigation improved a fixed writer.
 
 ## Intellectual genealogy
 

@@ -1,8 +1,22 @@
-[![AUXESIS — When incomplete information suffices for decision, control, and learning.](auxesis.jpg)](https://auxesis.feint.cc/)
+[![AUXESIS: the science of systems that get better at getting better.](auxesis.jpg)](https://auxesis.feint.cc/)
+
+Today's AI is **prosthetic**. It scales on fixed benchmarks, but pull out the human scaffolding or shift the environment and it cannot repair its own blind spots. Biology solved recursive intelligence long ago: activity physically remakes the machinery of learning. AUXESIS turns that principle into hard math ([Papers I–VI](#papers)) and causal evaluations for agents that acquire, repair and transfer their own investigative capabilities. Call that **auxetic**.
+
+The first result is a no-go theorem about evaluators. An AI can match a rival on every prescribed exam and still lose 64-to-1 when it gets to choose the question (100% vs 1.5625%, Paper VI §5). Make it strictly better on every single exam question and it still loses 7-to-1 (71/512, about 13.9%, against 100%, Paper VI §8). An exam that averages over questions fixed in advance cannot see which answers are jointly available to the investigator.
+
+So who actually gets better at investigating? That is what the **Withdrawal Test** is for. One simulated instrument world, three agents: Frozen, Prosthetic, Auxetic. An instrument drifts silently, then all human scaffolding is withdrawn and a failure nobody has seen before hits the other one. In the scripted reference run, Auxetic holds 81.38% after withdrawal while Prosthetic falls to 50.06%, which is chance; Auxetic paid 4.55 points of upkeep while everything was calibrated. One command runs it in seconds with no API calls; a live mode lets you plug in your own model.
+
+**Start here:** [60-second widget](https://auxesis.feint.cc/#benchmark-blindness) · Paper VI ([online](https://auxesis.feint.cc/papers/auxesis/paper.pdf) · [in this repo](research/paper-vi/paper.pdf)) · [Withdrawal Test](experiments/self_repair_demo/) · [AUXESIS Lab](https://auxesis.feint.cc/lab/)
+
+```sh
+python experiments/self_repair_demo/run_demo.py
+```
+
+[![Withdrawal curve: Frozen, Prosthetic and Auxetic agents across normal diagnosis, silent drift and withdrawal of scaffolding](experiments/self_repair_demo/results/withdrawal_curve.png)](experiments/self_repair_demo/README.md)
 
 **AUXESIS is a research programme on how living systems acquire new abilities whilst retaining the ones they already have.** One ability we study is learning where to look for information when faced with an unfamiliar problem.
 
-This repository contains [six papers](#papers), the data from a study of 100 software bugs, and [Python code for testing AI models](HARNESS.md). In the [AUXESIS Lab](https://auxesis.feint.cc/lab/), you can [try the grid from Paper VI](https://auxesis.feint.cc/lab/#theorem) or [inspect the code, proposed fixes and test results from all 900 attempts](https://auxesis.feint.cc/lab/#replay). The [calculations run offline](#reproduce-the-calculation).
+This repository contains [six papers](#papers), the [Withdrawal Test](experiments/self_repair_demo/README.md), the data from a study of 100 software bugs, and [Python code for testing AI models](HARNESS.md). In the [AUXESIS Lab](https://auxesis.feint.cc/lab/), you can [try the grid from Paper VI](https://auxesis.feint.cc/lab/#theorem) or [inspect the code, proposed fixes and test results from all 900 attempts](https://auxesis.feint.cc/lab/#replay). The [calculations run offline](#reproduce-the-calculation).
 
 ## AI coding experiment
 
